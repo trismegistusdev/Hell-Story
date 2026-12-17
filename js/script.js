@@ -358,58 +358,174 @@ function escapeHtml(value) {
         .replace(/'/g, '&#39;');
 }
 
+function hphonePlayOpenSound() {
+    return {
+        Function: {
+            Apply: function() {
+                window.playStatAllocationSfx?.('hphoneOpen');
+                return true;
+            },
+            Reverse: () => true
+        }
+    };
+}
+
+function removeHPhoneNodes() {
+    document.getElementById('hell-story-hphone')?.remove();
+    document.querySelectorAll('.hell-story-hphone').forEach((phone) => phone.remove());
+    document.body.classList.remove('hell-story-center-phone-open');
+}
+
+const CENTER_HPHONE_META = {
+    'center-unknown': { title: 'UNKNOWN', subtitle: 'Encrypted Sender', thread: 'Unknown', banner: 'Incoming encrypted thread' },
+    'center-group': { title: 'HELL SQUAD', subtitle: 'Agenda-666 · 6 Members', thread: 'HELL SQUAD', banner: 'Agenda-666 group chat' },
+    'center-messages': { title: 'MESSAGES', subtitle: 'Agenda-666 Threads', thread: 'Unknown', banner: 'Thread · Unknown' },
+    'center-socials': { title: 'HELL SOCIALS', subtitle: 'Inferno Feed', thread: 'HELL SQUAD', banner: '' }
+};
+
 function showHPhoneUI(mode = 'home') {
     return {
         Function: {
             Apply: function() {
                 const storage = monogatari.storage();
-                const existing = document.getElementById('hell-story-hphone');
-
-                if (existing) {
-                    existing.remove();
-                }
+                const existing = Boolean(document.getElementById('hell-story-hphone'));
+                removeHPhoneNodes();
 
                 const phone = document.createElement('aside');
                 phone.id = 'hell-story-hphone';
-                phone.className = `hell-story-hphone hell-story-hphone--${mode}`;
 
                 const playerName = escapeHtml((storage.player && storage.player.name) ? storage.player.name : 'Soul');
                 const activeBuffText = storage.activeItemName ? ` | Buff: ${escapeHtml(storage.activeItemName)}` : '';
-                const isReceived = mode === 'received';
-                const isMessage = mode === 'message';
-                const isShop = mode === 'shop';
-                const isSocials = mode === 'socials';
-                const title = isReceived ? 'H-PHONE' : isShop ? 'Hell-Mazon' : isSocials ? 'Hell Socials' : 'Messages';
-                const subtitle = isReceived ? 'NEW DEVICE BOUND' : isShop ? 'Spiritually binding cart' : isSocials ? 'Thirst traps & municipal warnings' : 'Agenda-666 Threads';
-                const body = isReceived
-                    ? 'Soul signature linked. Warranty void in all known realms.'
-                    : isShop
-                        ? 'Recommended for you: cursed subscriptions, suspicious tonics, and one-click regret.'
-                        : isSocials
-                            ? 'Trending in the Ninth Circle: #BananaPeelJustice'
-                            : `Souls: ${storage.money ?? 0} | Blocks: ${storage.dayStamina ?? 0}${activeBuffText}`;
-                const threads = isReceived
-                    ? [
-                        { name: 'System', preview: 'Inferno OS setup complete.', active: true },
-                        { name: 'HELL SQUAD', preview: 'Group chat invite pending.', active: false }
-                    ]
-                    : isSocials
-                        ? [
+                const centerMeta = CENTER_HPHONE_META[mode];
+
+                if (centerMeta) {
+                    phone.className = `hell-story-hphone hell-story-hphone--center hell-story-hphone--${mode}`;
+                    const centerThreads = [
+                        { label: 'Unknown', active: mode === 'center-unknown' || mode === 'center-messages' },
+                        { label: 'HELL SQUAD', active: mode === 'center-group' },
+                        { label: 'Agenda-666', active: false }
+                    ];
+                    const threadBarMarkup = centerThreads.map((thread) => `
+                        <div class="hell-story-hphone__thread-pill${thread.active ? ' hell-story-hphone__thread-pill--active' : ''}">
+                            ${thread.label}
+                        </div>
+                    `).join('');
+
+                    const centerBodyMarkup = mode === 'center-socials'
+                        ? `
+                            <div class="hell-story-hphone__socials-body">
+                                <!-- Blank Hell Socials image slot: insert feed artwork or photo here later -->
+                                <div class="hell-story-hphone__socials-canvas" aria-label="Hell Socials feed image placeholder"></div>
+                                <div id="hell-story-hphone-live-caption" class="hell-story-hphone__caption"></div>
+                            </div>
+                        `
+                        : `
+                            <div class="hell-story-hphone__text-ui hell-story-hphone__text-ui--center">
+                                <section class="hell-story-hphone__thread-bar">
+                                    ${threadBarMarkup}
+                                </section>
+                                <section id="hell-story-hphone-live-chat" class="hell-story-hphone__chat" data-thread="${centerMeta.thread}">
+                                    <div class="hell-story-hphone__system-pill">${centerMeta.banner}</div>
+                                </section>
+                            </div>
+                        `;
+
+                    phone.innerHTML = `
+                        <div class="hell-story-hphone__bezel">
+                            <div class="hphone-device__top">
+                                <div class="hphone-device__earpiece"><span class="hphone-device__camera"></span></div>
+                                <div class="hphone-device__status">
+                                    <span>HELL LLC · 666G</span>
+                                    <span>66%</span>
+                                </div>
+                                <div class="hphone-device__header">
+                                    <div class="hphone-device__sigil"></div>
+                                    <div class="hphone-device__title-wrap">
+                                        <div class="hphone-device__title">${centerMeta.title}</div>
+                                        <div class="hphone-device__subtitle">${centerMeta.subtitle}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hell-story-hphone__screen">
+                                ${centerBodyMarkup}
+                            </div>
+                            <div class="hphone-device__bottom">
+                                <div class="hphone-device__homebar"></div>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(phone);
+                    document.body.classList.add('hell-story-center-phone-open');
+                    if (!existing) {
+                        window.playStatAllocationSfx?.('hphoneOpen');
+                    }
+                    return true;
+                }
+
+                phone.className = `hell-story-hphone hell-story-hphone--${mode}`;
+                const sideModes = {
+                    received: {
+                        title: 'H-PHONE',
+                        subtitle: 'NEW DEVICE BOUND',
+                        body: 'Soul signature linked. Warranty void in all known realms.',
+                        threads: [
+                            { name: 'System', preview: 'Inferno OS setup complete.', active: true },
+                            { name: 'HELL SQUAD', preview: 'Group chat invite pending.', active: false }
+                        ],
+                        chat: [
+                            { you: false, text: 'Welcome to Inferno OS.' },
+                            { you: false, text: `Device owner: ${playerName}` },
+                            { you: true, text: 'Why is it warm?' },
+                            { you: false, text: 'Feature, not bug.' }
+                        ]
+                    },
+                    shop: {
+                        title: 'Hell-Mazon',
+                        subtitle: 'Spiritually binding cart',
+                        body: 'Recommended for you: cursed subscriptions, suspicious tonics, and one-click regret.',
+                        threads: [
+                            { name: 'Hell-Mazon', preview: 'Cart empty. Temptation full.', active: true },
+                            { name: 'Deals', preview: 'Buy one soul waiver, get one curse.', active: false }
+                        ],
+                        chat: [
+                            { you: false, text: 'Hell-Mazon is loading.' },
+                            { you: false, text: 'Please accept spiritually binding cookies.' },
+                            { you: true, text: 'Absolutely not.' }
+                        ]
+                    },
+                    socials: {
+                        title: 'Hell Socials',
+                        subtitle: 'Thirst traps & municipal warnings',
+                        body: 'Trending in the Ninth Circle: #BananaPeelJustice',
+                        threads: [
                             { name: 'HELL SQUAD', preview: 'Molly posted: DATE NIGHT wall.', active: true },
                             { name: 'Municipal', preview: 'Warning: sinkhole season is year-round.', active: false },
                             { name: 'Agenda-666', preview: 'Your vibe has been flagged for review.', active: false }
+                        ],
+                        chat: [
+                            { you: false, text: 'Molly: DATE NIGHT wall is up. You are all invited. Banned people too.' },
+                            { you: true, text: 'Define banned.' },
+                            { you: false, text: 'Molly: You. Me. Everyone in this thread.' }
                         ]
-                    : isShop
-                        ? [
-                            { name: 'Hell-Mazon', preview: 'Cart empty. Temptation full.', active: true },
-                            { name: 'Deals', preview: 'Buy one soul waiver, get one curse.', active: false }
-                        ]
-                        : [
-                            { name: 'Unknown', preview: isMessage ? 'Enjoying orientation?' : 'Encrypted sender detected.', active: true },
+                    },
+                    message: {
+                        title: 'Messages',
+                        subtitle: 'Agenda-666 Threads',
+                        body: `Souls: ${storage.money ?? 0} | Blocks: ${storage.dayStamina ?? 0}${activeBuffText}`,
+                        threads: [
+                            { name: 'Unknown', preview: mode === 'message' ? 'Enjoying orientation?' : 'Encrypted sender detected.', active: true },
                             { name: 'HELL SQUAD', preview: 'Lily, Lucy, Sam, Belle, Molly', active: false },
                             { name: 'Agenda-666', preview: 'Nightly affinity stabilization required.', active: false }
-                        ];
-                const threadMarkup = threads.map((thread) => `
+                        ],
+                        chat: [
+                            { you: false, text: 'Enjoying orientation?' },
+                            { you: true, text: 'Absolutely not.' },
+                            { you: false, text: 'Good. Honest answers are rare down here.' }
+                        ]
+                    }
+                };
+                const side = sideModes[mode] || sideModes.message;
+                const threadMarkup = side.threads.map((thread) => `
                     <div class="hell-story-hphone__thread${thread.active ? ' hell-story-hphone__thread--active' : ''}">
                         <div class="hell-story-hphone__avatar">${thread.name.charAt(0)}</div>
                         <div>
@@ -418,30 +534,9 @@ function showHPhoneUI(mode = 'home') {
                         </div>
                     </div>
                 `).join('');
-                const chatMarkup = isSocials
-                    ? `
-                        <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Molly: DATE NIGHT wall is up. You are all invited. Banned people too.</div>
-                        <div class="hell-story-hphone__bubble hell-story-hphone__bubble--you">Define banned.</div>
-                        <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Molly: You. Me. Everyone in this thread.</div>
-                    `
-                    : isReceived
-                    ? `
-                        <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Welcome to Inferno OS.</div>
-                        <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Device owner: ${playerName}</div>
-                        <div class="hell-story-hphone__bubble hell-story-hphone__bubble--you">Why is it warm?</div>
-                        <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Feature, not bug.</div>
-                    `
-                    : isShop
-                        ? `
-                            <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Hell-Mazon is loading.</div>
-                            <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Please accept spiritually binding cookies.</div>
-                            <div class="hell-story-hphone__bubble hell-story-hphone__bubble--you">Absolutely not.</div>
-                        `
-                        : `
-                            <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Enjoying orientation?</div>
-                            <div class="hell-story-hphone__bubble hell-story-hphone__bubble--you">Absolutely not.</div>
-                            <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Good. Honest answers are rare down here.</div>
-                        `;
+                const chatMarkup = side.chat.map((msg) => `
+                    <div class="hell-story-hphone__bubble hell-story-hphone__bubble--${msg.you ? 'you' : 'them'}">${msg.text}</div>
+                `).join('');
                 const appMarkup = ['Log', 'Save', 'Load', 'Settings', 'Quit'].map((app) => `
                     <button type="button" class="hell-story-hphone__app" data-hphone-app="${app}">${app}</button>
                 `).join('');
@@ -457,11 +552,11 @@ function showHPhoneUI(mode = 'home') {
                             <header class="hell-story-hphone__header">
                                 <div class="hell-story-hphone__sigil"></div>
                                 <div>
-                                    <h2>${title}</h2>
-                                    <p class="hell-story-hphone__subtitle">${subtitle}</p>
+                                    <h2>${side.title}</h2>
+                                    <p class="hell-story-hphone__subtitle">${side.subtitle}</p>
                                 </div>
                             </header>
-                            <p class="hell-story-hphone__body">${body}</p>
+                            <p class="hell-story-hphone__body">${side.body}</p>
                             <div class="hell-story-hphone__text-ui">
                                 <section class="hell-story-hphone__threads">
                                     ${threadMarkup}
@@ -499,7 +594,7 @@ function showHPhoneUI(mode = 'home') {
                 return true;
             },
             Reverse: function() {
-                document.getElementById('hell-story-hphone')?.remove();
+                removeHPhoneNodes();
                 return true;
             }
         }
@@ -511,8 +606,7 @@ function hideHPhoneUI() {
         Function: {
             Apply: function() {
                 const hadPhone = Boolean(document.getElementById('hell-story-hphone') || document.querySelector('.hell-story-hphone'));
-                document.getElementById('hell-story-hphone')?.remove();
-                document.querySelectorAll('.hell-story-hphone').forEach((phone) => phone.remove());
+                removeHPhoneNodes();
                 if (hadPhone) {
                     window.playStatAllocationSfx?.('hphoneClose');
                 }
@@ -541,12 +635,15 @@ const SHOP_ITEM_POOLS = {
     ]
 };
 
+const ALL_SHOP_ITEMS = [...SHOP_ITEM_POOLS.day1, ...SHOP_ITEM_POOLS.default];
+const SHOP_ITEM_BY_ID = Object.fromEntries(ALL_SHOP_ITEMS.map((item) => [item.id, item]));
+
 function allShopItems() {
-    return [...SHOP_ITEM_POOLS.day1, ...SHOP_ITEM_POOLS.default];
+    return ALL_SHOP_ITEMS;
 }
 
 function getShopItemById(id) {
-    return allShopItems().find((item) => item.id === id) || null;
+    return SHOP_ITEM_BY_ID[id] || null;
 }
 
 function isShopItemOffered(id, mustAfford) {
@@ -564,7 +661,8 @@ function buildShopChoiceEntries() {
     const entries = {};
     allShopItems().forEach((item) => {
         entries[`Buy_${item.id}`] = {
-            Text: `${item.name} - ${item.price} souls | ${item.desc} | Instant Delivery`,
+            Class: 'hell-story-hphone-shop-item',
+            Text: `<span class="hphone-shop-item__title">${item.name}</span><span class="hphone-shop-item__meta">${item.price} Souls · ${item.desc}</span><span class="hphone-shop-item__cta">Buy · Instant Delivery</span>`,
             Do: 'jump ProcessPurchase',
             Condition: () => isShopItemOffered(item.id, true),
             onChosen: () => {
@@ -576,7 +674,8 @@ function buildShopChoiceEntries() {
             onRevert: () => true
         };
         entries[`Locked_${item.id}`] = {
-            Text: `${item.name} - ${item.price} souls | TOO EXPENSIVE`,
+            Class: 'hell-story-hphone-shop-item hell-story-hphone-shop-item--locked',
+            Text: `<span class="hphone-shop-item__title">${item.name}</span><span class="hphone-shop-item__meta">${item.price} Souls · ${item.desc}</span><span class="hphone-shop-item__cta">Not Enough Souls</span>`,
             Do: 'jump CantAfford',
             Condition: () => isShopItemOffered(item.id, false)
         };
@@ -602,13 +701,15 @@ function showStatAllocation() {
         Function: {
             Apply: function() {
                 return new Promise((resolve) => {
+                    document.getElementById('stat-allocation-overlay')?.remove();
+
                     const overlay = document.createElement('div');
                     overlay.id = 'stat-allocation-overlay';
                     overlay.className = 'hell-story-stat-overlay';
-                    
+
                     const STATS = ['STRENGTH', 'DEXTERITY', 'CONSTITUTION', 'INTELLIGENCE', 'WISDOM', 'RIZZ'];
                     const statLabels = { STRENGTH: 'STR', DEXTERITY: 'DEX', CONSTITUTION: 'CON', INTELLIGENCE: 'INT', WISDOM: 'WIS', RIZZ: 'RIZZ' };
-                    
+
                     const statBoxes = STATS.map(stat => `
                         <div class="hell-story-stat-card">
                             <p><strong>${statLabels[stat]}:</strong> <span data-stat-value="${stat}">1</span></p>
@@ -616,7 +717,7 @@ function showStatAllocation() {
                             <button type="button" data-sub="${stat}">-</button>
                         </div>
                     `).join('');
-                    
+
                     overlay.innerHTML = `
                         <div id="stat-screen" class="hell-story-stat-screen">
                             <h2>Allocate Your Stats</h2>
@@ -627,30 +728,41 @@ function showStatAllocation() {
                             </div>
                         </div>
                     `;
-                    
+
                     document.body.appendChild(overlay);
-                    
+
+                    const pointsLeftEl = overlay.querySelector('#points-left');
+                    const confirmBtn = overlay.querySelector('#confirm-stats');
+                    const refs = Object.fromEntries(STATS.map((stat) => [
+                        stat,
+                        {
+                            valueEl: overlay.querySelector(`[data-stat-value="${stat}"]`),
+                            addBtn: overlay.querySelector(`[data-add="${stat}"]`),
+                            subBtn: overlay.querySelector(`[data-sub="${stat}"]`)
+                        }
+                    ]));
+
                     const stats = {};
                     const storage = monogatari.storage();
-                    STATS.forEach(s => stats[s] = storage[s] || 1);
-                    
+                    STATS.forEach((s) => { stats[s] = storage[s] || 1; });
+
+                    const getRemainingPoints = () => 10 - STATS.reduce((sum, key) => sum + (stats[key] - 1), 0);
+
                     const update = () => {
-                        const used = STATS.reduce((sum, s) => sum + (stats[s] - 1), 0);
-                        const points = 10 - used;
-                        
-                        overlay.querySelector('#points-left').textContent = points;
-                        
-                        STATS.forEach(s => {
-                            overlay.querySelector(`[data-stat-value="${s}"]`).textContent = stats[s];
-                            overlay.querySelector(`[data-add="${s}"]`).disabled = points <= 0 || stats[s] >= 6;
-                            overlay.querySelector(`[data-sub="${s}"]`).disabled = stats[s] <= 1;
+                        const points = getRemainingPoints();
+                        pointsLeftEl.textContent = points;
+
+                        STATS.forEach((s) => {
+                            const { valueEl, addBtn, subBtn } = refs[s];
+                            valueEl.textContent = stats[s];
+                            addBtn.disabled = points <= 0 || stats[s] >= 6;
+                            subBtn.disabled = stats[s] <= 1;
                         });
-                        
-                        const confirmBtn = overlay.querySelector('#confirm-stats');
+
                         confirmBtn.disabled = points !== 0;
                         confirmBtn.textContent = points === 0 ? 'Confirm Stats' : `Use all ${points} points`;
                     };
-                    
+
                     let lastHoveredButton = null;
                     overlay.addEventListener('mouseover', (event) => {
                         const btn = event.target.closest('button');
@@ -666,9 +778,10 @@ function showStatAllocation() {
                         }
                     });
 
-                    STATS.forEach(s => {
-                        overlay.querySelector(`[data-add="${s}"]`).addEventListener('click', () => {
-                            const remaining = 10 - STATS.reduce((sum, key) => sum + (stats[key] - 1), 0);
+                    STATS.forEach((s) => {
+                        const { addBtn, subBtn } = refs[s];
+                        addBtn.addEventListener('click', () => {
+                            const remaining = getRemainingPoints();
                             if (remaining <= 0 || stats[s] >= 6) return;
                             stats[s]++;
                             update();
@@ -677,24 +790,24 @@ function showStatAllocation() {
                                 window.playStatAllocationSfx?.('ready');
                             }
                         });
-                        overlay.querySelector(`[data-sub="${s}"]`).addEventListener('click', () => {
+                        subBtn.addEventListener('click', () => {
                             if (stats[s] <= 1) return;
                             stats[s]--;
                             update();
                             window.playStatAllocationSfx?.('sub', { statValue: stats[s] });
                         });
                     });
-                    
-                    overlay.querySelector('#confirm-stats').addEventListener('click', () => {
-                        if (10 - STATS.reduce((sum, s) => sum + (stats[s] - 1), 0) !== 0) return;
+
+                    confirmBtn.addEventListener('click', () => {
+                        if (getRemainingPoints() !== 0) return;
                         window.playStatAllocationSfx?.('confirm');
-                        STATS.forEach(s => storage[s] = stats[s]);
+                        STATS.forEach((s) => { storage[s] = stats[s]; });
                         storage.completedStatSpread = true;
                         monogatari.storage(storage);
                         overlay.remove();
                         resolve();
                     });
-                    
+
                     update();
                 });
             },
@@ -872,6 +985,7 @@ monogatari.script({
         'hide character li with fadeOut',
         'show character b normal at bigLeft with fadeIn',
         'b I hate that the official form says Rizz.',
+        'b Put points into these six stats carefully—they decide whether you pass daytime activity checks and win over your hosts.',
         'hide character b with fadeOut',
         'jump StatAllocation_Screen'
     ],
@@ -928,7 +1042,7 @@ monogatari.script({
         'The room is luxurious in the way a haunted casino is luxurious. Velvet sheets. Bone chandelier. A minibar labeled DO NOT MAKE EYE CONTACT.',
         'y Okay. Dead. Hell. Hot demons. Government problem. Phone made of screaming.',
         'y *BUZZ*',
-        showHPhoneUI('message'),
+        showHPhoneUI('center-unknown'),
         'Unknown: Ah, there you are.',
         'y Who is this?',
         'Unknown: Someone with a vested interest in your continued instability.',
@@ -955,34 +1069,35 @@ monogatari.script({
         'show character lu normal at introFarRight with fadeIn',
         'Morning arrives in Hell without sunlight. Instead, the sky turns from black-red to slightly more judgmental red.',
         'y I slept maybe forty minutes and dreamed about my W-2 biting me.',
-        'H-Phone: AGENDA-666 NOTICE: Entropy Stabilization Activities Available.',
-        'H-Phone: You have 3 daytime blocks. Training, work, and hangouts spend time. Phone and shopping are free.',
-        'lu Do at least one productive thing today. If the CBA asks, I want to say we made an effort.',
-        's Train. Weakness is just failure before it gets honest.',
-        'li Or come relax. Stress is terrible for the skin, and yours still technically has mortal warranty.',
-        'b The Archives are open if you want answers. Or dust inhalation. Usually both.',
-        'm HEY. WANNA DO SOMETHING STUPID?',
+        'H-Phone: AGENDA-666 NOTICE: Day 1 Orientation — How Your Day Works.',
+        'H-Phone: You start each day with 3 Daytime Blocks (tracked under STAMINA in the top-right Status box). Once all 3 are used, Night falls.',
+        'lu Six Day Hangouts train your stats with us: Sam (STR), Lucy (DEX), Lily (CON or RIZZ), Belle (INT), and Molly (WIS).',
+        'b Each hangout always gives +1 to that stat—and if your stat + a 1-to-5 roll hits 5 or more, you also earn +1 Affection.',
+        's Need cash? Hell Temp Work trades 1 block for +5 Souls guaranteed, no stat check needed.',
+        'li Checking your H-Phone is completely FREE (0 blocks!). Use Hell-Mazon inside it to buy 1 Daily Deal buff per day before you train, or check Messages and Hell Socials.',
+        'lu When all 3 blocks are spent, we text you through Agenda-666 and you pick ONE demon to take out on a Night Date.',
+        'm TRANSLATION: TRAIN STATS, GRIND SOULS, BUY CURSED BUFFS, THEN TAKE ONE OF US OUT TONIGHT! HEY, WANNA DO SOMETHING STUPID?',
         'jump DayChoice_All'
     ],
 
     'DayChoice_All': [{
         Choice: {
-            Dialog: 'Pick a daytime activity. Blocks left: {{dayStamina}}',
-            Gym: { Text: 'Train with Sam (STR)', Do: 'jump DayGym', Condition: () => !monogatari.storage().didGymToday },
-            Parkour: { Text: 'Obstacle course with Lucy (DEX)', Do: 'jump DayParkour', Condition: () => !monogatari.storage().didParkourToday },
-            Pool: { Text: 'Lava pool with Lily (CON)', Do: 'jump DayPool', Condition: () => !monogatari.storage().didPoolToday },
-            Read: { Text: 'Archives with Belle (INT)', Do: 'jump DayRead', Condition: () => !monogatari.storage().didReadToday },
-            Chill: { Text: 'Meditation with Molly (WIS)', Do: 'jump DayChill', Condition: () => !monogatari.storage().didChillToday },
-            Party: { Text: 'Social club with Lily (RIZZ)', Do: 'jump DayParty', Condition: () => !monogatari.storage().didPartyToday },
-            Work: { Text: 'Earn souls at Hell temp work', Do: 'jump DayWork', Condition: () => !monogatari.storage().didWorkToday },
-            Phone: { Text: 'Check H-Phone', Do: 'jump HPhone' }
+            Dialog: 'Pick a daytime activity (Blocks left: {{dayStamina}} · Once blocks hit 0, pick a Night Date)',
+            Gym: { Text: 'Gym w/ Sam (STR · 1 Block)', Do: 'jump DayGym', Condition: () => !monogatari.storage().didGymToday },
+            Parkour: { Text: 'Obstacle Course w/ Lucy (DEX · 1 Block)', Do: 'jump DayParkour', Condition: () => !monogatari.storage().didParkourToday },
+            Pool: { Text: 'Lava Pool w/ Lily (CON · 1 Block)', Do: 'jump DayPool', Condition: () => !monogatari.storage().didPoolToday },
+            Read: { Text: 'Archives w/ Belle (INT · 1 Block)', Do: 'jump DayRead', Condition: () => !monogatari.storage().didReadToday },
+            Chill: { Text: 'Meditation w/ Molly (WIS · 1 Block)', Do: 'jump DayChill', Condition: () => !monogatari.storage().didChillToday },
+            Party: { Text: 'Social Club w/ Lily (RIZZ · 1 Block)', Do: 'jump DayParty', Condition: () => !monogatari.storage().didPartyToday },
+            Work: { Text: 'Hell Temp Work (+5 Souls · 1 Block)', Do: 'jump DayWork', Condition: () => !monogatari.storage().didWorkToday },
+            Phone: { Text: 'Check H-Phone / Hell-Mazon (Free · 0 Blocks)', Do: 'jump HPhone' }
         }
     }],
 
     'DayNext': [
         'clear',
         'show scene hellMorning with fadeIn',
-        'H-Phone: Daytime blocks left: {{dayStamina}}.',
+        'H-Phone: Daytime blocks left: {{dayStamina}}. Hangouts & Temp Work spend 1 block; checking H-Phone is free. Night Date begins at 0.',
         'jump DayChoice_All'
     ],
     'DayChoiceRouter': ['jump DayChoice_All'],
@@ -1081,7 +1196,8 @@ monogatari.script({
 
     'HPhone': [
         'show scene hellOrientation with fadeIn',
-        showHPhoneUI('home'),
+        hideHPhoneUI(),
+        hphonePlayOpenSound(),
         'y The H-Phone opens to a glowing message thread list.',
         { Conditional: { Condition: () => monogatari.storage().activeItemName !== '', True: 'jump HPhone_WithItem', False: 'jump HPhone_NoItem' }}
     ],
@@ -1095,20 +1211,37 @@ monogatari.script({
     ],
     'HPhone_Menu': [{
         Choice: {
+            Class: 'hell-story-hphone-device',
             Dialog: 'H-Phone',
-            Shop: { Text: 'Browse Hell-Mazon', Do: 'jump HellMazon' },
-            Messages: { Text: 'Check Messages', Do: 'jump HPhoneMessages' },
-            Socials: { Text: 'Check Socials', Do: 'jump HPhoneSocials' },
-            Return: { Text: 'Put Phone Away', Do: 'jump HPhoneClose' }
+            Shop: {
+                Class: 'hell-story-hphone-app hell-story-hphone-app--shop',
+                Text: '<span class="hphone-app__tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12.9-1.64h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.37 5.48 16 7 16h12v-2H7.42c-.14 0-.25-.11-.26-.24z"/></svg></span><span class="hphone-app__name">Hell-Mazon</span><span class="hphone-app__sub">Daily Deal</span>',
+                Do: 'jump HellMazon'
+            },
+            Messages: {
+                Class: 'hell-story-hphone-app hell-story-hphone-app--messages',
+                Text: '<span class="hphone-app__tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 9H7V9h10v2zm-4 4H7v-2h6v2zm4-8H7V5h10v2z"/></svg></span><span class="hphone-app__name">Messages</span><span class="hphone-app__sub">Threads</span>',
+                Do: 'jump HPhoneMessages'
+            },
+            Socials: {
+                Class: 'hell-story-hphone-app hell-story-hphone-app--socials',
+                Text: '<span class="hphone-app__tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2.5c.4 2.5-.8 4.4-2.1 5.7-1.2 1.2-1.9 2.5-1.9 4.3 0 1.6 1 3 2.5 3.5-.5-.9-.6-2.1.1-3.1.5-.8 1.4-1.4 1.8-2.4.7 1.1 1.6 2.1 1.6 3.7 0 2.3-1.8 4.3-4.3 4.8 3.7-.3 6.8-3.3 6.8-7.2 0-3.7-2.2-6.8-4.5-9.3zM8.2 10.6C6.3 12 5 14.1 5 16.4 5 19.6 7.7 22 11 22c-2-.9-3.2-2.7-3.2-4.8 0-1.6.7-3.1 1.7-4.2-.6-.7-1.1-1.5-1.3-2.4z"/></svg></span><span class="hphone-app__name">Hell Socials</span><span class="hphone-app__sub">Feed</span>',
+                Do: 'jump HPhoneSocials'
+            },
+            Return: {
+                Class: 'hell-story-hphone-app hell-story-hphone-app--close',
+                Text: '<span class="hphone-app__tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.05.88-3.89 2.29-5.17L5.88 5.41A8.932 8.932 0 0 0 3 12a9 9 0 0 0 18 0c0-2.74-1.23-5.18-3.17-6.83z"/></svg></span><span class="hphone-app__name">Put Away</span><span class="hphone-app__sub">Lock</span>',
+                Do: 'jump HPhoneClose'
+            }
         }
     }],
     'HPhoneClose': [hideHPhoneUI(), 'jump DayNext'],
-    'HPhoneMessages': [showHPhoneUI('message'), 'Unknown: Enjoying orientation?', 'y Absolutely not.', 'Unknown: Good. Honest answers are rare down here.', 'jump HPhone'],
-    'HPhoneSocials': [showHPhoneUI('socials'), 'y Hell social media is just thirst traps and municipal warnings.', 'y Somewhere in the feed, Molly has already posted about tonight.', 'jump HPhone'],
+    'HPhoneMessages': [showHPhoneUI('center-messages'), 'Unknown: Enjoying orientation?', 'y Absolutely not.', 'Unknown: Good. Honest answers are rare down here.', 'jump HPhone'],
+    'HPhoneSocials': [showHPhoneUI('center-socials'), 'y Hell social media is just thirst traps and municipal warnings.', 'y Somewhere in the feed, Molly has already posted about tonight.', 'jump HPhone'],
 
     'HellMazon': [
         'show scene hellmazon with fadeIn',
-        showHPhoneUI('shop'),
+        hideHPhoneUI(),
         'y Hell-Mazon loads a suspicious black market page.',
         { Conditional: { Condition: () => monogatari.storage().boughtItemToday, True: 'jump HellMazon_AlreadyBought', False: 'jump HellMazon_Shop' }}
     ],
@@ -1118,10 +1251,8 @@ monogatari.script({
         {
             Function: {
                 Apply: function() {
-                    const storage = monogatari.storage();
-                    if (!storage.dailyShopItems?.length) {
-                        storage.dailyShopItems = pickDailyShopItems();
-                        monogatari.storage(storage);
+                    if (!monogatari.storage().dailyShopItems?.length) {
+                        generateDailyShopItems();
                     }
                     return true;
                 },
@@ -1130,9 +1261,10 @@ monogatari.script({
         },
         {
             Choice: {
+                Class: 'hell-story-hphone-device hell-story-hphone-device--shop',
                 Dialog: 'Hell-Mazon Daily Deal',
                 ...buildShopChoiceEntries(),
-                Exit: { Text: 'Close', Do: 'jump HPhone' }
+                Exit: { Class: 'hell-story-hphone-shop-close', Text: 'Back to H-Phone', Do: 'jump HPhone' }
             }
         }
     ],
@@ -1159,8 +1291,7 @@ monogatari.script({
 
                     storage.boughtItemToday = true;
                     storage.money -= item.price;
-                    document.getElementById('hell-story-hphone')?.remove();
-                    document.querySelectorAll('.hell-story-hphone').forEach((phone) => phone.remove());
+                    removeHPhoneNodes();
 
                     const effects = [
                         ...Object.entries(item.buffs).map(([s, v]) => `${s} +${v}`),
@@ -1187,9 +1318,9 @@ monogatari.script({
         'clear',
         'stop music dayFreeTime',
         'show scene hellOrientation with fadeIn',
-        showHPhoneUI('message'),
-        'H-Phone: AGENDA-666: Nightly Affinity Stabilization Required.',
-        'lu Translation: pick someone before your entropy turns into a class-action lawsuit.',
+        showHPhoneUI('center-group'),
+        'H-Phone: AGENDA-666: Nightly Affinity Stabilization Required (all 3 daytime blocks spent).',
+        'lu Translation: daytime prep is done. Pick ONE of us for tonight\'s date—your choices during the date earn Affection and unlock her route.',
         'li Pick someone fun.',
         's Pick someone competent.',
         'b Pick someone who has prepared a reasonable itinerary.',
@@ -1198,7 +1329,7 @@ monogatari.script({
         // sat on top of the fifth button, so Molly's date could not be clicked.
         hideHPhoneUI(),
         { Choice: {
-            Dialog: 'Pick a date:',
+            Dialog: 'Pick your Night 1 date (1 tonight — deepens Affection & plays her date scene):',
             Lily: { Text: 'Lily - Hell Chilis', Do: 'jump DateLily1' },
             Lucy: { Text: 'Lucy - Office/Diner', Do: 'jump DateLucy1' },
             Sam: { Text: 'Sam - Imp Bowling', Do: 'jump DateSam1' },
@@ -1669,6 +1800,7 @@ monogatari.script({
         'By the time you get back to your room, Hell feels less impossible and more like a bad neighborhood you are somehow already learning to navigate.',
         'y Day one. Dead. Dating. Bureaucratically unstable.',
         'y *BUZZ*',
+        showHPhoneUI('center-unknown'),
         'Unknown: You made an impression.',
         'y Stop doing that.',
         'Unknown: I would, but then who would encourage your worst instincts?',
@@ -1679,6 +1811,7 @@ monogatari.script({
         'Unknown: Potential.',
         'Unknown: Goodnight, kid.',
         'The message deletes itself.',
+        hideHPhoneUI(),
         'y Kid?',
         'For one second, the room feels colder than Hell should be.',
         'Somewhere far below, or above, or behind the world, someone laughs.',

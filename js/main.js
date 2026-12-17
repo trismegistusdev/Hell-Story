@@ -14,19 +14,29 @@ const { $_ready } = Monogatari;
 function initSpeakingSpriteBounce() {
   const host = document.getElementById('monogatari');
   let currentSpeaker = null;
+  const speakerTimers = new WeakMap();
 
   if (!host) {
-    return;
+    return () => {};
   }
 
   host.classList.add('hell-story-speaking-bounce-enabled');
 
   function bounceSpeakingSprite(sprite) {
+    const prevTimer = speakerTimers.get(sprite);
+    if (prevTimer) {
+      window.clearTimeout(prevTimer);
+    }
+    sprite.classList.remove('hell-story-speaking-bounce');
+    // Force reflow only when retriggering the animation on the same node.
+    void sprite.offsetWidth;
     sprite.classList.add('hell-story-speaking-bounce');
 
-    window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       sprite.classList.remove('hell-story-speaking-bounce');
+      speakerTimers.delete(sprite);
     }, 650);
+    speakerTimers.set(sprite, timer);
   }
 
   function refreshSpeakingSprite() {
@@ -35,19 +45,13 @@ function initSpeakingSpriteBounce() {
     if (speaker && speaker !== currentSpeaker) {
       currentSpeaker = speaker;
       bounceSpeakingSprite(speaker);
-    }
-
-    if (!speaker) {
+    } else if (!speaker) {
       currentSpeaker = null;
     }
   }
 
-  const observer = new MutationObserver(() => {
-    window.requestAnimationFrame(refreshSpeakingSprite);
-  });
-
-  observer.observe(host, { subtree: true, attributes: true, attributeFilter: ['class'] });
   refreshSpeakingSprite();
+  return refreshSpeakingSprite;
 }
 
 /**
@@ -122,6 +126,17 @@ function fillHudList(ul, rows, storage) {
   }
 }
 
+let lastHudSnapshot = '';
+
+function buildHudSnapshot(visible, name, storage) {
+  if (!visible) {
+    return 'hidden';
+  }
+  const core = GAMEPLAY_HUD_CORE_ROWS.map((row) => formatHudValue(storage[row.key])).join('|');
+  const aff = GAMEPLAY_HUD_AFFECTION_ROWS.map((row) => formatHudValue(storage[row.key])).join('|');
+  return `${name}::${core}::${aff}`;
+}
+
 function refreshGameplayStatsHud() {
   const root = document.getElementById('gameplay-stats-hud');
   const listCore = document.getElementById('gameplay-stats-hud-core');
@@ -134,6 +149,13 @@ function refreshGameplayStatsHud() {
   const onGame = isGameScreenActive();
   const spreadDone = isStatSpreadComplete(storage);
   const visible = onGame && spreadDone;
+  const name = storage.player && typeof storage.player === 'object' ? String(storage.player.name || '') : '';
+  const snapshot = buildHudSnapshot(visible, name, storage);
+
+  if (snapshot === lastHudSnapshot) {
+    return;
+  }
+  lastHudSnapshot = snapshot;
 
   root.classList.toggle('gameplay-stats-hud--hidden', !visible);
   root.setAttribute('aria-hidden', visible ? 'false' : 'true');
@@ -141,7 +163,6 @@ function refreshGameplayStatsHud() {
     return;
   }
 
-  const name = storage.player && typeof storage.player === 'object' ? storage.player.name : '';
   const title = root.querySelector('.gameplay-stats-hud__title');
   if (title) {
     title.textContent = name ? `Status · ${name}` : 'Status';
@@ -153,28 +174,114 @@ function refreshGameplayStatsHud() {
 
 const storageListeners = [];
 
+function decorateHPhoneDeviceModal() {
+  const container = document.querySelector('#monogatari [data-screen="game"] choice-container.hell-story-hphone-device');
+  if (!container) {
+    return;
+  }
+  const wrapper = container.querySelector('[data-content="wrapper"]');
+  if (!wrapper || container.querySelector('.hphone-device__top')) {
+    return;
+  }
+
+  const isShop = container.classList.contains('hell-story-hphone-device--shop');
+  const storage = typeof monogatari !== 'undefined' && typeof monogatari.storage === 'function' ? monogatari.storage() : {};
+  const souls = storage.money ?? 0;
+  const blocks = storage.dayStamina ?? 0;
+  const buff = storage.activeItemName ? String(storage.activeItemName) : '';
+  const playerName = storage.player && storage.player.name ? String(storage.player.name) : 'Soul';
+
+  const topChrome = document.createElement('div');
+  topChrome.className = 'hphone-device__top';
+
+  const speakerBar = document.createElement('div');
+  speakerBar.className = 'hphone-device__earpiece';
+  const cameraDot = document.createElement('span');
+  cameraDot.className = 'hphone-device__camera';
+  speakerBar.appendChild(cameraDot);
+
+  const statusRow = document.createElement('div');
+  statusRow.className = 'hphone-device__status';
+  const carrier = document.createElement('span');
+  carrier.textContent = 'HELL LLC · 666G';
+  const battery = document.createElement('span');
+  battery.textContent = '66%';
+  statusRow.appendChild(carrier);
+  statusRow.appendChild(battery);
+
+  const header = document.createElement('div');
+  header.className = 'hphone-device__header';
+  const sigil = document.createElement('div');
+  sigil.className = 'hphone-device__sigil';
+  const titleWrap = document.createElement('div');
+  titleWrap.className = 'hphone-device__title-wrap';
+  const title = document.createElement('div');
+  title.className = 'hphone-device__title';
+  title.textContent = isShop ? 'HELL-MAZON' : 'H-PHONE';
+  const sub = document.createElement('div');
+  sub.className = 'hphone-device__subtitle';
+  sub.textContent = isShop ? 'SPIRITUALLY BINDING CART' : `INFERNO OS · ${playerName}`;
+  titleWrap.appendChild(title);
+  titleWrap.appendChild(sub);
+  header.appendChild(sigil);
+  header.appendChild(titleWrap);
+
+  const telemetry = document.createElement('div');
+  telemetry.className = 'hphone-device__telemetry';
+  const soulsSpan = document.createElement('span');
+  soulsSpan.textContent = `${souls} Souls`;
+  const blocksSpan = document.createElement('span');
+  blocksSpan.textContent = isShop ? '1 Daily Deal' : `${blocks} Blocks`;
+  telemetry.appendChild(soulsSpan);
+  telemetry.appendChild(blocksSpan);
+
+  topChrome.appendChild(speakerBar);
+  topChrome.appendChild(statusRow);
+  topChrome.appendChild(header);
+  topChrome.appendChild(telemetry);
+
+  if (buff) {
+    const buffTag = document.createElement('div');
+    buffTag.className = 'hphone-device__buff';
+    buffTag.textContent = `Active Buff: ${buff}`;
+    topChrome.appendChild(buffTag);
+  }
+
+  const bottomChrome = document.createElement('div');
+  bottomChrome.className = 'hphone-device__bottom';
+  const homeBar = document.createElement('div');
+  homeBar.className = 'hphone-device__homebar';
+  bottomChrome.appendChild(homeBar);
+
+  container.insertBefore(topChrome, wrapper);
+  container.appendChild(bottomChrome);
+}
+
 function syncCustomOverlays() {
   const onGame = isGameScreenActive();
   const onMain = Boolean(document.querySelector('#monogatari [data-screen="main"].active'));
-  const onLoad = Boolean(document.querySelector('#monogatari [data-screen="load"].active'));
   const logOpen = Boolean(document.querySelector('#monogatari dialog-log.active, #monogatari [data-component="dialog-log"].active'));
 
   if (onMain) {
     document.getElementById('hell-story-hphone')?.remove();
     document.querySelectorAll('.hell-story-hphone, .hell-story-chaos-overlay, .hell-story-logo-sting, #stat-allocation-overlay').forEach((el) => el.remove());
+    document.body.classList.remove('hell-story-center-phone-open');
     return;
   }
 
+  decorateHPhoneDeviceModal();
+
   const phone = document.getElementById('hell-story-hphone');
   if (phone) {
-    if (onLoad) {
-      phone.dataset.hiddenByLoad = '1';
-    }
     phone.style.display = onGame && !logOpen ? '' : 'none';
   }
+  document.body.classList.toggle(
+    'hell-story-center-phone-open',
+    Boolean(phone && phone.classList.contains('hell-story-hphone--center') && onGame && !logOpen)
+  );
 }
 
-function initGameplayStatsHud() {
+function initGameplayStatsHud(onUiSyncCallbacks = []) {
   const originalStorage = monogatari.storage;
   monogatari.storage = function patchedStorage(...args) {
     const result = originalStorage.apply(this, args);
@@ -187,24 +294,43 @@ function initGameplayStatsHud() {
     return result;
   };
 
-  refreshGameplayStatsHud();
-  syncCustomOverlays();
-  setInterval(() => {
+  const runUiSync = () => {
     refreshGameplayStatsHud();
     syncCustomOverlays();
-  }, 400);
+    for (const cb of onUiSyncCallbacks) {
+      if (typeof cb === 'function') {
+        cb();
+      }
+    }
+  };
+
+  runUiSync();
+  window.setInterval(() => {
+    refreshGameplayStatsHud();
+    syncCustomOverlays();
+  }, 1000);
 
   const host = document.getElementById('monogatari');
   if (host) {
-    const mo = new MutationObserver(() => {
-      refreshGameplayStatsHud();
-      syncCustomOverlays();
-    });
-    mo.observe(host, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    let rafPending = false;
+    const scheduleUiSync = () => {
+      if (rafPending) {
+        return;
+      }
+      rafPending = true;
+      window.requestAnimationFrame(() => {
+        rafPending = false;
+        runUiSync();
+      });
+    };
+
+    const mo = new MutationObserver(scheduleUiSync);
+    mo.observe(host, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
 
     host.addEventListener('click', (event) => {
       if (event.target.closest('[data-screen="load"] [data-component="save-slot"]')) {
         document.getElementById('hell-story-hphone')?.remove();
+        document.body.classList.remove('hell-story-center-phone-open');
       }
     });
   }
@@ -279,6 +405,9 @@ function syncConfiguredTextSpeed() {
   }
 }
 
+const TYPED_TAG_STICKY_RE = /\{(?:pause|speed):\d+\}/y;
+const HTML_ENTITY_STICKY_RE = /&[a-zA-Z0-9#]+;/y;
+
 function hasTrailingVisibleText(str, fromIndex) {
   let i = fromIndex;
   while (i < str.length) {
@@ -290,8 +419,8 @@ function hasTrailingVisibleText(str, fromIndex) {
       continue;
     }
     if (ch === '{') {
-      const rest = str.slice(i);
-      const tag = /^\{(?:pause|speed):\d+\}/.exec(rest);
+      TYPED_TAG_STICKY_RE.lastIndex = i;
+      const tag = TYPED_TAG_STICKY_RE.exec(str);
       if (tag) {
         i += tag[0].length;
         continue;
@@ -328,7 +457,8 @@ function injectPunctuationPauses(htmlString, commaPauseMs, periodPauseMs) {
 
     // Preserve Monogatari/Typed inline {pause:N} and {speed:N} tags untouched.
     if (ch === '{') {
-      const tag = /^\{(?:pause|speed):\d+\}/.exec(htmlString.slice(i));
+      TYPED_TAG_STICKY_RE.lastIndex = i;
+      const tag = TYPED_TAG_STICKY_RE.exec(htmlString);
       if (tag) {
         out += tag[0];
         i += tag[0].length;
@@ -338,7 +468,8 @@ function injectPunctuationPauses(htmlString, commaPauseMs, periodPauseMs) {
 
     // Preserve HTML entities untouched.
     if (ch === '&') {
-      const ent = /^&[a-zA-Z0-9#]+;/.exec(htmlString.slice(i));
+      HTML_ENTITY_STICKY_RE.lastIndex = i;
+      const ent = HTML_ENTITY_STICKY_RE.exec(htmlString);
       if (ent) {
         out += ent[0];
         i += ent[0].length;
@@ -495,8 +626,25 @@ function createStatUiSfxEngine() {
       filter.frequency.setValueAtTime(filterHz, startTime);
       osc.connect(filter);
       filter.connect(gain);
+      osc.onended = () => {
+        try {
+          osc.disconnect();
+          filter.disconnect();
+          gain.disconnect();
+        } catch {
+          // Ignore already-disconnected nodes.
+        }
+      };
     } else {
       osc.connect(gain);
+      osc.onended = () => {
+        try {
+          osc.disconnect();
+          gain.disconnect();
+        } catch {
+          // Ignore already-disconnected nodes.
+        }
+      };
     }
 
     gain.connect(masterGain);
@@ -519,6 +667,15 @@ function createStatUiSfxEngine() {
     src.connect(filter);
     filter.connect(gain);
     gain.connect(masterGain);
+    src.onended = () => {
+      try {
+        src.disconnect();
+        filter.disconnect();
+        gain.disconnect();
+      } catch {
+        // Ignore already-disconnected nodes.
+      }
+    };
     src.start(startTime);
     src.stop(startTime + duration + 0.005);
   }
@@ -732,7 +889,11 @@ function initGlobalMenuSfx(uiSfx) {
     const choiceBtn = event.target.closest('#monogatari [data-component="choice-container"] button[data-choice]');
     if (choiceBtn) {
       const doTarget = choiceBtn.dataset.do || '';
-      uiSfx.play(/Date(?:Lily|Lucy|Sam|Belle|Molly)1/.test(doTarget) ? 'dateSelect' : 'choice');
+      if (choiceBtn.closest('.hell-story-hphone-device')) {
+        uiSfx.play(doTarget.includes('HPhoneClose') ? 'hphoneClose' : 'hphoneTap');
+      } else {
+        uiSfx.play(/Date(?:Lily|Lucy|Sam|Belle|Molly)1/.test(doTarget) ? 'dateSelect' : 'choice');
+      }
       return;
     }
 
@@ -932,6 +1093,100 @@ function createBlipAudioEngine() {
   return { play, stopAll };
 }
 
+function pushHPhoneLiveMessage(speakerId, rawHtml) {
+  const caption = document.getElementById('hell-story-hphone-live-caption');
+  if (caption) {
+    const captionText = stripHtmlTags(rawHtml).trim();
+    if (captionText) {
+      caption.textContent = speakerId === 'y' ? `You: ${captionText}` : captionText;
+    }
+    return;
+  }
+
+  const chat = document.getElementById('hell-story-hphone-live-chat');
+  if (!chat) {
+    return;
+  }
+  const text = stripHtmlTags(rawHtml).trim();
+  if (!text) {
+    return;
+  }
+
+  const msgKey = `${speakerId || 'narrator'}|${text}`;
+  const existingChildren = [...chat.children];
+  const existingIdx = existingChildren.findIndex((el) => el.dataset && el.dataset.msgKey === msgKey);
+  if (existingIdx !== -1) {
+    for (let i = existingChildren.length - 1; i > existingIdx; i--) {
+      existingChildren[i].remove();
+    }
+    chat.scrollTop = chat.scrollHeight;
+    return;
+  }
+
+  if (text.toLowerCase().includes('message deletes itself')) {
+    chat.textContent = '';
+    const pill = document.createElement('div');
+    pill.className = 'hell-story-hphone__system-pill hell-story-hphone__system-pill--deleted';
+    pill.dataset.msgKey = msgKey;
+    pill.textContent = 'Message deleted by sender';
+    chat.appendChild(pill);
+    return;
+  }
+
+  let senderLabel = '';
+  let senderColor = '';
+  let bodyText = text;
+  let isYou = false;
+
+  if (speakerId === 'y') {
+    isYou = true;
+    senderLabel = 'You';
+  } else if (speakerId && speakerId !== 'narrator' && speakerId !== 'centered') {
+    const ch = typeof monogatari !== 'undefined' && typeof monogatari.character === 'function'
+      ? monogatari.character(speakerId)
+      : null;
+    senderLabel = (ch && ch.name) ? String(ch.name) : speakerId.toUpperCase();
+    senderColor = (ch && ch.color) ? String(ch.color) : '#ff8a8f';
+  } else {
+    const match = /^([A-Za-z0-9_-]+)\s*:\s*(.+)$/.exec(text);
+    if (match) {
+      senderLabel = match[1];
+      bodyText = match[2];
+      senderColor = senderLabel.toLowerCase() === 'h-phone' ? '#ff9499' : '#ff5a64';
+    } else {
+      const pill = document.createElement('div');
+      pill.className = 'hell-story-hphone__system-pill';
+      pill.dataset.msgKey = msgKey;
+      pill.textContent = text;
+      chat.appendChild(pill);
+      chat.scrollTop = chat.scrollHeight;
+      return;
+    }
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = `hell-story-hphone__bubble ${isYou ? 'hell-story-hphone__bubble--you' : 'hell-story-hphone__bubble--them'}`;
+  bubble.dataset.msgKey = msgKey;
+
+  if (!isYou && senderLabel) {
+    const sender = document.createElement('div');
+    sender.className = 'hell-story-hphone__sender';
+    if (senderColor) {
+      sender.style.color = senderColor;
+    }
+    sender.textContent = senderLabel;
+    bubble.appendChild(sender);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'hell-story-hphone__bubble-text';
+  body.textContent = bodyText;
+  bubble.appendChild(body);
+
+  chat.appendChild(bubble);
+  chat.scrollTop = chat.scrollHeight;
+}
+
 function initDialogTypingAndBlips() {
   if (typeof monogatari === 'undefined' || typeof monogatari.action !== 'function') {
     return;
@@ -948,13 +1203,10 @@ function initDialogTypingAndBlips() {
   let observedEl = null;
   let lastVisibleText = '';
 
-  let stopTypingOnLeave = null;
-
   function stopTypingSession() {
     activeTyping = false;
     blipEngine.stopAll();
   }
-  stopTypingOnLeave = stopTypingSession;
 
   const textObserver = new MutationObserver(() => {
     if (!activeTyping || !observedEl) {
@@ -1045,6 +1297,7 @@ function initDialogTypingAndBlips() {
   if (DialogAction && DialogAction.prototype) {
     const origDisplayDialog = DialogAction.prototype.displayDialog;
     DialogAction.prototype.displayDialog = function(dialogStr, clearStr, speakerId, shouldAnimate) {
+      pushHPhoneLiveMessage(speakerId, clearStr || dialogStr);
       const prepared = prepareDialogueForTyping(dialogStr, clearStr, speakerId, shouldAnimate);
       isStartingDialog = true;
       try {
@@ -1145,16 +1398,6 @@ function initDialogTypingAndBlips() {
     }
   });
 
-  const host = document.getElementById('monogatari');
-  if (host) {
-    const screenObserver = new MutationObserver(() => {
-      if (!isGameScreenActive() && typeof stopTypingOnLeave === 'function') {
-        stopTypingOnLeave();
-      }
-    });
-    screenObserver.observe(host, { subtree: true, attributes: true, attributeFilter: ['class'] });
-  }
-
   const speedSlider = document.querySelector('#monogatari [data-action="set-text-speed"]');
   if (speedSlider) {
     speedSlider.addEventListener('input', () => {
@@ -1168,15 +1411,21 @@ function initDialogTypingAndBlips() {
       }
     });
   }
+
+  return () => {
+    if (!isGameScreenActive()) {
+      stopTypingSession();
+    }
+  };
 }
 
 // This runs once the page is ready and starts the Monogatari engine.
 $_ready(() => {
   monogatari.init('#monogatari').then(() => {
     console.log('Monogatari initialized');
-    initSpeakingSpriteBounce();
-    initGameplayStatsHud();
-    initDialogTypingAndBlips();
+    const refreshSpeakingSprite = initSpeakingSpriteBounce();
+    const stopBlipsIfNotInGame = initDialogTypingAndBlips();
+    initGameplayStatsHud([refreshSpeakingSprite, stopBlipsIfNotInGame]);
     const statSfxEngine = createStatUiSfxEngine();
     window.playStatAllocationSfx = (eventType, detail) => statSfxEngine.play(eventType, detail);
     initGlobalMenuSfx(statSfxEngine);
@@ -1234,26 +1483,35 @@ function createDebugDisplay() {
     }
 
     const keys = Object.keys(storage).sort();
+    debugContent.textContent = '';
 
-    debugContent.innerHTML = keys.map((key) => {
+    for (const key of keys) {
       const value = storage[key];
       let displayValue;
 
-      if (typeof value === 'object') {
+      if (typeof value === 'object' && value !== null) {
         displayValue = JSON.stringify(value, null, 2);
       } else if (typeof value === 'boolean') {
         displayValue = value ? 'true' : 'false';
       } else {
-        displayValue = value;
+        displayValue = String(value);
       }
 
-      return `
-        <div style="margin-bottom: 8px; padding: 5px; background: rgba(0, 0, 0, 0.3); border-radius: 4px;">
-          <span style="color: #ffcccc; font-weight: bold;">${key}:</span>
-          <span style="color: #ffffff; margin-left: 5px;">${displayValue}</span>
-        </div>
-      `;
-    }).join('');
+      const row = document.createElement('div');
+      row.style.cssText = 'margin-bottom: 8px; padding: 5px; background: rgba(0, 0, 0, 0.3); border-radius: 4px;';
+
+      const keySpan = document.createElement('span');
+      keySpan.style.cssText = 'color: #ffcccc; font-weight: bold;';
+      keySpan.textContent = `${key}:`;
+
+      const valSpan = document.createElement('span');
+      valSpan.style.cssText = 'color: #ffffff; margin-left: 5px; white-space: pre-wrap;';
+      valSpan.textContent = displayValue;
+
+      row.appendChild(keySpan);
+      row.appendChild(valSpan);
+      debugContent.appendChild(row);
+    }
   }
 
   updateDebugDisplay();
