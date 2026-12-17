@@ -151,11 +151,11 @@ monogatari.storage({
  */
 monogatari.characters({
     y: { name: 'You'},
-    li: { name: 'Lily', color: '#d96f72', sprites: { normal: 'lily.png', happy: 'placeholders/lily_happy.png', sad: 'placeholders/lily_sad.png', angry: 'placeholders/lily_angry.png', flustered: 'placeholders/lily_flustered.png', smug: 'placeholders/lily_smug.png' }},
-    lu: { name: 'Lucy', color: '#9797bb', sprites: { normal: 'lucy.png', happy: 'placeholders/lucy_happy.png', sad: 'placeholders/lucy_sad.png', angry: 'placeholders/lucy_angry.png', flustered: 'placeholders/lucy_flustered.png', smug: 'placeholders/lucy_smug.png' } },
-    b: { name: 'Belle', color: '#9370db', sprites: { normal: 'belle.png', happy: 'placeholders/belle_happy.png', sad: 'placeholders/belle_sad.png', angry: 'placeholders/belle_angry.png', flustered: 'placeholders/belle_flustered.png', smug: 'placeholders/belle_smug.png' } },
-    s: { name: 'Sam', color: '#ff989f', sprites: { normal: 'sam.png', happy: 'placeholders/sam_happy.png', sad: 'placeholders/sam_sad.png', angry: 'placeholders/sam_angry.png', flustered: 'placeholders/sam_flustered.png', smug: 'placeholders/sam_smug.png' } },
-    m: { name: 'Molly', color: '#b6e9ba', sprites: { normal: 'molly.png', happy: 'placeholders/molly_happy.png', sad: 'placeholders/molly_sad.png', angry: 'placeholders/molly_angry.png', flustered: 'placeholders/molly_flustered.png', smug: 'placeholders/molly_smug.png' } }
+    li: { name: 'Lily', color: '#d96f72', sprites: { normal: 'lily.png', happy: 'placeholders/lily_happy.png', unhappy: 'placeholders/lily_unhappy.png', sad: 'placeholders/lily_sad.png', angry: 'placeholders/lily_angry.png', flustered: 'placeholders/lily_flustered.png', smug: 'placeholders/lily_smug.png' }},
+    lu: { name: 'Lucy', color: '#9797bb', sprites: { normal: 'lucy.png', happy: 'placeholders/lucy_happy.png', unhappy: 'placeholders/lucy_unhappy.png', sad: 'placeholders/lucy_sad.png', angry: 'placeholders/lucy_angry.png', flustered: 'placeholders/lucy_flustered.png', smug: 'placeholders/lucy_smug.png' } },
+    b: { name: 'Belle', color: '#9370db', sprites: { normal: 'belle.png', happy: 'placeholders/belle_happy.png', unhappy: 'placeholders/belle_unhappy.png', sad: 'placeholders/belle_sad.png', angry: 'placeholders/belle_angry.png', flustered: 'placeholders/belle_flustered.png', smug: 'placeholders/belle_smug.png' } },
+    s: { name: 'Sam', color: '#ff989f', sprites: { normal: 'sam.png', happy: 'placeholders/sam_happy.png', unhappy: 'placeholders/sam_unhappy.png', sad: 'placeholders/sam_sad.png', angry: 'placeholders/sam_angry.png', flustered: 'placeholders/sam_flustered.png', smug: 'placeholders/sam_smug.png' } },
+    m: { name: 'Molly', color: '#b6e9ba', sprites: { normal: 'molly.png', happy: 'placeholders/molly_happy.png', unhappy: 'placeholders/molly_unhappy.png', sad: 'placeholders/molly_sad.png', angry: 'placeholders/molly_angry.png', flustered: 'placeholders/molly_flustered.png', smug: 'placeholders/molly_smug.png' } }
 });
 
 /* ===== HELPER FUNCTIONS =====
@@ -992,7 +992,7 @@ monogatari.script({
 
     'StatAllocation_Screen': [
         showStatAllocation(),
-        'show character b normal at bigLeft with fadeIn',
+        'show character b unhappy at bigLeft with fadeIn', // EXPRESSION: Belle unhappy — swap in belle_unhappy.png when drawn.
         'b Okay. That is...not good, but it is data.',
         'y Do I pass?',
         'hide character b with fadeOut',
@@ -1125,7 +1125,7 @@ monogatari.script({
         { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump DayGymGood', False: 'jump DayGymFail' }}
     ],
     'DayGymGood': ['H-Phone: {{_lastCheckText}}.', changeVar('STRENGTH', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('samAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'You get the bar up. The screaming weights go briefly silent, like they are embarrassed on your behalf.', 's Adequate. Disturbingly adequate.', 'y Was that a compliment?', 's It was a tactical observation. Treasure it quietly.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'DayGymFail': ['H-Phone: {{_lastCheckText}}.', changeVar('STRENGTH', 1), 'H-Phone: {{_lastChangeText}}.', 'The barbell rises three inches, makes direct eye contact, and returns to the rack with legal authority.', 's You survived. That is the lowest possible form of victory.', 'y I will put it on my resume.', 's Do not. I will check.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayGymFail': ['H-Phone: {{_lastCheckText}}.', changeVar('STRENGTH', 1), 'H-Phone: {{_lastChangeText}}.', 'The barbell rises three inches, makes direct eye contact, and returns to the rack with legal authority.', 'show character s unhappy at bigLeft with fadeIn', /* EXPRESSION: Sam unhappy — swap in sam_unhappy.png when drawn. */ 's You survived. That is the lowest possible form of victory.', 'y I will put it on my resume.', 's Do not. I will check.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
 
     'DayParkour': [
         'show scene dayParkour with fadeIn',
@@ -1138,7 +1138,7 @@ monogatari.script({
         { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump DayParkourGood', False: 'jump DayParkourFail' }}
     ],
     'DayParkourGood': ['H-Phone: {{_lastCheckText}}.', changeVar('DEXTERITY', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('lucyAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'You clear the last gap, land badly, recover worse, and somehow make it look intentional.', 'lu Efficient. I may put that in a memo.', 'y Please title it: Mortal Briefly Useful.', 'lu Already drafted.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'DayParkourFail': ['H-Phone: {{_lastCheckText}}.', changeVar('DEXTERITY', 1), 'H-Phone: {{_lastChangeText}}.', 'You miss a platform and are caught by a safety net made of disappointed hands.', 'lu You fell with memorable commitment.', 'y That sounds almost positive.', 'lu It is not. But it is memorable.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayParkourFail': ['H-Phone: {{_lastCheckText}}.', changeVar('DEXTERITY', 1), 'H-Phone: {{_lastChangeText}}.', 'You miss a platform and are caught by a safety net made of disappointed hands.', 'show character lu unhappy at bigLeft with fadeIn', /* EXPRESSION: Lucy unhappy — swap in lucy_unhappy.png when drawn. */ 'lu You fell with memorable commitment.', 'y That sounds almost positive.', 'lu It is not. But it is memorable.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
 
     'DayPool': [
         'show scene dayPool with fadeIn',
@@ -1153,7 +1153,7 @@ monogatari.script({
         { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump DayPoolGood', False: 'jump DayPoolFail' }}
     ],
     'DayPoolGood': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('lilyAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'You power through the heat without blistering, which visibly surprises even Lily.', 'li Look at you. Still intact and barely steaming. Dangerous.', 'y That is the nicest thing anyone has said about my survival rate.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'DayPoolFail': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', 'You make it half a lap before scrambling onto the tile with the dignity of boiled spaghetti.', 'li A for effort, darling. Next time, hydrate before touching magma.', 'y I hate premium wellness.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayPoolFail': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', 'You make it half a lap before scrambling onto the tile with the dignity of boiled spaghetti.', 'show character li unhappy at bigLeft with fadeIn', /* EXPRESSION: Lily unhappy — swap in lily_unhappy.png when drawn. */ 'li A for effort, darling. Next time, hydrate before touching magma.', 'y I hate premium wellness.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
 
     'DayRead': [
         'show scene dayLibrary with fadeIn',
@@ -1166,7 +1166,7 @@ monogatari.script({
         { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump DayReadGood', False: 'jump DayReadFail' }}
     ],
     'DayReadGood': ['H-Phone: {{_lastCheckText}}.', changeVar('INTELLIGENCE', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('belleAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'You spot a recursive footnote hiding inside another footnote like a coward.', 'b Oh. That was actually a very good observation.', 'y I understood half of it.', 'b In Archives work, that is basically fluency.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'DayReadFail': ['H-Phone: {{_lastCheckText}}.', changeVar('INTELLIGENCE', 1), 'H-Phone: {{_lastChangeText}}.', 'You open a book upside down. The book takes this personally and turns your bookmark into ash.', 'b That answer is wrong, but in an educational direction.', 'y Is that better than regular wrong?', 'b Marginally. Please cherish marginally.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayReadFail': ['H-Phone: {{_lastCheckText}}.', changeVar('INTELLIGENCE', 1), 'H-Phone: {{_lastChangeText}}.', 'You open a book upside down. The book takes this personally and turns your bookmark into ash.', 'show character b unhappy at bigLeft with fadeIn', /* EXPRESSION: Belle unhappy — swap in belle_unhappy.png when drawn. */ 'b That answer is wrong, but in an educational direction.', 'y Is that better than regular wrong?', 'b Marginally. Please cherish marginally.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
 
     'DayChill': [
         'show scene dayMeditation with fadeIn',
@@ -1179,7 +1179,7 @@ monogatari.script({
         { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump DayChillGood', False: 'jump DayChillFail' }}
     ],
     'DayChillGood': ['H-Phone: {{_lastCheckText}}.', changeVar('WISDOM', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('mollyAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'For one impossible moment, Hell goes quiet. Even Molly whispers.', 'm Whoa. You got inner peace hands.', 'y I do not know what that means.', 'm Me neither, but I felt it in my punching soul.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'DayChillFail': ['H-Phone: {{_lastCheckText}}.', changeVar('WISDOM', 1), 'H-Phone: {{_lastChangeText}}.', 'Your mind clears completely, then immediately fills with the phrase bone chandelier on repeat.', 'm Your aura fell down the stairs, but it got back up.', 'y Inspirational?', 'm Injured, but inspirational.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayChillFail': ['H-Phone: {{_lastCheckText}}.', changeVar('WISDOM', 1), 'H-Phone: {{_lastChangeText}}.', 'Your mind clears completely, then immediately fills with the phrase bone chandelier on repeat.', 'show character m unhappy at bigLeft with fadeIn', /* EXPRESSION: Molly unhappy — swap in molly_unhappy.png when drawn. */ 'm Your aura fell down the stairs, but it got back up.', 'y Inspirational?', 'm Injured, but inspirational.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
 
     'DayParty': [
         'show scene daySocialClub with fadeIn',
@@ -1192,7 +1192,7 @@ monogatari.script({
         { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump DayPartyGood', False: 'jump DayPartyFail' }}
     ],
     'DayPartyGood': ['H-Phone: {{_lastCheckText}}.', changeVar('RIZZ', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('lilyAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'You work the room so well a duke of pestilence asks if you have representation.', 'li Look at you. Charming without immediately requiring legal counsel.', 'y Is that rare?', 'li In Hell? That is basically marriage material. Do not panic.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'DayPartyFail': ['H-Phone: {{_lastCheckText}}.', changeVar('RIZZ', 1), 'H-Phone: {{_lastChangeText}}.', 'You deliver a compliment so awkward it somehow becomes a minor haunting.', 'li Rough landing, but cute debris field.', 'y I died less dramatically than that sentence.', 'li Good. Then we can rebuild you with better lighting.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayPartyFail': ['H-Phone: {{_lastCheckText}}.', changeVar('RIZZ', 1), 'H-Phone: {{_lastChangeText}}.', 'You deliver a compliment so awkward it somehow becomes a minor haunting.', 'show character li unhappy at bigLeft with fadeIn', /* EXPRESSION: Lily unhappy — swap in lily_unhappy.png when drawn. */ 'li Rough landing, but cute debris field.', 'y I died less dramatically than that sentence.', 'li Good. Then we can rebuild you with better lighting.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
 
     'HPhone': [
         'show scene hellOrientation with fadeIn',
@@ -1577,6 +1577,7 @@ monogatari.script({
         'li It is if you are hot enough.',
         'y Lily.',
         'Her smile falters.',
+        'show character li unhappy at bigLeft with fadeIn', // EXPRESSION: Lily unhappy — swap in lily_unhappy.png when drawn.
         'li I do not know.',
         'The honesty is so sudden it feels like the room loses pressure.',
         'li It was not a mistake. But if you treat it like destiny, I will make it one.',
@@ -1587,6 +1588,7 @@ monogatari.script({
     // Morning hook establishes the long-term Lily route question: what happens after the easy part?
     'LilyMorningHook': [
         'show scene dateLilyRoom with fadeIn',
+        'show character li normal at bigLeft with fadeIn',
         'You wake before Hell’s fake morning fully bleeds through the curtains.',
         'For one impossible second, you forget where you are.',
         'Then the minibar growls.',
@@ -1651,6 +1653,7 @@ monogatari.script({
         'y Then why are we here?',
         'lu Because their milkshakes are transcendent and I contain multitudes.',
         'A blob of infernal chili splatters Lucy\'s blazer.',
+        'show character lu unhappy at bigLeft with fadeIn', // EXPRESSION: Lucy unhappy — swap in lucy_unhappy.png when drawn.
         { Choice: {
             Dialog: 'Food fight response?',
             Defuse: { Text: 'Defuse the food fight.', Do: 'jump LucyDefuse' },
@@ -1701,7 +1704,7 @@ monogatari.script({
     ],
     'SamFullChallenge': [changeVar('samAffection', 1), 'y No mercy. Unleash the ritual.', 's Brave. Foolish. Efficient.', 'jump SamEnd'],
     'SamHandicap': ['y Maybe a slight tactical handicap for unit cohesion?', 's Very well. Even elite soldiers begin with humiliating training wheels.', 'jump SamEnd'],
-    'SamEnd': ['For an hour, Sam turns bowling into siege warfare. Pins explode. Imps flee. The snack counter catches fire twice.', 'On the final frame, the Squintyblinker wobbles, blinks wrong, and misses one single pin.', 's ...', 'The silence is absolute.', 's This abysmal performance shall not be soon forgotten.', 'y It was the ball\'s fault.', 'Sam looks at you. The rage does not vanish, but it changes shape.',
+    'SamEnd': ['For an hour, Sam turns bowling into siege warfare. Pins explode. Imps flee. The snack counter catches fire twice.', 'On the final frame, the Squintyblinker wobbles, blinks wrong, and misses one single pin.', 'show character s unhappy at bigLeft with fadeIn', /* EXPRESSION: Sam unhappy — swap in sam_unhappy.png when drawn. */ 's ...', 'The silence is absolute.', 's This abysmal performance shall not be soon forgotten.', 'y It was the ball\'s fault.', 'Sam looks at you. The rage does not vanish, but it changes shape.',
         'show character s flustered at bigLeft with fadeIn', /* EXPRESSION: Sam flustered — swap in sam_flustered.png when drawn. */ 's Obviously.', 's There will be a rematch.', 'y Looking forward to it, General.', 's Do not make it sound pleasant.', 'jump BigD_Message'],
 
     'DateBelle1': [
@@ -1722,6 +1725,7 @@ monogatari.script({
         'y Holy shit. That is the biggest section.',
         'b Yes.',
         'She laughs nervously, then immediately looks like she regrets making sound.',
+        'show character b unhappy at bigLeft with fadeIn', // EXPRESSION: Belle unhappy — swap in belle_unhappy.png when drawn.
         'b That is why I asked you here. I let it get out of hand.',
         'b This is a horrible first date. I dragged you into my work because I cannot relax until the work stops screaming.',
         { Choice: {
@@ -1730,8 +1734,8 @@ monogatari.script({
             Joke: { Text: 'Joke about cart sinners.', Do: 'jump BelleJoke' }
         }}
     ],
-    'BelleReassure': [changeVar('belleAffection', 2), 'y Hey. You asked for help. That is not horrible. That is honest.', 'b Honest sounds less shameful when you say it.', 'jump BelleCarts'],
-    'BelleJoke': [changeVar('belleAffection', 1), 'y For what it is worth, these people deserve consequences.', 'b Thank you. I have always said cart abandonment is civilization\'s quietest confession.', 'jump BelleCarts'],
+    'BelleReassure': [changeVar('belleAffection', 2), 'show character b normal at bigLeft with fadeIn', 'y Hey. You asked for help. That is not horrible. That is honest.', 'b Honest sounds less shameful when you say it.', 'jump BelleCarts'],
+    'BelleJoke': [changeVar('belleAffection', 1), 'show character b normal at bigLeft with fadeIn', 'y For what it is worth, these people deserve consequences.', 'b Thank you. I have always said cart abandonment is civilization\'s quietest confession.', 'jump BelleCarts'],
     'BelleCarts': [
         'You and Belle sort spectral carts into categories: Lazy, Raining, I Have Kids, and Just A Bad Person.',
         'b Careful with that one. It still has a purse in it.',
@@ -1773,6 +1777,7 @@ monogatari.script({
         'y Because you destroy demons?',
         'm Because I destroy expectations. And sometimes demons. And once a buffet.',
         'The floor explodes.',
+        'show character m unhappy at bigLeft with fadeIn', // EXPRESSION: Molly unhappy — swap in molly_unhappy.png when drawn.
         'Kezavaldraak: FOOLISH DEMONS! Your games have awakened Kezavaldraak from volcanic slumber!',
         'm Well, well, if it is not my oldest frenemy.',
         'y You know him?',
@@ -1783,8 +1788,8 @@ monogatari.script({
             Support: { Text: 'Support Molly directly.', Do: 'jump MollySupport' }
         }}
     ],
-    'MollyTrashTalk': [changeVar('mollyAffection', 1), 'y Hey, gecko-breath! Didn\'t your pit momma teach you not to make a scene on date night?', 'm That was disgusting. I loved every syllable.', 'jump MollyEnd'],
-    'MollySupport': [changeVar('mollyAffection', 2), 'y Molly\'s got this. I am just here to witness greatness and maybe hold her hair.', 'm Ohhh, sweet emotional support with a side of violence. My favorite combo meal.', 'jump MollyEnd'],
+    'MollyTrashTalk': [changeVar('mollyAffection', 1), 'show character m normal at bigLeft with fadeIn', 'y Hey, gecko-breath! Didn\'t your pit momma teach you not to make a scene on date night?', 'm That was disgusting. I loved every syllable.', 'jump MollyEnd'],
+    'MollySupport': [changeVar('mollyAffection', 2), 'show character m normal at bigLeft with fadeIn', 'y Molly\'s got this. I am just here to witness greatness and maybe hold her hair.', 'm Ohhh, sweet emotional support with a side of violence. My favorite combo meal.', 'jump MollyEnd'],
     'MollyEnd': ['The fight becomes less a battle and more a wrestling pay-per-view with property damage.', 'm Say my name, ugly!', 'Kezavaldraak: Demon...Destroyer...', 'm That\'s right!', 'With one final impossible suplex, Molly sends Kezavaldraak crashing into the target wall. The axes spell out: DATE NIGHT.', 'Molly stumbles, laughing, then nearly collapses into your arms.',
         'show character m happy at bigLeft with fadeIn', /* EXPRESSION: Molly happy — swap in molly_happy.png when drawn. */ 'y I got you.', 'm Heh. Fancy meeting you in the smoldering ruins of our devastatingly romantic date night.', 'For once, her voice is quiet.', 'm You do not think I am too much?', 'y Molly, we are in Hell. Too much is the dress code.', 'm Good. Because next time I am bringing fireworks.', 'jump BigD_Message'],
 

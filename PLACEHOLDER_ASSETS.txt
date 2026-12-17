@@ -58,12 +58,13 @@ NEEDS ART (currently linked to PLACEHOLDER PNGs):
 ================================================================================
 2. CHARACTER EXPRESSIONS (Transparent PNG in assets/characters/)
 ================================================================================
-Each girl already has her base "normal" sprite drawn. All 5 alternate expression
-keys (happy, sad, angry, flustered, smug) are linked to PLACEHOLDER PNGs with the
+Each girl already has her base "normal" sprite drawn. All 6 alternate expression
+keys (happy, unhappy, sad, angry, flustered, smug) are linked to PLACEHOLDER PNGs with the
 base character visible plus a top "PLACEHOLDER" label.
 
 LILY (key: li) — Normal: assets/characters/lily.png
 - happy     -> assets/characters/placeholders/lily_happy.png     [WIRED in DateLily1]
+- unhappy   -> assets/characters/placeholders/lily_unhappy.png   [WIRED in DayPoolFail, DayPartyFail, LilyAftercareDoubt]
 - sad       -> assets/characters/placeholders/lily_sad.png       [Ready for script]
 - angry     -> assets/characters/placeholders/lily_angry.png     [Ready for script]
 - flustered -> assets/characters/placeholders/lily_flustered.png [Ready for script]
@@ -71,6 +72,7 @@ LILY (key: li) — Normal: assets/characters/lily.png
 
 LUCY (key: lu) — Normal: assets/characters/lucy.png
 - happy     -> assets/characters/placeholders/lucy_happy.png     [WIRED in LucyEnd]
+- unhappy   -> assets/characters/placeholders/lucy_unhappy.png   [WIRED in DayParkourFail, LucyDiner]
 - sad       -> assets/characters/placeholders/lucy_sad.png       [Ready for script]
 - angry     -> assets/characters/placeholders/lucy_angry.png     [Ready for script]
 - flustered -> assets/characters/placeholders/lucy_flustered.png [Ready for script]
@@ -78,6 +80,7 @@ LUCY (key: lu) — Normal: assets/characters/lucy.png
 
 BELLE (key: b) — Normal: assets/characters/belle.png
 - happy     -> assets/characters/placeholders/belle_happy.png    [WIRED in BelleEnd]
+- unhappy   -> assets/characters/placeholders/belle_unhappy.png  [WIRED in StatAllocation_Screen, DayReadFail, DateBelle1]
 - sad       -> assets/characters/placeholders/belle_sad.png      [Ready for script]
 - angry     -> assets/characters/placeholders/belle_angry.png    [Ready for script]
 - flustered -> assets/characters/placeholders/belle_flustered.png[Ready for script]
@@ -85,6 +88,7 @@ BELLE (key: b) — Normal: assets/characters/belle.png
 
 SAM (key: s) — Normal: assets/characters/sam.png
 - happy     -> assets/characters/placeholders/sam_happy.png      [Ready for script]
+- unhappy   -> assets/characters/placeholders/sam_unhappy.png    [WIRED in DayGymFail, SamEnd]
 - sad       -> assets/characters/placeholders/sam_sad.png        [Ready for script]
 - angry     -> assets/characters/placeholders/sam_angry.png      [Ready for script]
 - flustered -> assets/characters/placeholders/sam_flustered.png  [WIRED in SamEnd]
@@ -92,6 +96,7 @@ SAM (key: s) — Normal: assets/characters/sam.png
 
 MOLLY (key: m) — Normal: assets/characters/molly.png
 - happy     -> assets/characters/placeholders/molly_happy.png    [WIRED in MollyEnd]
+- unhappy   -> assets/characters/placeholders/molly_unhappy.png  [WIRED in DayChillFail, MollyAxeRange]
 - sad       -> assets/characters/placeholders/molly_sad.png      [Ready for script]
 - angry     -> assets/characters/placeholders/molly_angry.png    [Ready for script]
 - flustered -> assets/characters/placeholders/molly_flustered.png[Ready for script]
