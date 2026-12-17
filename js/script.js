@@ -88,8 +88,17 @@ monogatari.assets('scenes', {
     'dateMollyWorkshop': 'placeholders/dateMollyWorkshop.png'
 });
 
-/* Sound effects intentionally start empty so missing audio files cannot break the demo. Add keys here only after the matching file exists in assets/sounds. */
-monogatari.assets('sounds', {});
+/* Voice blip SFX for per-character typewriter dialogue (and slot for future SFX). */
+monogatari.assets('sounds', {
+    'blip_lily': 'blip_lily.wav',
+    'blip_lucy': 'blip_lucy.wav',
+    'blip_belle': 'blip_belle.wav',
+    'blip_sam': 'blip_sam.wav',
+    'blip_molly': 'blip_molly.wav',
+    'blip_you': 'blip_you.wav',
+    'blip_narrator': 'blip_narrator.wav',
+    'blip_unknown': 'blip_unknown.wav'
+});
 
 
 /* ===== NOTIFICATIONS & MESSAGES =====
@@ -470,6 +479,9 @@ function showHPhoneUI(mode = 'home') {
                 `;
 
                 document.body.appendChild(phone);
+                if (!existing) {
+                    window.playStatAllocationSfx?.('hphoneOpen');
+                }
                 phone.querySelectorAll('[data-hphone-app]').forEach((button) => {
                     button.addEventListener('click', () => {
                         const app = button.dataset.hphoneApp.toLowerCase();
@@ -498,8 +510,12 @@ function hideHPhoneUI() {
     return {
         Function: {
             Apply: function() {
+                const hadPhone = Boolean(document.getElementById('hell-story-hphone') || document.querySelector('.hell-story-hphone'));
                 document.getElementById('hell-story-hphone')?.remove();
                 document.querySelectorAll('.hell-story-hphone').forEach((phone) => phone.remove());
+                if (hadPhone) {
+                    window.playStatAllocationSfx?.('hphoneClose');
+                }
                 return true;
             },
             Reverse: () => true
@@ -635,17 +651,43 @@ function showStatAllocation() {
                         confirmBtn.textContent = points === 0 ? 'Confirm Stats' : `Use all ${points} points`;
                     };
                     
+                    let lastHoveredButton = null;
+                    overlay.addEventListener('mouseover', (event) => {
+                        const btn = event.target.closest('button');
+                        if (!btn || btn.disabled || btn === lastHoveredButton) {
+                            return;
+                        }
+                        lastHoveredButton = btn;
+                        window.playStatAllocationSfx?.('hover');
+                    });
+                    overlay.addEventListener('mouseout', (event) => {
+                        if (lastHoveredButton && !lastHoveredButton.contains(event.relatedTarget)) {
+                            lastHoveredButton = null;
+                        }
+                    });
+
                     STATS.forEach(s => {
                         overlay.querySelector(`[data-add="${s}"]`).addEventListener('click', () => {
-                            if (stats[s] < 6) { stats[s]++; update(); }
+                            const remaining = 10 - STATS.reduce((sum, key) => sum + (stats[key] - 1), 0);
+                            if (remaining <= 0 || stats[s] >= 6) return;
+                            stats[s]++;
+                            update();
+                            window.playStatAllocationSfx?.('add', { statValue: stats[s] });
+                            if (remaining - 1 === 0) {
+                                window.playStatAllocationSfx?.('ready');
+                            }
                         });
                         overlay.querySelector(`[data-sub="${s}"]`).addEventListener('click', () => {
-                            if (stats[s] > 1) { stats[s]--; update(); }
+                            if (stats[s] <= 1) return;
+                            stats[s]--;
+                            update();
+                            window.playStatAllocationSfx?.('sub', { statValue: stats[s] });
                         });
                     });
                     
                     overlay.querySelector('#confirm-stats').addEventListener('click', () => {
                         if (10 - STATS.reduce((sum, s) => sum + (stats[s] - 1), 0) !== 0) return;
+                        window.playStatAllocationSfx?.('confirm');
                         STATS.forEach(s => storage[s] = stats[s]);
                         storage.completedStatSpread = true;
                         monogatari.storage(storage);
@@ -738,7 +780,6 @@ monogatari.script({
     'CrashLanding': [
         'wait 1000',
         'show scene hellLanding with fadeIn',
-        'play music hellAmbient with loop',
         'You fall through smoke, heat, screaming wind, and at least three layers of municipal zoning violation.',
         'You crash through a wooden announcer table in an explosion of splinters and demonic confetti.',
         showChaosEffect('confetti', 1250),
@@ -906,7 +947,6 @@ monogatari.script({
         'clear',
         'stop music hellAmbient',
         'show scene hellMorning with fadeIn',
-        'play music dayFreeTime with loop',
         setVar('dayStamina', 3),
         'show character m normal at introFarLeft with fadeIn',
         'show character s normal at introLeft with fadeIn',
@@ -1147,7 +1187,6 @@ monogatari.script({
         'clear',
         'stop music dayFreeTime',
         'show scene hellOrientation with fadeIn',
-        'play music nightText with loop',
         showHPhoneUI('message'),
         'H-Phone: AGENDA-666: Nightly Affinity Stabilization Required.',
         'lu Translation: pick someone before your entropy turns into a class-action lawsuit.',
@@ -1627,7 +1666,6 @@ monogatari.script({
         'stop music dateBelle',
         'stop music dateMolly',
         'show scene #000000 with fadeIn',
-        'play music nightText with loop',
         'By the time you get back to your room, Hell feels less impossible and more like a bad neighborhood you are somehow already learning to navigate.',
         'y Day one. Dead. Dating. Bureaucratically unstable.',
         'y *BUZZ*',

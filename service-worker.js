@@ -5,7 +5,7 @@ const name = 'Monogatari';
 
 // The version of the cache, changing this will force everything to be cached
 // again.
-const version = '0.1.1';
+const version = '0.1.2';
 
 const files = [
 
@@ -100,7 +100,9 @@ self.addEventListener ('fetch', (event) => {
 				});
 			}
 
-			const networked = fetch (event.request)
+			const isSameOrigin = new URL(event.request.url).origin === self.location.origin;
+			const networkRequest = isSameOrigin ? new Request(event.request, { cache: 'no-cache' }) : event.request;
+			const networked = fetch (networkRequest)
 				.then (fetchedFromNetwork, unableToResolve)
 				.catch (unableToResolve);
 

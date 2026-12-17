@@ -1,4 +1,4 @@
-﻿/**
+/**
  * =============================================================================
  * This is the file where all your styling should go in.
  * Instead of modifying the styles found in the monogatari.css file or others,
@@ -24,7 +24,13 @@ body {
 	font-family: system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
+:root,
 #monogatari {
+	--main-color: #cf171f;
+	--text-color: #fff0e8;
+	--screen-background-color: #070507;
+	--character-name-color: #ff8a8f;
+	--quick-menu-text-color: #fff0e8;
 	--hell-ui-black: #070707;
 	--hell-ui-panel: rgba(18, 10, 10, 0.94);
 	--hell-ui-panel-soft: rgba(34, 11, 12, 0.86);
@@ -86,7 +92,7 @@ body {
 .gameplay-stats-hud__list+.gameplay-stats-hud__list {
 	margin-top: 0.45rem;
 	padding-top: 0.45rem;
-	border-top: 1px solid rgba(57, 255, 107, 0.25);
+	border-top: 1px solid rgba(255, 92, 98, 0.32);
 }
 
 .gameplay-stats-hud__row {
@@ -604,15 +610,20 @@ button:hover {
 }
 
 /* Character Images Styles */
-[data-screen="game"] [data-character] {
+[data-screen="game"] [data-character]:not([data-visibility="invisible"]):not(.fadeOut) {
 	opacity: 1 !important;
 	visibility: visible !important;
 }
 
-[data-screen="game"] [data-character]:not(.focus) {
+[data-screen="game"] [data-character]:not(.focus):not([data-visibility="invisible"]):not(.fadeOut) {
 	opacity: 1 !important;
 	visibility: visible !important;
+}
 
+[data-screen="game"] [data-character][data-visibility="invisible"] {
+	opacity: 0 !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
 }
 
 /* ===== STORY SPRITE POSITIONS =====
@@ -658,7 +669,7 @@ button:hover {
 
 [data-screen="game"] [data-character].bigLeft {
 	bottom: 12.2rem;
-	left: 22%;
+	left: 50%;
 	right: auto;
 	max-height: 62vh;
 	transform: translateX(-50%);
@@ -805,29 +816,28 @@ input[type=range]::-ms-fill-upper {}
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 2rem;
-	/* Scroll when the window is shorter than the panel, so the title and
-	 * Confirm button are always reachable (e.g. a 720px-tall laptop window). */
+	padding: 1rem;
 	overflow-y: auto;
 	color: var(--hell-ui-cream, #fff0e8);
-	background: radial-gradient(circle at 50% 18%, rgba(175, 12, 19, 0.32), transparent 32%), rgba(0, 0, 0, 0.86);
+	background: radial-gradient(circle at 50% 18%, rgba(175, 12, 19, 0.32), transparent 36%), rgba(0, 0, 0, 0.84);
 }
 
 .hell-story-stat-screen {
-	/* margin:auto keeps it centered when it fits and lets it scroll from the top when it does not. */
 	margin: auto;
-	width: min(44rem, 92vw);
-	padding: 2.2rem;
-	background: linear-gradient(180deg, rgba(36, 9, 11, 0.97), rgba(8, 8, 8, 0.98));
+	width: min(40rem, 94vw);
+	max-height: calc(100dvh - 2rem);
+	padding: 1.35rem 1.5rem;
+	box-sizing: border-box;
+	background: linear-gradient(180deg, rgba(35, 12, 13, 0.98), rgba(10, 10, 10, 0.99));
 	border: 2px solid var(--hell-ui-border, rgba(255, 42, 48, 0.78));
 	border-radius: 1rem;
 	box-shadow: var(--hell-ui-glow, 0 0 1rem rgba(255, 28, 36, 0.55));
 }
 
 .hell-story-stat-screen h2 {
-	margin: 0 0 0.75rem;
+	margin: 0 0 0.35rem;
 	text-align: center;
-	font-size: 1.9rem;
+	font-size: 1.45rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: #ff8a8f;
@@ -835,15 +845,15 @@ input[type=range]::-ms-fill-upper {}
 }
 
 .hell-story-stat-points {
-	margin: 0 0 1.5rem;
+	margin: 0 0 1rem;
 	text-align: center;
-	font-size: 1rem;
+	font-size: 0.95rem;
 	color: var(--hell-ui-muted, rgba(255, 228, 220, 0.72));
 }
 
 .hell-story-stat-points span {
 	color: var(--hell-ui-red-hot, #ff303a);
-	font-size: 1.45rem;
+	font-size: 1.25rem;
 	font-weight: 900;
 	text-shadow: 0 0 0.5rem rgba(255, 48, 58, 0.65);
 }
@@ -851,21 +861,26 @@ input[type=range]::-ms-fill-upper {}
 .hell-story-stat-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1rem;
-	margin-bottom: 1.5rem;
+	gap: 0.75rem;
+	margin-bottom: 1.15rem;
 }
 
 .hell-story-stat-card {
-	padding: 1rem;
-	background: rgba(0, 0, 0, 0.38);
-	border: 1px solid rgba(255, 48, 58, 0.34);
-	border-radius: 0.8rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.45rem;
+	padding: 0.7rem 0.85rem;
+	background: rgba(0, 0, 0, 0.45);
+	border: 1px solid rgba(255, 48, 58, 0.38);
+	border-radius: 0.75rem;
 	box-shadow: inset 0 0 1rem rgba(255, 48, 58, 0.08);
 }
 
 .hell-story-stat-card p {
-	margin: 0 0 0.75rem;
-	font-size: 1rem;
+	margin: 0 auto 0 0;
+	font-size: 0.95rem;
+	white-space: nowrap;
 }
 
 .hell-story-stat-card strong {
@@ -875,13 +890,25 @@ input[type=range]::-ms-fill-upper {}
 
 .hell-story-stat-card span {
 	color: #ffffff;
-	font-size: 1.25rem;
+	font-size: 1.15rem;
 	font-weight: 900;
+}
+
+.hell-story-stat-card button {
+	width: 2.3rem;
+	height: 2.15rem;
+	min-width: 2.3rem;
+	margin: 0;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.05rem;
+	line-height: 1;
 }
 
 .hell-story-stat-card button,
 .hell-story-stat-confirm-row button {
-	padding: 0.55rem 1.25rem;
 	color: var(--hell-ui-cream, #fff0e8);
 	background: linear-gradient(180deg, var(--hell-ui-red, #cf171f), var(--hell-ui-red-dark, #5d070b));
 	border: 1px solid var(--hell-ui-red-hot, #ff303a);
@@ -892,7 +919,7 @@ input[type=range]::-ms-fill-upper {}
 }
 
 .hell-story-stat-card button+button {
-	margin-left: 0.45rem;
+	margin-left: 0;
 }
 
 .hell-story-stat-card button:disabled,
@@ -907,8 +934,11 @@ input[type=range]::-ms-fill-upper {}
 }
 
 .hell-story-stat-confirm-row button {
-	min-width: 13rem;
-	padding: 0.85rem 1.8rem;
+	width: auto;
+	height: auto;
+	min-width: 14rem;
+	margin: 0;
+	padding: 0.72rem 1.7rem;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
 }
@@ -1432,45 +1462,45 @@ input[type=range]::-ms-fill-upper {}
 	}
 
 	.hell-story-stat-overlay {
-		align-items: flex-start;
+		align-items: center;
 		padding: 0.55rem;
 		overflow-y: auto;
 	}
 
 	.hell-story-stat-screen {
-		width: min(22rem, 96vw);
-		padding: 0.8rem;
+		width: min(24rem, 96vw);
+		padding: 0.85rem;
 		border-radius: 0.75rem;
 	}
 
 	.hell-story-stat-screen h2 {
-		font-size: 1.1rem;
-		margin-bottom: 0.35rem;
+		font-size: 1.05rem;
+		margin-bottom: 0.25rem;
 	}
 
 	.hell-story-stat-points {
-		margin-bottom: 0.7rem;
+		margin-bottom: 0.6rem;
 		font-size: 0.74rem;
 	}
 
 	.hell-story-stat-points span {
-		font-size: 1rem;
+		font-size: 0.95rem;
 	}
 
 	.hell-story-stat-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.45rem;
-		margin-bottom: 0.75rem;
+		margin-bottom: 0.7rem;
 	}
 
 	.hell-story-stat-card {
-		padding: 0.52rem;
+		padding: 0.45rem 0.5rem;
 		border-radius: 0.55rem;
 	}
 
 	.hell-story-stat-card p {
-		margin-bottom: 0.42rem;
-		font-size: 0.66rem;
+		margin: 0 auto 0 0;
+		font-size: 0.68rem;
 	}
 
 	.hell-story-stat-card span {
@@ -1478,13 +1508,15 @@ input[type=range]::-ms-fill-upper {}
 	}
 
 	.hell-story-stat-card button {
-		width: calc(50% - 0.18rem);
-		padding: 0.38rem 0;
-		font-size: 0.68rem;
+		width: 1.8rem;
+		min-width: 1.8rem;
+		height: 1.8rem;
+		padding: 0;
+		font-size: 0.82rem;
 	}
 
 	.hell-story-stat-card button+button {
-		margin-left: 0.22rem;
+		margin-left: 0;
 	}
 
 	.hell-story-stat-confirm-row button {
@@ -1505,9 +1537,10 @@ input[type=range]::-ms-fill-upper {}
 
 	[data-screen="game"] [data-character].bigLeft {
 		bottom: 6rem;
-		left: 32%;
+		left: 50%;
 		right: auto;
 		max-height: 46vh;
+		transform: translateX(-50%);
 	}
 }
 
@@ -1859,70 +1892,74 @@ text-box p {
 @media screen and (max-width: 48em),
 screen and (max-height: 32em) {
 	.hell-story-stat-overlay {
-		align-items: flex-start;
+		align-items: center;
 		justify-content: center;
 		height: 100dvh;
 		max-height: 100dvh;
-		padding: max(0.45rem, env(safe-area-inset-top)) 0.45rem max(2.5rem, env(safe-area-inset-bottom));
+		padding: max(0.4rem, env(safe-area-inset-top)) 0.45rem max(0.6rem, env(safe-area-inset-bottom));
 		overflow-x: hidden;
-		overflow-y: scroll;
+		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
 		touch-action: pan-y;
 	}
 
 	.hell-story-stat-screen {
-		width: min(21rem, 96vw);
-		margin: 0 auto 2rem;
-		padding: 0.6rem;
+		width: min(26rem, 96vw);
+		margin: auto;
+		padding: 0.65rem 0.75rem;
 		max-height: none;
 	}
 
 	.hell-story-stat-screen h2 {
 		font-size: 0.95rem;
-		margin-bottom: 0.25rem;
+		margin-bottom: 0.2rem;
 	}
 
 	.hell-story-stat-points {
 		margin-bottom: 0.45rem;
-		font-size: 0.66rem;
+		font-size: 0.68rem;
 	}
 
 	.hell-story-stat-grid {
-		gap: 0.32rem;
+		gap: 0.35rem;
 		margin-bottom: 0.55rem;
 	}
 
 	.hell-story-stat-card {
-		padding: 0.38rem;
+		padding: 0.38rem 0.48rem;
 	}
 
 	.hell-story-stat-card p {
-		margin-bottom: 0.28rem;
-		font-size: 0.6rem;
+		margin: 0 auto 0 0;
+		font-size: 0.64rem;
 	}
 
 	.hell-story-stat-card span {
-		font-size: 0.74rem;
+		font-size: 0.76rem;
 	}
 
 	.hell-story-stat-card button {
-		min-height: 2rem;
-		padding: 0.25rem 0;
-		font-size: 0.62rem;
+		width: 1.75rem;
+		min-width: 1.75rem;
+		height: 1.75rem;
+		min-height: 1.75rem;
+		padding: 0;
+		font-size: 0.78rem;
 	}
 
 	.hell-story-stat-confirm-row {
-		padding-bottom: 0.5rem;
+		padding-bottom: 0;
 	}
 
 	.hell-story-stat-confirm-row button {
-		min-height: 2.2rem;
+		min-height: 2.15rem;
 		padding: 0.42rem 0.7rem;
-		font-size: 0.66rem;
+		font-size: 0.68rem;
 	}
 }
 
 /* ===== FINAL UI PERFECTION PASS ===== */
+:root,
 #monogatari {
 	--hell-ui-panel-strong: linear-gradient(180deg, rgba(38, 8, 10, 0.97), rgba(7, 7, 7, 0.98));
 	--hell-ui-panel-glass: linear-gradient(180deg, rgba(35, 10, 12, 0.92), rgba(7, 7, 7, 0.94));
@@ -2099,33 +2136,597 @@ textarea:focus {
 	}
 }
 
-/* Choice layout fix: the engine puts choice buttons in an inner row that did
- * not wrap, so long menus ran off the side of the screen. Let the row wrap. */
-[data-component="choice-container"] [data-content="wrapper"] {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	width: 100%;
+/* ===== HELL STORY CHOICE MENU (BRANDED TRAY & GRID) ===== */
+[data-component="choice-container"] {
+	top: auto !important;
+	bottom: 13.15rem !important;
+	left: 50% !important;
+	right: auto !important;
+	transform: translateX(-50%) !important;
+	width: fit-content !important;
+	min-width: min(24rem, calc(100vw - 2rem));
+	max-width: min(58rem, calc(100vw - 4rem)) !important;
+	max-height: calc(100dvh - 16rem);
+	margin: 0 !important;
+	padding: 0.65rem 0.75rem !important;
+	box-sizing: border-box;
+	background: linear-gradient(180deg, rgba(28, 7, 9, 0.94), rgba(7, 7, 7, 0.97));
+	border: 1.5px solid var(--hell-ui-border, rgba(255, 42, 48, 0.78));
+	border-radius: 0.9rem;
+	box-shadow: 0 0 1.25rem rgba(255, 28, 36, 0.35), 0 0.8rem 2rem rgba(0, 0, 0, 0.82);
+	backdrop-filter: blur(0.25rem);
+	overflow-y: auto;
 }
 
-/* Phone widths: center the menu above the text box and show every button
- * (it was shifted half off the left edge and clipped to two buttons). */
+[data-component="choice-container"] [data-content="wrapper"] {
+	display: grid !important;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(11.5rem, 1fr);
+	gap: 0.55rem !important;
+	width: 100%;
+	align-items: stretch;
+}
+
+[data-component="choice-container"] [data-content="wrapper"]:has(> button:nth-child(4)):not(:has(> button:nth-child(5))) {
+	grid-auto-flow: row;
+	grid-template-columns: repeat(2, minmax(12.5rem, 1fr));
+}
+
+[data-component="choice-container"] [data-content="wrapper"]:has(> button:nth-child(5)):not(:has(> button:nth-child(7))) {
+	grid-auto-flow: row;
+	grid-template-columns: repeat(3, minmax(11rem, 1fr));
+}
+
+[data-component="choice-container"] [data-content="wrapper"]:has(> button:nth-child(7)) {
+	grid-auto-flow: row;
+	grid-template-columns: repeat(4, minmax(11rem, 1fr));
+}
+
+[data-component="choice-container"] button {
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: none !important;
+	height: auto !important;
+	min-height: 2.85rem;
+	margin: 0 !important;
+	padding: 0.55rem 0.95rem !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	font-size: 0.86rem;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: 0.02em;
+	white-space: normal;
+	text-transform: none;
+	color: var(--hell-ui-cream, #fff0e8);
+	background: linear-gradient(180deg, rgba(64, 12, 15, 0.92), rgba(16, 5, 6, 0.96));
+	border: 1px solid rgba(255, 58, 66, 0.52);
+	border-radius: 0.6rem;
+	box-shadow: inset 0 1px 0 rgba(255, 190, 190, 0.14), 0 0.2rem 0.55rem rgba(0, 0, 0, 0.55);
+	transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+[data-component="choice-container"] button:hover,
+[data-component="choice-container"] button:focus-visible {
+	color: #ffffff;
+	background: linear-gradient(180deg, #e01f29, #69080d);
+	border-color: #ff4d56;
+	box-shadow: 0 0 0.95rem rgba(255, 48, 58, 0.65);
+	transform: translateY(-2px);
+}
+
+@media screen and (max-width: 64em) {
+	[data-component="choice-container"] {
+		max-width: calc(100vw - 2rem) !important;
+	}
+
+	[data-component="choice-container"] [data-content="wrapper"]:has(> button:nth-child(5)) {
+		grid-template-columns: repeat(2, minmax(10rem, 1fr));
+	}
+}
+
+/* Phone widths: center the compact choice tray cleanly above the mobile text box. */
 @media screen and (max-width: 48em) {
 	[data-component="choice-container"] {
 		top: auto !important;
+		bottom: 6rem !important;
 		left: 50% !important;
 		right: auto !important;
 		width: calc(100vw - 1rem) !important;
-		max-height: none !important;
-		overflow: visible !important;
+		min-width: 0 !important;
+		max-width: calc(100vw - 1rem) !important;
+		max-height: calc(100dvh - 8rem) !important;
+		padding: 0.45rem !important;
+		border-radius: 0.75rem;
+		overflow-y: auto !important;
 		transform: translateX(-50%) !important;
 	}
 
-	[data-component="choice-container"] [data-content="wrapper"] {
-		gap: 0.35rem;
+	[data-component="choice-container"] [data-content="wrapper"],
+	[data-component="choice-container"] [data-content="wrapper"]:has(> button:nth-child(4)),
+	[data-component="choice-container"] [data-content="wrapper"]:has(> button:nth-child(5)),
+	[data-component="choice-container"] [data-content="wrapper"]:has(> button:nth-child(7)) {
+		display: grid !important;
+		grid-auto-flow: row;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.38rem !important;
 	}
 
 	[data-component="choice-container"] button {
-		margin: 0;
+		width: 100% !important;
+		min-height: 2.25rem !important;
+		padding: 0.42rem 0.45rem !important;
+		font-size: 0.68rem !important;
+		line-height: 1.2;
+	}
+}
+
+/* ===== HELL STORY BRANDED UI OVERHAUL (NO ART CHANGES) ===== */
+
+/* Custom subtle dark-crimson scrollbars across screens & modals */
+#monogatari ::-webkit-scrollbar {
+	width: 0.45rem;
+	height: 0.45rem;
+}
+
+#monogatari ::-webkit-scrollbar-track {
+	background: rgba(10, 6, 7, 0.75);
+}
+
+#monogatari ::-webkit-scrollbar-thumb {
+	background: rgba(207, 23, 31, 0.55);
+	border-radius: 999px;
+}
+
+#monogatari ::-webkit-scrollbar-thumb:hover {
+	background: rgba(255, 48, 58, 0.82);
+}
+
+/* Unified Hell LLC dark surface on non-game screens */
+[data-screen]:not([data-screen="game"]):not([data-screen="main"]) {
+	background:
+		radial-gradient(circle at 50% 0%, rgba(165, 16, 24, 0.26), transparent 48%),
+		radial-gradient(circle at 85% 90%, rgba(120, 10, 16, 0.16), transparent 42%),
+		#070507 !important;
+	color: var(--hell-ui-cream);
+	padding: 2rem 1.25rem 3rem;
+}
+
+[data-screen]:not([data-screen="game"]) h2,
+[data-screen]:not([data-screen="game"]) h3 {
+	color: #ff9499;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-shadow: 0 0 0.75rem rgba(255, 48, 58, 0.48);
+}
+
+/* Circular branded back button on sub-screens */
+[data-screen]:not([data-screen="game"]) [data-action="back"] {
+	width: 2.75rem !important;
+	height: 2.75rem !important;
+	min-width: 2.75rem !important;
+	padding: 0 !important;
+	margin: 1rem !important;
+	border-radius: 999px !important;
+	background: linear-gradient(180deg, rgba(64, 12, 16, 0.96), rgba(14, 5, 6, 0.98)) !important;
+	border: 1.5px solid rgba(255, 64, 72, 0.72) !important;
+	box-shadow: 0 0 0.9rem rgba(255, 28, 36, 0.35), 0 0.3rem 0.9rem rgba(0, 0, 0, 0.7) !important;
+	color: #fff0e8 !important;
+}
+
+[data-screen]:not([data-screen="game"]) [data-action="back"]:hover {
+	background: linear-gradient(180deg, #e01f29, #69080d) !important;
+	border-color: #ff4d56 !important;
+	transform: translateY(-1px) scale(1.04);
+}
+
+/* Main Menu dock & atmospheric vignette (keeps hellstorylogo.jpg intact) */
+[data-screen="main"] {
+	background: linear-gradient(to top, rgba(6, 3, 4, 0.92) 0%, rgba(6, 3, 4, 0.42) 28%, transparent 56%);
+}
+
+[data-screen="main"] main-menu {
+	bottom: 5.5rem;
+	padding: 0.65rem 0.85rem;
+	gap: 0.85rem !important;
+	flex-direction: row !important;
+	flex-wrap: wrap;
+	justify-content: center;
+	background: linear-gradient(180deg, rgba(24, 6, 8, 0.78), rgba(7, 5, 6, 0.9));
+	border: 1px solid rgba(255, 48, 58, 0.45);
+	border-radius: 999px;
+	box-shadow: 0 0 1.4rem rgba(255, 28, 36, 0.25), 0 0.75rem 2rem rgba(0, 0, 0, 0.8);
+	backdrop-filter: blur(0.35rem);
+}
+
+[data-screen="main"] button {
+	width: auto !important;
+	min-width: 7.4rem;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0.62rem 1.45rem !important;
+	font-size: 0.84rem;
+	letter-spacing: 0.11em;
+	border-radius: 999px !important;
+	box-shadow: inset 0 1px 0 rgba(255, 196, 196, 0.16), 0 0.25rem 0.75rem rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Refined Theatrical Dialogue Box */
+#monogatari > visual-novel > game-screen > text-box,
+[data-component="text-box"],
+text-box {
+	border-top: 2px solid rgba(255, 52, 60, 0.84) !important;
+	border-bottom: 1px solid rgba(255, 42, 48, 0.26) !important;
+	background:
+		radial-gradient(ellipse at 50% 0%, rgba(255, 48, 58, 0.16), transparent 52%),
+		linear-gradient(180deg, rgba(26, 7, 9, 0.95), rgba(7, 6, 8, 0.985)) !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 195, 195, 0.18),
+		0 -0.65rem 2rem rgba(0, 0, 0, 0.85),
+		0 0 1.4rem rgba(255, 28, 36, 0.16) !important;
+	padding-bottom: 0.9rem !important;
+}
+
+text-box [data-content="name"],
+[data-ui="who"] {
+	font-family: system-ui, "Segoe UI", Roboto, sans-serif !important;
+	font-size: 1.08rem !important;
+	font-weight: 800 !important;
+	letter-spacing: 0.12em !important;
+	text-transform: uppercase;
+	padding: 0.68rem 2.5rem 0.35rem !important;
+	border-bottom: 1px solid rgba(255, 64, 72, 0.18);
+	margin-bottom: 0.35rem !important;
+}
+
+text-box [data-content="text"],
+text-box [data-content="dialog"],
+text-box [data-ui="say"],
+text-box p {
+	font-size: 1.04rem;
+	line-height: 1.56;
+	letter-spacing: 0.012em;
+	color: #fff4ee !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* Sleek Quick Menu Capsule */
+[data-component="quick-menu"] {
+	bottom: 0.35rem !important;
+	height: auto !important;
+	max-height: none !important;
+	width: auto !important;
+	padding: 0.22rem 0.6rem !important;
+	gap: 0.2rem;
+	background: linear-gradient(180deg, rgba(22, 6, 8, 0.94), rgba(6, 5, 7, 0.96)) !important;
+	border: 1px solid rgba(255, 48, 58, 0.44) !important;
+	border-radius: 999px !important;
+	box-shadow: 0 0 1rem rgba(255, 28, 36, 0.2), 0 0.35rem 1rem rgba(0, 0, 0, 0.78) !important;
+	backdrop-filter: blur(0.25rem);
+}
+
+[data-component="quick-menu"] button {
+	margin: 0 !important;
+	padding: 0.26rem 0.58rem !important;
+	border-radius: 999px !important;
+	border: 1px solid transparent !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-size: 0.74rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.04em;
+	color: rgba(255, 236, 230, 0.88) !important;
+	display: inline-flex !important;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+[data-component="quick-menu"] button:hover,
+[data-component="quick-menu"] button:focus-visible {
+	color: #ffffff !important;
+	background: rgba(207, 23, 31, 0.32) !important;
+	border: 1px solid rgba(255, 64, 72, 0.6) !important;
+	box-shadow: 0 0 0.65rem rgba(255, 48, 58, 0.35) !important;
+	transform: none !important;
+}
+
+[data-component="quick-menu"] button > .fas,
+[data-component="quick-menu"] button > .far {
+	font-size: 0.78rem !important;
+	color: #ff5860;
+}
+
+/* Agenda-666 Status HUD Polish */
+#gameplay-stats-hud {
+	top: 0.85rem;
+	right: 0.85rem;
+	min-width: 11.5rem;
+	padding: 0.65rem 0.85rem 0.72rem;
+	background:
+		radial-gradient(circle at 50% 0%, rgba(255, 48, 58, 0.16), transparent 55%),
+		linear-gradient(180deg, rgba(22, 6, 8, 0.94), rgba(7, 6, 8, 0.96));
+	border: 1.5px solid rgba(255, 48, 58, 0.62);
+	border-top: 2.5px solid #ff3a44;
+	border-radius: 0.75rem;
+	box-shadow: inset 0 1px 0 rgba(255, 190, 190, 0.14), 0 0 1.15rem rgba(255, 28, 36, 0.25), 0 0.5rem 1.4rem rgba(0, 0, 0, 0.78);
+	backdrop-filter: blur(0.25rem);
+}
+
+.gameplay-stats-hud__title {
+	font-size: 0.66rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	color: #ff9499;
+	padding-bottom: 0.4rem;
+	margin-bottom: 0.45rem;
+}
+
+.gameplay-stats-hud__row {
+	padding: 0.08rem 0;
+}
+
+.gameplay-stats-hud__label {
+	font-size: 0.68rem;
+	color: rgba(255, 224, 218, 0.78);
+}
+
+.gameplay-stats-hud__value {
+	font-size: 0.74rem;
+	font-weight: 800;
+	color: #ffffff;
+}
+
+/* Centered Narration Cards ("Day 1 Complete", etc.) */
+[data-component="centered-dialog"] {
+	max-width: min(44rem, 90vw);
+	padding: 1.5rem 2.25rem;
+	border-radius: 1rem;
+	background: linear-gradient(180deg, rgba(28, 7, 9, 0.92), rgba(7, 6, 8, 0.96));
+	border: 1.5px solid rgba(255, 48, 58, 0.72);
+	box-shadow: 0 0 1.8rem rgba(255, 28, 36, 0.35), 0 1rem 2.5rem rgba(0, 0, 0, 0.85);
+}
+
+[data-component="centered-dialog"] [data-content="wrapper"] {
+	font-size: clamp(1.3rem, 2.5vw, 2rem);
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #fff2ec;
+	text-shadow: 0 0 1rem rgba(255, 48, 58, 0.65);
+}
+
+/* Modals: Name Input, Dialog Log, Alerts, Messages */
+.modal {
+	background: rgba(3, 2, 4, 0.78) !important;
+	backdrop-filter: blur(0.3rem);
+}
+
+.modal .modal__content,
+text-input > div,
+alert-modal > div,
+message-modal > div {
+	background:
+		radial-gradient(circle at 50% 0%, rgba(255, 48, 58, 0.14), transparent 50%),
+		linear-gradient(180deg, rgba(28, 7, 9, 0.97), rgba(8, 7, 9, 0.99)) !important;
+	color: var(--hell-ui-cream) !important;
+	border: 1.5px solid rgba(255, 48, 58, 0.72) !important;
+	border-radius: 1rem !important;
+	box-shadow: inset 0 1px 0 rgba(255, 195, 195, 0.14), 0 0 1.5rem rgba(255, 28, 36, 0.32), 0 1.2rem 2.6rem rgba(0, 0, 0, 0.85) !important;
+}
+
+text-input > div,
+alert-modal > div {
+	padding: 1.75rem 2rem !important;
+	width: min(32rem, 92vw) !important;
+}
+
+text-input [data-content="message"],
+alert-modal p {
+	color: #ff9499 !important;
+	font-size: 1.2rem !important;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	margin-bottom: 1rem;
+}
+
+text-input input,
+alert-modal input[type="text"],
+save-screen input {
+	background: rgba(8, 6, 8, 0.95) !important;
+	color: #fff4ee !important;
+	border: 1.5px solid rgba(255, 58, 66, 0.55) !important;
+	border-radius: 0.6rem !important;
+	padding: 0.7rem 1rem !important;
+	font-size: 1rem;
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+text-input button {
+	width: auto !important;
+	min-width: 7.5rem;
+	height: auto !important;
+	padding: 0.65rem 1.4rem !important;
+	margin-top: 0.85rem !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+/* Dialog Log Modal */
+dialog-log .modal__content {
+	padding: 1.25rem 1.5rem !important;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+dialog-log .modal__content [data-content="log"] {
+	padding: 0.5rem 1rem !important;
+	background: rgba(0, 0, 0, 0.34);
+	border: 1px solid rgba(255, 48, 58, 0.25);
+	border-radius: 0.75rem;
+}
+
+dialog-log .modal__content [data-content="log"] [data-spoke] {
+	padding: 0.65rem 0.25rem !important;
+	border-bottom: 1px solid rgba(255, 64, 72, 0.16) !important;
+}
+
+dialog-log .modal__content [data-content="log"] [data-spoke] span {
+	font-weight: 800;
+	letter-spacing: 0.04em;
+}
+
+dialog-log .modal__content [data-content="log"] [data-spoke] > p {
+	color: #fff0e8 !important;
+	line-height: 1.45;
+}
+
+dialog-log .modal__content [data-content="log"] [data-spoke][data-spoke="narrator"] > p {
+	color: rgba(255, 224, 218, 0.82) !important;
+	font-style: italic;
+}
+
+dialog-log .modal__content button[data-action="dialog-log"] {
+	align-self: center;
+	width: auto !important;
+	min-width: 9rem;
+	height: auto !important;
+	padding: 0.6rem 1.6rem !important;
+	text-transform: uppercase;
+}
+
+/* Save & Load Slots */
+[data-component="save-slot"] {
+	background: transparent !important;
+	margin: 0.75rem !important;
+}
+
+[data-component="save-slot"] figure {
+	border-radius: 0.9rem !important;
+	border: 1.5px solid rgba(255, 48, 58, 0.5) !important;
+	transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+[data-component="save-slot"] figure:hover {
+	transform: translateY(-3px);
+}
+
+[data-component="save-slot"] .badge {
+	background: linear-gradient(135deg, #cf171f, #6a090e) !important;
+	color: #fff0e8 !important;
+	border-bottom-right-radius: 0.5rem;
+	font-style: normal !important;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+[data-component="save-slot"] [data-delete] {
+	width: 2rem !important;
+	height: 2rem !important;
+	min-width: 2rem !important;
+	padding: 0 !important;
+	border-radius: 999px !important;
+}
+
+/* Settings & Help Screens */
+settings-screen [data-settings],
+help-screen [data-content="help"] {
+	color: var(--hell-ui-cream);
+}
+
+settings-screen select {
+	background: rgba(16, 6, 8, 0.95) !important;
+	color: #fff0e8 !important;
+	border: 1px solid rgba(255, 48, 58, 0.55) !important;
+	padding: 0.45rem 0.9rem !important;
+	border-radius: 0.55rem !important;
+}
+
+settings-screen input[type="range"] {
+	-webkit-appearance: none;
+	appearance: none;
+	height: 0.42rem;
+	border-radius: 999px;
+	background: linear-gradient(90deg, rgba(255, 48, 58, 0.65), rgba(90, 12, 16, 0.9)) !important;
+	border: 1px solid rgba(255, 64, 72, 0.45);
+	padding: 0 !important;
+	cursor: pointer;
+}
+
+settings-screen input[type="range"]::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 1.05rem;
+	height: 1.05rem;
+	border-radius: 50%;
+	background: #ff444d;
+	border: 2px solid #fff0e8;
+	box-shadow: 0 0 0.65rem rgba(255, 48, 58, 0.85);
+}
+
+settings-screen input[type="range"]::-moz-range-thumb {
+	width: 1.05rem;
+	height: 1.05rem;
+	border-radius: 50%;
+	background: #ff444d;
+	border: 2px solid #fff0e8;
+	box-shadow: 0 0 0.65rem rgba(255, 48, 58, 0.85);
+}
+
+help-screen [data-content="symbols"] [data-content="shortcut"] {
+	background: linear-gradient(180deg, #cf171f, #5d070b) !important;
+	border: 1px solid rgba(255, 92, 98, 0.65);
+	border-radius: 0.4rem !important;
+	color: #fff0e8 !important;
+	font-weight: 800;
+}
+
+@media screen and (max-width: 48em) {
+	[data-screen="main"] main-menu {
+		bottom: 4.1rem;
+		padding: 0.45rem 0.65rem;
+		gap: 0.45rem !important;
+		border-radius: 1rem;
+		max-width: calc(100vw - 1.5rem);
+	}
+
+	[data-screen="main"] button {
+		min-width: 5.5rem;
+		padding: 0.45rem 0.95rem !important;
+		font-size: 0.74rem;
+	}
+
+	[data-component="text-box"] {
+		padding-bottom: 0.55rem !important;
+	}
+
+	text-box [data-content="name"],
+	[data-ui="who"] {
+		font-size: 0.9rem !important;
+		padding: 0.42rem 1rem 0.22rem !important;
+	}
+
+	text-box [data-content="text"],
+	text-box [data-content="dialog"],
+	text-box [data-ui="say"],
+	text-box p {
+		font-size: 0.84rem;
+		line-height: 1.42;
+	}
+
+	[data-component="quick-menu"] {
+		bottom: 0.15rem !important;
+		padding: 0.16rem 0.35rem !important;
+		transform: translateX(-50%) !important;
+		scale: 1 !important;
+	}
+
+	[data-component="quick-menu"] button {
+		padding: 0.22rem 0.38rem !important;
+		font-size: 0.58rem !important;
+		gap: 0.22rem;
 	}
 }

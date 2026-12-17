@@ -10,6 +10,14 @@
 'use strict';
 /* global Monogatari */
 
+// =======================================
+// Dialogue Text Speed (Tweak This Number)
+// =======================================
+// Change this number to adjust how fast dialogue text types out (ms per character).
+// Higher = slower, lower = faster (20 was the old fast default; 55 is slower; 0 = instant).
+const DIALOG_TEXT_SPEED = 55;
+window.DIALOG_TEXT_SPEED = DIALOG_TEXT_SPEED;
+
 const monogatari  = Monogatari.default;
 
 monogatari.settings({
@@ -150,11 +158,46 @@ monogatari.preferences ({
 	// the electron.js file. This has no effect on web deployed novels.
 	'Resolution': '800x600',
 
-	// Speed at which dialog text will appear
-	'TextSpeed': 20,
+	// Speed at which dialog text will appear (controlled by DIALOG_TEXT_SPEED at the top of this file).
+	'TextSpeed': Math.max(0, Math.min(49, DIALOG_TEXT_SPEED)),
 
 	// Speed at which the Auto Play feature will show the next statement
 	// It is measured in seconds and starts counting after the text is
 	// completely displayed.
 	'AutoPlaySpeed': 5
 });
+
+/* ===== VOICE BLIPS & PUNCTUATION PAUSE CONFIG =====
+ * Edit this single block to tweak dialogue voice blips and punctuation pauses:
+ * - blipEnabled:   true = play blips, false = mute all blips (on/off switch)
+ * - blipVolume:    0.0 to 1.0 overall blip volume (also scales with in-game Sound volume)
+ * - commaPauseMs:  extra pause in ms on commas (,)
+ * - periodPauseMs: extra pause in ms on periods (.), question marks (?), and exclamation marks (!)
+ * - voices:        per-character settings:
+ *     file:          WAV filename in assets/sounds/ (missing files fall back to narrator)
+ *     basePitch:     playback pitch multiplier (1.0 = normal, >1.0 = higher, <1.0 = lower)
+ *     pitchVariance: random +/- pitch range per blip (0.08 = +/-8% pitch randomness)
+ *     volume:        per-character volume multiplier (0.0 to 1.0)
+ */
+window.HELL_STORY_DIALOG_SETTINGS = {
+	blipEnabled: true,
+	blipVolume: 0.78,
+	commaPauseMs: 180,
+	periodPauseMs: 320,
+
+	voices: {
+		li:       { file: 'blip_lily.wav',     basePitch: 1.04, pitchVariance: 0.08, volume: 0.95 },
+		lu:       { file: 'blip_lucy.wav',     basePitch: 1.00, pitchVariance: 0.07, volume: 0.90 },
+		b:        { file: 'blip_belle.wav',    basePitch: 1.03, pitchVariance: 0.08, volume: 0.90 },
+		s:        { file: 'blip_sam.wav',      basePitch: 0.96, pitchVariance: 0.07, volume: 0.95 },
+		m:        { file: 'blip_molly.wav',    basePitch: 1.06, pitchVariance: 0.10, volume: 0.98 },
+		y:        { file: 'blip_you.wav',      basePitch: 0.98, pitchVariance: 0.06, volume: 0.85 },
+		narrator: { file: 'blip_narrator.wav', basePitch: 0.94, pitchVariance: 0.06, volume: 0.72 },
+		centered: { file: 'blip_narrator.wav', basePitch: 0.90, pitchVariance: 0.05, volume: 0.65 },
+		unknown:  { file: 'blip_unknown.wav',  basePitch: 1.00, pitchVariance: 0.09, volume: 0.90 }
+	},
+
+	prefixVoices: {
+		'Unknown:': 'unknown'
+	}
+};

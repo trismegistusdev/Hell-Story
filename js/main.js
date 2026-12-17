@@ -210,12 +210,976 @@ function initGameplayStatsHud() {
   }
 }
 
+function getDialogSettings() {
+  const cfg = window.HELL_STORY_DIALOG_SETTINGS || {};
+  const voices = cfg.voices || {};
+  const narratorVoice = voices.narrator || {
+    file: 'blip_narrator.wav',
+    basePitch: 0.94,
+    pitchVariance: 0.06,
+    volume: 0.55
+  };
+  return {
+    blipEnabled: cfg.blipEnabled !== false,
+    blipVolume: Number.isFinite(Number(cfg.blipVolume)) ? Number(cfg.blipVolume) : 0.45,
+    commaPauseMs: Number.isFinite(Number(cfg.commaPauseMs)) ? Math.max(0, Number(cfg.commaPauseMs)) : 180,
+    periodPauseMs: Number.isFinite(Number(cfg.periodPauseMs)) ? Math.max(0, Number(cfg.periodPauseMs)) : 320,
+    voices: { ...voices, narrator: narratorVoice },
+    prefixVoices: cfg.prefixVoices || { 'Unknown:': 'unknown' }
+  };
+}
+
+function getConfiguredTextSpeed() {
+  const val = Number(window.DIALOG_TEXT_SPEED);
+  return Number.isFinite(val) ? Math.max(0, val) : 48;
+}
+
+function getCurrentTypeSpeed() {
+  const typedCfg = typeof monogatari !== 'undefined' && typeof monogatari.global === 'function'
+    ? monogatari.global('typedConfiguration')
+    : null;
+  if (typedCfg && Number.isFinite(Number(typedCfg.typeSpeed))) {
+    return Math.max(0, Number(typedCfg.typeSpeed));
+  }
+  return getConfiguredTextSpeed();
+}
+
+function syncConfiguredTextSpeed() {
+  if (typeof monogatari === 'undefined' || typeof monogatari.global !== 'function') {
+    return;
+  }
+  const configured = getConfiguredTextSpeed();
+  const typedCfg = monogatari.global('typedConfiguration');
+  const storageKey = 'hell_story_configured_text_speed';
+  let lastConfigured = null;
+  try {
+    lastConfigured = window.localStorage.getItem(storageKey);
+  } catch {
+    lastConfigured = null;
+  }
+
+  if (lastConfigured !== String(configured)) {
+    const sliderVal = Math.max(0, Math.min(49, configured));
+    monogatari.preference('TextSpeed', sliderVal);
+    if (typedCfg) {
+      typedCfg.typeSpeed = configured;
+    }
+    try {
+      window.localStorage.setItem(storageKey, String(configured));
+    } catch {
+      // Ignore storage failures in restricted contexts.
+    }
+  } else if (typedCfg) {
+    const prefSpeed = Number(monogatari.preference('TextSpeed'));
+    if (configured > 49 && prefSpeed === 49) {
+      typedCfg.typeSpeed = configured;
+    } else if (Number.isFinite(prefSpeed)) {
+      typedCfg.typeSpeed = Math.max(0, prefSpeed);
+    }
+  }
+}
+
+function hasTrailingVisibleText(str, fromIndex) {
+  let i = fromIndex;
+  while (i < str.length) {
+    const ch = str[i];
+    if (ch === '<') {
+      const close = str.indexOf('>', i);
+      if (close === -1) break;
+      i = close + 1;
+      continue;
+    }
+    if (ch === '{') {
+      const rest = str.slice(i);
+      const tag = /^\{(?:pause|speed):\d+\}/.exec(rest);
+      if (tag) {
+        i += tag[0].length;
+        continue;
+      }
+    }
+    if (!/[\s"'”’)\]]/.test(ch)) {
+      return true;
+    }
+    i++;
+  }
+  return false;
+}
+
+function injectPunctuationPauses(htmlString, commaPauseMs, periodPauseMs) {
+  if (!htmlString || (commaPauseMs <= 0 && periodPauseMs <= 0)) {
+    return htmlString;
+  }
+
+  let out = '';
+  let i = 0;
+
+  while (i < htmlString.length) {
+    const ch = htmlString[i];
+
+    // Preserve HTML tags untouched.
+    if (ch === '<') {
+      const close = htmlString.indexOf('>', i);
+      if (close !== -1) {
+        out += htmlString.slice(i, close + 1);
+        i = close + 1;
+        continue;
+      }
+    }
+
+    // Preserve Monogatari/Typed inline {pause:N} and {speed:N} tags untouched.
+    if (ch === '{') {
+      const tag = /^\{(?:pause|speed):\d+\}/.exec(htmlString.slice(i));
+      if (tag) {
+        out += tag[0];
+        i += tag[0].length;
+        continue;
+      }
+    }
+
+    // Preserve HTML entities untouched.
+    if (ch === '&') {
+      const ent = /^&[a-zA-Z0-9#]+;/.exec(htmlString.slice(i));
+      if (ent) {
+        out += ent[0];
+        i += ent[0].length;
+        continue;
+      }
+    }
+
+    // Pause once after runs of ., ?, ! when more visible text follows.
+    if ((ch === '.' || ch === '?' || ch === '!') && periodPauseMs > 0) {
+      let end = i + 1;
+      while (end < htmlString.length && (htmlString[end] === '.' || htmlString[end] === '?' || htmlString[end] === '!')) {
+        end++;
+      }
+      out += htmlString.slice(i, end);
+      if (hasTrailingVisibleText(htmlString, end)) {
+        // Monogatari's bundled Typed.js deletes 1 extra char after {pause:N} (a = 1 + tag.length);
+        // pad with a space (or U+200B if no space follows) so the real next character isn't eaten.
+        const pad = htmlString[end] === ' ' ? ' ' : '\u200B';
+        out += `{pause:${Math.round(periodPauseMs)}}${pad}`;
+      }
+      i = end;
+      continue;
+    }
+
+    // Pause after commas (skip numeric separators like 1,000) when more visible text follows.
+    if (ch === ',' && commaPauseMs > 0) {
+      const prevIsDigit = i > 0 && /\d/.test(htmlString[i - 1]);
+      const nextIsDigit = i + 1 < htmlString.length && /\d/.test(htmlString[i + 1]);
+      out += ch;
+      if (!(prevIsDigit && nextIsDigit) && hasTrailingVisibleText(htmlString, i + 1)) {
+        const pad = htmlString[i + 1] === ' ' ? ' ' : '\u200B';
+        out += `{pause:${Math.round(commaPauseMs)}}${pad}`;
+      }
+      i++;
+      continue;
+    }
+
+    out += ch;
+    i++;
+  }
+
+  return out;
+}
+
+function stripHtmlTags(html) {
+  return String(html || '').replace(/<[^>]*>/g, '').replace(/\{(?:pause|speed):\d+\}/g, '');
+}
+
+function resolveSpeakerVoiceKey(speakerId, plainHtml) {
+  const settings = getDialogSettings();
+  const voices = settings.voices;
+
+  if (speakerId && speakerId !== 'narrator' && speakerId !== 'centered') {
+    const voice = voices[speakerId];
+    return voice && voice.file ? speakerId : 'narrator';
+  }
+
+  if (speakerId === 'centered') {
+    const voice = voices.centered;
+    return voice && voice.file ? 'centered' : 'narrator';
+  }
+
+  const text = stripHtmlTags(plainHtml).trimStart();
+  const lower = text.toLowerCase();
+  for (const [prefix, targetKey] of Object.entries(settings.prefixVoices)) {
+    if (lower.startsWith(prefix.toLowerCase())) {
+      const voice = voices[targetKey];
+      return voice && voice.file ? targetKey : 'narrator';
+    }
+  }
+
+  return 'narrator';
+}
+
+let sharedAudioState = null;
+
+function getSharedAudioEngine() {
+  if (sharedAudioState) {
+    return sharedAudioState;
+  }
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = AudioCtx ? new AudioCtx() : null;
+  const masterGain = ctx ? ctx.createGain() : null;
+  if (ctx && masterGain) {
+    masterGain.gain.value = 1;
+    masterGain.connect(ctx.destination);
+  }
+
+  const unlockAudio = () => {
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+  };
+  window.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+  window.addEventListener('keydown', unlockAudio, { capture: true, passive: true });
+
+  sharedAudioState = { ctx, masterGain, unlockAudio };
+  return sharedAudioState;
+}
+
+function getSoundPreferenceVolume() {
+  const prefs = typeof monogatari !== 'undefined' && typeof monogatari.preferences === 'function'
+    ? monogatari.preferences()
+    : null;
+  const raw = prefs && prefs.Volume && prefs.Volume.Sound !== undefined ? Number(prefs.Volume.Sound) : 1;
+  return Number.isFinite(raw) ? Math.max(0, Math.min(1, raw)) : 1;
+}
+
+function createStatUiSfxEngine() {
+  const { ctx, masterGain, unlockAudio } = getSharedAudioEngine();
+  if (!ctx || !masterGain) {
+    return { play: () => {} };
+  }
+
+  // Pre-build one short decaying noise buffer for crisp tactile switch transients.
+  const noiseDurationSec = 0.024;
+  const noiseLength = Math.max(1, Math.floor(ctx.sampleRate * noiseDurationSec));
+  const noiseBuffer = ctx.createBuffer(1, noiseLength, ctx.sampleRate);
+  const channel = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < noiseLength; i++) {
+    const env = Math.pow(1 - i / noiseLength, 2.2);
+    channel[i] = (Math.random() * 2 - 1) * env;
+  }
+
+  // Pentatonic-spaced pitch ratios for stat levels 1..6 so allocating feels musical.
+  const LEVEL_RATIOS = [0.92, 1.0, 1.0905, 1.1892, 1.3348, 1.4983];
+  let lastHoverAt = 0;
+
+  function scheduleTone({
+    startTime,
+    type = 'sine',
+    freqStart,
+    freqEnd = freqStart,
+    duration = 0.09,
+    attack = 0.004,
+    gainPeak = 0.1,
+    filterHz = 0
+  }) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(Math.max(40, freqStart), startTime);
+    if (freqEnd !== freqStart) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), startTime + duration);
+    }
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(Math.max(0.0002, gainPeak), startTime + attack);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    if (filterHz > 0) {
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(filterHz, startTime);
+      osc.connect(filter);
+      filter.connect(gain);
+    } else {
+      osc.connect(gain);
+    }
+
+    gain.connect(masterGain);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.01);
+  }
+
+  function scheduleMicroClick({ startTime, centerHz, q = 2.4, duration = 0.014, gainPeak = 0.08 }) {
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(centerHz, startTime);
+    filter.Q.setValueAtTime(q, startTime);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(Math.max(0.0001, gainPeak), startTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(masterGain);
+    src.start(startTime);
+    src.stop(startTime + duration + 0.005);
+  }
+
+  function play(eventType, detail = {}) {
+    const vol = getSoundPreferenceVolume();
+    if (vol <= 0) {
+      return;
+    }
+
+    unlockAudio();
+    const now = ctx.currentTime + 0.002;
+    const levelIdx = Math.max(0, Math.min(5, (Number(detail.statValue) || 1) - 1));
+    const levelPitch = LEVEL_RATIOS[levelIdx];
+    const jitter = 1 + (Math.random() * 2 - 1) * 0.014;
+
+    if (eventType === 'hover') {
+      const perfNow = performance.now();
+      if (perfNow - lastHoverAt < 50) {
+        return;
+      }
+      lastHoverAt = perfNow;
+      scheduleMicroClick({ startTime: now, centerHz: 3900, q: 3.0, duration: 0.011, gainPeak: 0.032 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 940 * jitter, duration: 0.022, attack: 0.002, gainPeak: 0.018 * vol });
+      return;
+    }
+
+    if (eventType === 'add') {
+      const baseFreq = 493.88 * levelPitch * jitter; // B4 rising subtly up to F#5
+      scheduleMicroClick({ startTime: now, centerHz: 3400, q: 2.2, duration: 0.014, gainPeak: 0.085 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: baseFreq * 0.97, freqEnd: baseFreq * 1.02, duration: 0.095, attack: 0.003, gainPeak: 0.13 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: baseFreq * 2.0, freqEnd: baseFreq * 2.01, duration: 0.065, attack: 0.003, gainPeak: 0.038 * vol });
+      return;
+    }
+
+    if (eventType === 'sub') {
+      const baseFreq = 415.3 * levelPitch * jitter; // G#4 settling softly downward
+      scheduleMicroClick({ startTime: now, centerHz: 1750, q: 2.0, duration: 0.013, gainPeak: 0.065 * vol });
+      scheduleTone({ startTime: now, type: 'triangle', freqStart: baseFreq * 1.03, freqEnd: baseFreq * 0.94, duration: 0.08, attack: 0.003, gainPeak: 0.11 * vol, filterHz: 1900 });
+      return;
+    }
+
+    if (eventType === 'ready') {
+      // Soft glassy fifth shimmer once all 10 points are spent and Confirm unlocks.
+      const t0 = now + 0.055;
+      scheduleTone({ startTime: t0, type: 'sine', freqStart: 523.25, duration: 0.22, attack: 0.006, gainPeak: 0.085 * vol });
+      scheduleTone({ startTime: t0 + 0.055, type: 'sine', freqStart: 783.99, duration: 0.28, attack: 0.006, gainPeak: 0.09 * vol });
+      scheduleTone({ startTime: t0 + 0.055, type: 'triangle', freqStart: 1046.5, duration: 0.19, attack: 0.008, gainPeak: 0.025 * vol, filterHz: 2200 });
+      return;
+    }
+
+    if (eventType === 'confirm') {
+      // Tactile seal: subtle sub weight + obsidian latch + warm harmonic resolve chord.
+      scheduleMicroClick({ startTime: now, centerHz: 2400, q: 2.1, duration: 0.016, gainPeak: 0.09 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 132, freqEnd: 58, duration: 0.11, attack: 0.003, gainPeak: 0.16 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 440, duration: 0.30, attack: 0.006, gainPeak: 0.09 * vol });
+      scheduleTone({ startTime: now + 0.028, type: 'sine', freqStart: 659.25, duration: 0.34, attack: 0.006, gainPeak: 0.085 * vol });
+      scheduleTone({ startTime: now + 0.056, type: 'triangle', freqStart: 880, duration: 0.36, attack: 0.008, gainPeak: 0.032 * vol, filterHz: 2400 });
+      return;
+    }
+
+    if (eventType === 'menuStart') {
+      scheduleMicroClick({ startTime: now, centerHz: 2700, q: 2.0, duration: 0.016, gainPeak: 0.085 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 120, freqEnd: 62, duration: 0.12, attack: 0.004, gainPeak: 0.13 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 392 * jitter, duration: 0.28, attack: 0.006, gainPeak: 0.085 * vol });
+      scheduleTone({ startTime: now + 0.042, type: 'sine', freqStart: 587.33 * jitter, duration: 0.34, attack: 0.006, gainPeak: 0.08 * vol });
+      return;
+    }
+
+    if (eventType === 'menuClick') {
+      scheduleMicroClick({ startTime: now, centerHz: 3100, q: 2.3, duration: 0.013, gainPeak: 0.07 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 540 * jitter, freqEnd: 565 * jitter, duration: 0.07, attack: 0.003, gainPeak: 0.085 * vol });
+      return;
+    }
+
+    if (eventType === 'menuBack') {
+      scheduleMicroClick({ startTime: now, centerHz: 1850, q: 2.1, duration: 0.013, gainPeak: 0.06 * vol });
+      scheduleTone({ startTime: now, type: 'triangle', freqStart: 470 * jitter, freqEnd: 350 * jitter, duration: 0.085, attack: 0.003, gainPeak: 0.085 * vol, filterHz: 1800 });
+      return;
+    }
+
+    if (eventType === 'choice') {
+      scheduleMicroClick({ startTime: now, centerHz: 3300, q: 2.4, duration: 0.013, gainPeak: 0.075 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 523.25 * jitter, freqEnd: 659.25 * jitter, duration: 0.11, attack: 0.004, gainPeak: 0.095 * vol });
+      return;
+    }
+
+    if (eventType === 'dateSelect') {
+      scheduleMicroClick({ startTime: now, centerHz: 2900, q: 2.2, duration: 0.014, gainPeak: 0.07 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 440 * jitter, duration: 0.22, attack: 0.006, gainPeak: 0.09 * vol });
+      scheduleTone({ startTime: now + 0.036, type: 'sine', freqStart: 659.25 * jitter, duration: 0.28, attack: 0.006, gainPeak: 0.085 * vol });
+      return;
+    }
+
+    if (eventType === 'quickTap') {
+      scheduleMicroClick({ startTime: now, centerHz: 3800, q: 2.7, duration: 0.011, gainPeak: 0.055 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 720 * jitter, duration: 0.048, attack: 0.002, gainPeak: 0.055 * vol });
+      return;
+    }
+
+    if (eventType === 'saveLoad') {
+      scheduleMicroClick({ startTime: now, centerHz: 2500, q: 2.1, duration: 0.014, gainPeak: 0.08 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 440 * jitter, duration: 0.14, attack: 0.004, gainPeak: 0.085 * vol });
+      scheduleTone({ startTime: now + 0.034, type: 'sine', freqStart: 554.37 * jitter, duration: 0.19, attack: 0.005, gainPeak: 0.075 * vol });
+      return;
+    }
+
+    if (eventType === 'delete') {
+      scheduleMicroClick({ startTime: now, centerHz: 1550, q: 1.9, duration: 0.014, gainPeak: 0.065 * vol });
+      scheduleTone({ startTime: now, type: 'triangle', freqStart: 350 * jitter, freqEnd: 230 * jitter, duration: 0.11, attack: 0.003, gainPeak: 0.08 * vol, filterHz: 1400 });
+      return;
+    }
+
+    if (eventType === 'hphoneOpen') {
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 698.46, duration: 0.075, attack: 0.004, gainPeak: 0.07 * vol });
+      scheduleTone({ startTime: now + 0.052, type: 'sine', freqStart: 932.33, duration: 0.13, attack: 0.004, gainPeak: 0.065 * vol });
+      return;
+    }
+
+    if (eventType === 'hphoneClose') {
+      scheduleMicroClick({ startTime: now, centerHz: 2600, q: 2.4, duration: 0.012, gainPeak: 0.055 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 620, freqEnd: 415, duration: 0.08, attack: 0.003, gainPeak: 0.055 * vol });
+      return;
+    }
+
+    if (eventType === 'hphoneTap') {
+      scheduleMicroClick({ startTime: now, centerHz: 3900, q: 2.8, duration: 0.011, gainPeak: 0.065 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: 860 * jitter, duration: 0.055, attack: 0.002, gainPeak: 0.07 * vol });
+      return;
+    }
+
+    if (eventType === 'sliderTick') {
+      const perfNow = performance.now();
+      if (perfNow - lastHoverAt < 60) {
+        return;
+      }
+      lastHoverAt = perfNow;
+      const ratio = Number.isFinite(Number(detail.ratio)) ? Math.max(0, Math.min(1, Number(detail.ratio))) : 0.5;
+      const freq = (420 + ratio * 260) * jitter;
+      scheduleMicroClick({ startTime: now, centerHz: 3200, q: 2.6, duration: 0.009, gainPeak: 0.032 * vol });
+      scheduleTone({ startTime: now, type: 'sine', freqStart: freq, duration: 0.032, attack: 0.002, gainPeak: 0.035 * vol });
+    }
+  }
+
+  return { play };
+}
+
+function initGlobalMenuSfx(uiSfx) {
+  if (!uiSfx) {
+    return;
+  }
+
+  const MENU_HOVER_SELECTOR = [
+    '#monogatari [data-screen="main"] button',
+    '#monogatari [data-component="choice-container"] button',
+    '#monogatari [data-component="quick-menu"] button',
+    '#monogatari [data-component="save-slot"]',
+    '#monogatari [data-action="back"]',
+    '#monogatari [data-action="dialog-log"]',
+    '#monogatari alert-modal button',
+    '#monogatari text-input button',
+    '#hell-story-hphone .hell-story-hphone__app'
+  ].join(', ');
+
+  let lastHoveredEl = null;
+
+  document.addEventListener('mouseover', (event) => {
+    if (!event.isTrusted) {
+      return;
+    }
+    const target = event.target.closest(MENU_HOVER_SELECTOR);
+    if (!target || target.closest('#stat-allocation-overlay') || target.disabled || target === lastHoveredEl) {
+      return;
+    }
+    lastHoveredEl = target;
+    uiSfx.play('hover');
+  });
+
+  document.addEventListener('mouseout', (event) => {
+    if (lastHoveredEl && !lastHoveredEl.contains(event.relatedTarget)) {
+      lastHoveredEl = null;
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!event.isTrusted) {
+      return;
+    }
+    if (event.target.closest('#stat-allocation-overlay')) {
+      return;
+    }
+
+    const hphoneApp = event.target.closest('#hell-story-hphone .hell-story-hphone__app');
+    if (hphoneApp) {
+      uiSfx.play('hphoneTap');
+      return;
+    }
+
+    const deleteBtn = event.target.closest('#monogatari [data-component="save-slot"] [data-delete]');
+    if (deleteBtn) {
+      uiSfx.play('delete');
+      return;
+    }
+
+    const saveSlot = event.target.closest('#monogatari [data-component="save-slot"]');
+    if (saveSlot) {
+      uiSfx.play('saveLoad');
+      return;
+    }
+
+    const choiceBtn = event.target.closest('#monogatari [data-component="choice-container"] button[data-choice]');
+    if (choiceBtn) {
+      const doTarget = choiceBtn.dataset.do || '';
+      uiSfx.play(/Date(?:Lily|Lucy|Sam|Belle|Molly)1/.test(doTarget) ? 'dateSelect' : 'choice');
+      return;
+    }
+
+    const quickBtn = event.target.closest('#monogatari [data-component="quick-menu"] button');
+    if (quickBtn) {
+      uiSfx.play(quickBtn.dataset.action === 'end' ? 'menuBack' : 'quickTap');
+      return;
+    }
+
+    const mainBtn = event.target.closest('#monogatari [data-screen="main"] button');
+    if (mainBtn && !mainBtn.disabled) {
+      uiSfx.play(mainBtn.dataset.action === 'start' ? 'menuStart' : 'menuClick');
+      return;
+    }
+
+    const backBtn = event.target.closest('#monogatari [data-action="back"], #monogatari dialog-log button[data-action="dialog-log"]');
+    if (backBtn) {
+      uiSfx.play('menuBack');
+      return;
+    }
+
+    const alertBtn = event.target.closest('#monogatari alert-modal button, #monogatari message-modal button, #monogatari text-input button');
+    if (alertBtn && !alertBtn.disabled) {
+      const listener = (alertBtn.dataset.listener || '').toLowerCase();
+      uiSfx.play(listener.includes('dismiss') ? 'menuBack' : 'menuClick');
+      return;
+    }
+
+    const genericBtn = event.target.closest('#monogatari [data-screen]:not([data-screen="game"]) button');
+    if (genericBtn && !genericBtn.disabled) {
+      uiSfx.play('menuClick');
+    }
+  }, true);
+
+  document.addEventListener('change', (event) => {
+    if (!event.isTrusted) {
+      return;
+    }
+    if (event.target.matches('#monogatari settings-screen select')) {
+      uiSfx.play('menuClick');
+    }
+  });
+
+  document.addEventListener('input', (event) => {
+    if (!event.isTrusted) {
+      return;
+    }
+    const range = event.target.closest('#monogatari settings-screen input[type="range"]');
+    if (range) {
+      const min = Number(range.min) || 0;
+      const max = Number(range.max) || 100;
+      const val = Number(range.value) || 0;
+      const ratio = max > min ? (val - min) / (max - min) : 0.5;
+      uiSfx.play('sliderTick', { ratio });
+    }
+  });
+}
+
+function createBlipAudioEngine() {
+  const settings = getDialogSettings();
+  const assetsPath = monogatari.setting('AssetsPath') || { root: 'assets', sounds: 'sounds' };
+  const soundBaseUrl = `${assetsPath.root || 'assets'}/${assetsPath.sounds || 'sounds'}/`;
+  const { ctx, masterGain } = getSharedAudioEngine();
+
+  const bufferCache = new Map();
+  const htmlPool = new Map();
+  const poolIndex = new Map();
+  const activeSources = new Set();
+  const activeHtmlAudios = new Set();
+
+  const narratorFile = (settings.voices.narrator && settings.voices.narrator.file) || 'blip_narrator.wav';
+  const filesToPreload = new Set([narratorFile]);
+  for (const voice of Object.values(settings.voices)) {
+    if (voice && voice.file) {
+      filesToPreload.add(voice.file);
+    }
+  }
+
+  for (const file of filesToPreload) {
+    const url = `${soundBaseUrl}${file}`;
+
+    // Fixed fallback pool of preloaded Audio elements (never created per letter).
+    const pair = [new Audio(url), new Audio(url)];
+    for (const audio of pair) {
+      audio.preload = 'auto';
+      if ('preservesPitch' in audio) {
+        audio.preservesPitch = false;
+      }
+      audio.load();
+    }
+    htmlPool.set(file, pair);
+    poolIndex.set(file, 0);
+
+    if (ctx && window.location.protocol !== 'file:') {
+      window.fetch(url)
+        .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(`HTTP ${res.status}`))))
+        .then((arr) => ctx.decodeAudioData(arr))
+        .then((decoded) => {
+          bufferCache.set(file, decoded);
+        })
+        .catch(() => {
+          // Missing/unfetchable files fall back to narrator or HTMLAudio pool.
+        });
+    }
+  }
+
+  function stopAll() {
+    for (const src of activeSources) {
+      try {
+        src.stop(0);
+        src.disconnect();
+      } catch {
+        // Ignore already-stopped nodes.
+      }
+    }
+    activeSources.clear();
+
+    for (const audio of activeHtmlAudios) {
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch {
+        // Ignore audio reset errors.
+      }
+    }
+    activeHtmlAudios.clear();
+  }
+
+  function play(speakerKey) {
+    const liveSettings = getDialogSettings();
+    if (!liveSettings.blipEnabled) {
+      return;
+    }
+
+    const prefs = monogatari.preferences ? monogatari.preferences() : null;
+    const soundPref = prefs && prefs.Volume && prefs.Volume.Sound !== undefined ? Number(prefs.Volume.Sound) : 1;
+    const voice = liveSettings.voices[speakerKey] || liveSettings.voices.narrator;
+    const fallbackFile = liveSettings.voices.narrator.file || 'blip_narrator.wav';
+    const rawFile = (voice && voice.file) || fallbackFile;
+
+    const vol = Math.max(0, Math.min(1, soundPref * liveSettings.blipVolume * (voice && voice.volume !== undefined ? Number(voice.volume) : 1)));
+    if (vol <= 0) {
+      return;
+    }
+
+    const basePitch = Number.isFinite(Number(voice?.basePitch)) ? Number(voice.basePitch) : 1.0;
+    const variance = Number.isFinite(Number(voice?.pitchVariance)) ? Math.max(0, Number(voice.pitchVariance)) : 0.08;
+    const pitch = Math.max(0.5, Math.min(2.0, basePitch * (1 + (Math.random() * 2 - 1) * variance)));
+
+    stopAll();
+
+    if (ctx && ctx.state === 'running') {
+      const buffer = bufferCache.get(rawFile) || bufferCache.get(fallbackFile);
+      if (buffer) {
+        const src = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        src.buffer = buffer;
+        src.playbackRate.value = pitch;
+        gain.gain.value = vol;
+        src.connect(gain);
+        gain.connect(masterGain);
+        activeSources.add(src);
+        src.onended = () => {
+          activeSources.delete(src);
+          try {
+            src.disconnect();
+            gain.disconnect();
+          } catch {
+            // Ignore cleanup errors.
+          }
+        };
+        src.start(0);
+        return;
+      }
+    }
+
+    const pool = htmlPool.get(rawFile) || htmlPool.get(fallbackFile);
+    if (!pool || !pool.length) {
+      return;
+    }
+    const idx = poolIndex.get(rawFile) || 0;
+    poolIndex.set(rawFile, (idx + 1) % pool.length);
+    const audio = pool[idx];
+    audio.volume = vol;
+    if ('preservesPitch' in audio) {
+      audio.preservesPitch = false;
+    }
+    audio.playbackRate = pitch;
+    audio.currentTime = 0;
+    activeHtmlAudios.add(audio);
+    audio.onended = () => activeHtmlAudios.delete(audio);
+    audio.play().catch(() => {
+      activeHtmlAudios.delete(audio);
+    });
+  }
+
+  return { play, stopAll };
+}
+
+function initDialogTypingAndBlips() {
+  if (typeof monogatari === 'undefined' || typeof monogatari.action !== 'function') {
+    return;
+  }
+
+  syncConfiguredTextSpeed();
+  const blipEngine = createBlipAudioEngine();
+  const DialogAction = monogatari.action('Dialog');
+  const typedCfg = monogatari.global('typedConfiguration');
+
+  let activeSpeakerKey = 'narrator';
+  let activeTyping = false;
+  let isStartingDialog = false;
+  let observedEl = null;
+  let lastVisibleText = '';
+
+  let stopTypingOnLeave = null;
+
+  function stopTypingSession() {
+    activeTyping = false;
+    blipEngine.stopAll();
+  }
+  stopTypingOnLeave = stopTypingSession;
+
+  const textObserver = new MutationObserver(() => {
+    if (!activeTyping || !observedEl) {
+      return;
+    }
+    if (!isGameScreenActive() || monogatari.global('finished_typing') || monogatari.global('skip') !== null || getCurrentTypeSpeed() <= 0) {
+      stopTypingSession();
+      return;
+    }
+
+    const currentText = observedEl.textContent || '';
+    if (currentText === lastVisibleText) {
+      return;
+    }
+    if (currentText.length < lastVisibleText.length) {
+      lastVisibleText = currentText;
+      return;
+    }
+
+    const added = currentText.slice(lastVisibleText.length);
+    lastVisibleText = currentText;
+
+    // Ignore bulk dumps (e.g. instant/skip completion) and pure spaces.
+    if (added.length <= 4 && /\S/.test(added)) {
+      blipEngine.play(activeSpeakerKey);
+    }
+  });
+
+  function attachObserverTo(el) {
+    if (!el) {
+      return;
+    }
+    if (observedEl !== el) {
+      textObserver.disconnect();
+      observedEl = el;
+      textObserver.observe(el, { childList: true, characterData: true, subtree: true });
+    }
+    lastVisibleText = el.textContent || '';
+  }
+
+  function prepareDialogueForTyping(dialogStr, clearStr, speakerId, shouldAnimate) {
+    stopTypingSession();
+    const speed = getCurrentTypeSpeed();
+    const isSkipping = monogatari.global('skip') !== null;
+    const animate = Boolean(shouldAnimate) && Boolean(monogatari.setting('TypeAnimation')) && speed > 0 && !isSkipping;
+    activeSpeakerKey = resolveSpeakerVoiceKey(speakerId, clearStr || dialogStr);
+
+    if (!animate) {
+      return { dialog: dialogStr, animate: false };
+    }
+
+    const settings = getDialogSettings();
+    const withPauses = injectPunctuationPauses(dialogStr, settings.commaPauseMs, settings.periodPauseMs);
+    return { dialog: withPauses, animate: true };
+  }
+
+  if (typedCfg) {
+    const origPre = typedCfg.preStringTyped;
+    const origDone = typedCfg.onStringTyped;
+    const origDestroy = typedCfg.onDestroy;
+
+    typedCfg.preStringTyped = function(...args) {
+      if (typeof origPre === 'function') {
+        origPre.apply(this, args);
+      }
+      if (!isGameScreenActive() || monogatari.global('skip') !== null || getCurrentTypeSpeed() <= 0) {
+        stopTypingSession();
+      }
+    };
+
+    typedCfg.onStringTyped = function(...args) {
+      stopTypingSession();
+      if (typeof origDone === 'function') {
+        origDone.apply(this, args);
+      }
+    };
+
+    typedCfg.onDestroy = function(...args) {
+      if (!isStartingDialog) {
+        stopTypingSession();
+      }
+      if (typeof origDestroy === 'function') {
+        origDestroy.apply(this, args);
+      }
+    };
+  }
+
+  if (DialogAction && DialogAction.prototype) {
+    const origDisplayDialog = DialogAction.prototype.displayDialog;
+    DialogAction.prototype.displayDialog = function(dialogStr, clearStr, speakerId, shouldAnimate) {
+      const prepared = prepareDialogueForTyping(dialogStr, clearStr, speakerId, shouldAnimate);
+      isStartingDialog = true;
+      try {
+        const result = origDisplayDialog.call(this, prepared.dialog, clearStr, speakerId, prepared.animate);
+        if (prepared.animate && !this.nvl) {
+          const sayEl = document.querySelector('#monogatari [data-screen="game"] [data-ui="say"]');
+          attachObserverTo(sayEl);
+          activeTyping = true;
+        } else {
+          stopTypingSession();
+        }
+        return result;
+      } finally {
+        isStartingDialog = false;
+      }
+    };
+
+    const origDisplayCentered = DialogAction.prototype.displayCenteredDialog;
+    DialogAction.prototype.displayCenteredDialog = function(dialogStr, clearStr, speakerId, shouldAnimate) {
+      const prepared = prepareDialogueForTyping(dialogStr, clearStr, speakerId, shouldAnimate);
+      isStartingDialog = true;
+      try {
+        const result = origDisplayCentered.call(this, prepared.dialog, clearStr, speakerId, prepared.animate);
+        if (prepared.animate) {
+          const wrapper = document.querySelector('#monogatari [data-screen="game"] [data-component="centered-dialog"] [data-content="wrapper"]');
+          if (wrapper) {
+            attachObserverTo(wrapper);
+            activeTyping = true;
+          }
+        }
+        return result;
+      } finally {
+        isStartingDialog = false;
+      }
+    };
+
+    const origDisplayNvl = DialogAction.prototype.displayNvlDialog;
+    DialogAction.prototype.displayNvlDialog = function(dialogStr, clearStr, speakerId, shouldAnimate) {
+      const prepared = prepareDialogueForTyping(dialogStr, clearStr, speakerId, shouldAnimate);
+      isStartingDialog = true;
+      try {
+        const result = origDisplayNvl.call(this, prepared.dialog, clearStr, speakerId, prepared.animate);
+        if (prepared.animate) {
+          const paragraphs = document.querySelectorAll('#monogatari [data-screen="game"] [data-ui="say"] [data-spoke] p');
+          const targetP = paragraphs[paragraphs.length - 1];
+          if (targetP) {
+            attachObserverTo(targetP);
+            activeTyping = true;
+          }
+        }
+        return result;
+      } finally {
+        isStartingDialog = false;
+      }
+    };
+
+    const origShouldProceed = DialogAction.shouldProceed;
+    if (typeof origShouldProceed === 'function') {
+      DialogAction.shouldProceed = function(...args) {
+        if (!monogatari.global('finished_typing') || monogatari.global('skip') !== null) {
+          stopTypingSession();
+        }
+        return origShouldProceed.apply(this, args);
+      };
+    }
+
+    const origWillRollback = DialogAction.willRollback;
+    if (typeof origWillRollback === 'function') {
+      DialogAction.willRollback = function(...args) {
+        stopTypingSession();
+        return origWillRollback.apply(this, args);
+      };
+    }
+
+    const origReset = DialogAction.prototype.reset;
+    if (typeof origReset === 'function') {
+      DialogAction.prototype.reset = function(...args) {
+        stopTypingSession();
+        return origReset.apply(this, args);
+      };
+    }
+  }
+
+  const origSkip = monogatari.skip;
+  if (typeof origSkip === 'function') {
+    monogatari.skip = function(enable, ...rest) {
+      if (enable) {
+        stopTypingSession();
+      }
+      return origSkip.call(this, enable, ...rest);
+    };
+  }
+
+  monogatari.on('didFinishTyping', stopTypingSession);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopTypingSession();
+    }
+  });
+
+  const host = document.getElementById('monogatari');
+  if (host) {
+    const screenObserver = new MutationObserver(() => {
+      if (!isGameScreenActive() && typeof stopTypingOnLeave === 'function') {
+        stopTypingOnLeave();
+      }
+    });
+    screenObserver.observe(host, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+
+  const speedSlider = document.querySelector('#monogatari [data-action="set-text-speed"]');
+  if (speedSlider) {
+    speedSlider.addEventListener('input', () => {
+      if (getCurrentTypeSpeed() <= 0) {
+        stopTypingSession();
+      }
+    });
+    speedSlider.addEventListener('change', () => {
+      if (getCurrentTypeSpeed() <= 0) {
+        stopTypingSession();
+      }
+    });
+  }
+}
+
 // This runs once the page is ready and starts the Monogatari engine.
 $_ready(() => {
   monogatari.init('#monogatari').then(() => {
     console.log('Monogatari initialized');
     initSpeakingSpriteBounce();
     initGameplayStatsHud();
+    initDialogTypingAndBlips();
+    const statSfxEngine = createStatUiSfxEngine();
+    window.playStatAllocationSfx = (eventType, detail) => statSfxEngine.play(eventType, detail);
+    initGlobalMenuSfx(statSfxEngine);
 
     // Debug mode is optional. Add ?debug to the URL to show game variables.
     // Example: http://127.0.0.1:3000/?debug
