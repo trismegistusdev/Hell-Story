@@ -151,23 +151,62 @@ function refreshGameplayStatsHud() {
   fillHudList(listAffection, GAMEPLAY_HUD_AFFECTION_ROWS, storage);
 }
 
+const storageListeners = [];
+
+function syncCustomOverlays() {
+  const onGame = isGameScreenActive();
+  const onMain = Boolean(document.querySelector('#monogatari [data-screen="main"].active'));
+  const onLoad = Boolean(document.querySelector('#monogatari [data-screen="load"].active'));
+  const logOpen = Boolean(document.querySelector('#monogatari dialog-log.active, #monogatari [data-component="dialog-log"].active'));
+
+  if (onMain) {
+    document.getElementById('hell-story-hphone')?.remove();
+    document.querySelectorAll('.hell-story-hphone, .hell-story-chaos-overlay, .hell-story-logo-sting, #stat-allocation-overlay').forEach((el) => el.remove());
+    return;
+  }
+
+  const phone = document.getElementById('hell-story-hphone');
+  if (phone) {
+    if (onLoad) {
+      phone.dataset.hiddenByLoad = '1';
+    }
+    phone.style.display = onGame && !logOpen ? '' : 'none';
+  }
+}
+
 function initGameplayStatsHud() {
   const originalStorage = monogatari.storage;
   monogatari.storage = function patchedStorage(...args) {
     const result = originalStorage.apply(this, args);
     if (args.length > 0) {
       refreshGameplayStatsHud();
+      for (const listener of storageListeners) {
+        listener();
+      }
     }
     return result;
   };
 
   refreshGameplayStatsHud();
-  setInterval(refreshGameplayStatsHud, 400);
+  syncCustomOverlays();
+  setInterval(() => {
+    refreshGameplayStatsHud();
+    syncCustomOverlays();
+  }, 400);
 
   const host = document.getElementById('monogatari');
   if (host) {
-    const mo = new MutationObserver(() => refreshGameplayStatsHud());
+    const mo = new MutationObserver(() => {
+      refreshGameplayStatsHud();
+      syncCustomOverlays();
+    });
     mo.observe(host, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+    host.addEventListener('click', (event) => {
+      if (event.target.closest('[data-screen="load"] [data-component="save-slot"]')) {
+        document.getElementById('hell-story-hphone')?.remove();
+      }
+    });
   }
 }
 
@@ -254,15 +293,5 @@ function createDebugDisplay() {
   }
 
   updateDebugDisplay();
-
-  const originalStorage = monogatari.storage;
-  monogatari.storage = function(...args) {
-    const result = originalStorage.apply(this, args);
-
-    if (args.length > 0) {
-      updateDebugDisplay();
-    }
-
-    return result;
-  };
+  storageListeners.push(updateDebugDisplay);
 }

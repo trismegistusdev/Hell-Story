@@ -1,0 +1,107 @@
+HELL STORY — PLACEHOLDER ART & ASSET TRACKER
+=============================================
+Every scene and expression below that still needs final art now displays a labeled
+"PLACEHOLDER" image in-game and is linked in js/script.js.
+
+HOW TO REPLACE A PLACEHOLDER:
+1. Draw/export the finished asset at the recommended size.
+2. Save it in assets/scenes/ or assets/characters/ (e.g. hellLanding.jpg or lily_happy.png).
+3. Update ONLY the filename on the right side of the matching key in js/script.js.
+   (Never rename the key on the left side.)
+
+================================================================================
+1. SCENE BACKGROUNDS (1920x1080 JPG/PNG/WebP in assets/scenes/)
+================================================================================
+
+ALREADY REAL / IN PLACE:
+- office          -> assets/scenes/office.jpg
+  Used in: Start (opening call center / cubicle office)
+- traffic         -> assets/scenes/traffic.jpg
+  Used in: CommuteToDamnation (rainy highway commute)
+- dayWork         -> assets/scenes/office.jpg (reuses office photo; swap if you want a Hell temp office)
+  Used in: DayWork (Hell temp work)
+
+NEEDS ART (currently linked to PLACEHOLDER PNGs):
+- hellLanding       -> assets/scenes/placeholders/hellLanding.png
+  Used in: CrashLanding, DemonIntroductions, HotelAndPhone
+- hellOrientation   -> assets/scenes/placeholders/hellOrientation.png
+  Used in: InfernalOrientation, StatAllocation_Screen, HPhone, Night1Texting
+- hphoneChat        -> assets/scenes/placeholders/hphoneChat.png
+  Registered in js/script.js for future H-Phone full-screen chat scenes
+- hellMorning       -> assets/scenes/placeholders/hellMorning.png
+  Used in: NextMorning, DayNext (daytime activity hub)
+- hellmazon         -> assets/scenes/placeholders/hellmazon.png
+  Used in: HellMazon, HellMazon_Shop, ProcessPurchase
+- dayGym            -> assets/scenes/placeholders/dayGym.png
+  Used in: DayGym (Sam STR activity)
+- dayParkour        -> assets/scenes/placeholders/dayParkour.png
+  Used in: DayParkour (Lucy DEX activity)
+- dayPool           -> assets/scenes/placeholders/dayPool.png
+  Used in: DayPool (Lily CON lava pool activity)
+- dayLibrary        -> assets/scenes/placeholders/dayLibrary.png
+  Used in: DayRead (Belle INT archives activity)
+- dayMeditation     -> assets/scenes/placeholders/dayMeditation.png
+  Used in: DayChill (Molly WIS meditation activity)
+- daySocialClub     -> assets/scenes/placeholders/daySocialClub.png
+  Used in: DayParty (Lily RIZZ social club activity)
+- dateLilyRoom      -> assets/scenes/placeholders/dateLilyRoom.png
+  Used in: DateLily1, LilyHotelInvite, LilyUpstairs, LilyMorningHook (Hell Chili's / street / hotel)
+- dateLucyLounge    -> assets/scenes/placeholders/dateLucyLounge.png
+  Used in: DateLucy1, LucyDiner (Lucy's office / Sinny's Diner)
+- dateSamArena      -> assets/scenes/placeholders/dateSamArena.png
+  Used in: DateSam1 (Imp Alehouse & Bowling)
+- dateBelleArchive  -> assets/scenes/placeholders/dateBelleArchive.png
+  Used in: DateBelle1 (Abyssal Archives)
+- dateMollyWorkshop -> assets/scenes/placeholders/dateMollyWorkshop.png
+  Used in: DateMolly1 (Infernal Axe Throwing Range)
+
+================================================================================
+2. CHARACTER EXPRESSIONS (Transparent PNG in assets/characters/)
+================================================================================
+Each girl already has her base "normal" sprite drawn. All 5 alternate expression
+keys (happy, sad, angry, flustered, smug) are linked to PLACEHOLDER PNGs with the
+base character visible plus a top "PLACEHOLDER" label.
+
+LILY (key: li) — Normal: assets/characters/lily.png
+- happy     -> assets/characters/placeholders/lily_happy.png     [WIRED in DateLily1]
+- sad       -> assets/characters/placeholders/lily_sad.png       [Ready for script]
+- angry     -> assets/characters/placeholders/lily_angry.png     [Ready for script]
+- flustered -> assets/characters/placeholders/lily_flustered.png [Ready for script]
+- smug      -> assets/characters/placeholders/lily_smug.png      [Ready for script]
+
+LUCY (key: lu) — Normal: assets/characters/lucy.png
+- happy     -> assets/characters/placeholders/lucy_happy.png     [WIRED in LucyEnd]
+- sad       -> assets/characters/placeholders/lucy_sad.png       [Ready for script]
+- angry     -> assets/characters/placeholders/lucy_angry.png     [Ready for script]
+- flustered -> assets/characters/placeholders/lucy_flustered.png [Ready for script]
+- smug      -> assets/characters/placeholders/lucy_smug.png      [Ready for script]
+
+BELLE (key: b) — Normal: assets/characters/belle.png
+- happy     -> assets/characters/placeholders/belle_happy.png    [WIRED in BelleEnd]
+- sad       -> assets/characters/placeholders/belle_sad.png      [Ready for script]
+- angry     -> assets/characters/placeholders/belle_angry.png    [Ready for script]
+- flustered -> assets/characters/placeholders/belle_flustered.png[Ready for script]
+- smug      -> assets/characters/placeholders/belle_smug.png     [Ready for script]
+
+SAM (key: s) — Normal: assets/characters/sam.png
+- happy     -> assets/characters/placeholders/sam_happy.png      [Ready for script]
+- sad       -> assets/characters/placeholders/sam_sad.png        [Ready for script]
+- angry     -> assets/characters/placeholders/sam_angry.png      [Ready for script]
+- flustered -> assets/characters/placeholders/sam_flustered.png  [WIRED in SamEnd]
+- smug      -> assets/characters/placeholders/sam_smug.png       [Ready for script]
+
+MOLLY (key: m) — Normal: assets/characters/molly.png
+- happy     -> assets/characters/placeholders/molly_happy.png    [WIRED in MollyEnd]
+- sad       -> assets/characters/placeholders/molly_sad.png      [Ready for script]
+- angry     -> assets/characters/placeholders/molly_angry.png    [Ready for script]
+- flustered -> assets/characters/placeholders/molly_flustered.png[Ready for script]
+- smug      -> assets/characters/placeholders/molly_smug.png     [Ready for script]
+
+================================================================================
+3. OTHER VISUAL / AUDIO ITEMS TO TRACK
+================================================================================
+- Title / Logo Sting: assets/images/hellstorylogo.jpg (check if final or placeholder)
+- Legacy placeholder file left unused: assets/scenes/hell_landing_bg_placeholder.jpg
+- Music: only title.mp3, menu.mp3, office.mp3, traffic.mp3 exist in assets/music/
+  (hellAmbient, dayFreeTime, nightText, and all 5 date* keys currently reuse those 4 files).
+- SFX: assets/sounds/ is empty (monogatari.assets('sounds', {}) is empty in js/script.js).

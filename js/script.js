@@ -1,4 +1,4 @@
-﻿/* global monogatari */
+/* global monogatari */
 
 /*
  * HELL STORY SCRIPT GUIDE
@@ -69,23 +69,23 @@ monogatari.assets('music', {
 monogatari.assets('scenes', {
     'office': 'office.jpg',
     'traffic': 'traffic.jpg',
-    'hellLanding': 'hell_landing_bg_placeholder.jpg',
-    'hellOrientation': 'hell_landing_bg_placeholder.jpg',
-    'hphoneChat': 'hell_landing_bg_placeholder.jpg',
-    'hellMorning': 'hell_landing_bg_placeholder.jpg',
-    'hellmazon': 'hell_landing_bg_placeholder.jpg',
+    'hellLanding': 'placeholders/hellLanding.png',
+    'hellOrientation': 'placeholders/hellOrientation.png',
+    'hphoneChat': 'placeholders/hphoneChat.png',
+    'hellMorning': 'placeholders/hellMorning.png',
+    'hellmazon': 'placeholders/hellmazon.png',
     'dayWork': 'office.jpg',
-    'dayGym': 'hell_landing_bg_placeholder.jpg',
-    'dayParkour': 'hell_landing_bg_placeholder.jpg',
-    'dayPool': 'hell_landing_bg_placeholder.jpg',
-    'dayLibrary': 'hell_landing_bg_placeholder.jpg',
-    'dayMeditation': 'hell_landing_bg_placeholder.jpg',
-    'daySocialClub': 'hell_landing_bg_placeholder.jpg',
-    'dateLilyRoom': 'hell_landing_bg_placeholder.jpg',
-    'dateLucyLounge': 'hell_landing_bg_placeholder.jpg',
-    'dateSamArena': 'hell_landing_bg_placeholder.jpg',
-    'dateBelleArchive': 'hell_landing_bg_placeholder.jpg',
-    'dateMollyWorkshop': 'hell_landing_bg_placeholder.jpg'
+    'dayGym': 'placeholders/dayGym.png',
+    'dayParkour': 'placeholders/dayParkour.png',
+    'dayPool': 'placeholders/dayPool.png',
+    'dayLibrary': 'placeholders/dayLibrary.png',
+    'dayMeditation': 'placeholders/dayMeditation.png',
+    'daySocialClub': 'placeholders/daySocialClub.png',
+    'dateLilyRoom': 'placeholders/dateLilyRoom.png',
+    'dateLucyLounge': 'placeholders/dateLucyLounge.png',
+    'dateSamArena': 'placeholders/dateSamArena.png',
+    'dateBelleArchive': 'placeholders/dateBelleArchive.png',
+    'dateMollyWorkshop': 'placeholders/dateMollyWorkshop.png'
 });
 
 /* Sound effects intentionally start empty so missing audio files cannot break the demo. Add keys here only after the matching file exists in assets/sounds. */
@@ -117,7 +117,7 @@ monogatari.storage({
     sleptWithLilyNight1: false,
     receivedHPhone: false,
     STRENGTH: 1, DEXTERITY: 1, CONSTITUTION: 1, INTELLIGENCE: 1, WISDOM: 1, RIZZ: 1,
-    currentDay: 1, dayStamina: 6, money: 10,
+    currentDay: 1, dayStamina: 3, money: 10,
     didGymToday: false, didReadToday: false, didChillToday: false, didWorkToday: false, 
     didParkourToday: false, didPoolToday: false, didPartyToday: false,
     boughtItemToday: false,
@@ -142,11 +142,11 @@ monogatari.storage({
  */
 monogatari.characters({
     y: { name: 'You'},
-    li: { name: 'Lily', color: '#d96f72', sprites: { normal: 'lily.png', happy: 'lily.png', sad: 'lily.png', angry: 'lily.png', flustered: 'lily.png', smug: 'lily.png' }},
-    lu: { name: 'Lucy', color: '#9797bb', sprites: { normal: 'lucy.png', happy: 'lucy.png', sad: 'lucy.png', angry: 'lucy.png', flustered: 'lucy.png', smug: 'lucy.png' } },
-    b: { name: 'Belle', color: '#9370db', sprites: { normal: 'belle.png', happy: 'belle.png', sad: 'belle.png', angry: 'belle.png', flustered: 'belle.png', smug: 'belle.png' } },
-    s: { name: 'Sam', color: '#ff989f', sprites: { normal: 'sam.png', happy: 'sam.png', sad: 'sam.png', angry: 'sam.png', flustered: 'sam.png', smug: 'sam.png' } },
-    m: { name: 'Molly', color: '#b6e9ba', sprites: { normal: 'molly.png', happy: 'molly.png', sad: 'molly.png', angry: 'molly.png', flustered: 'molly.png', smug: 'molly.png' } }
+    li: { name: 'Lily', color: '#d96f72', sprites: { normal: 'lily.png', happy: 'placeholders/lily_happy.png', sad: 'placeholders/lily_sad.png', angry: 'placeholders/lily_angry.png', flustered: 'placeholders/lily_flustered.png', smug: 'placeholders/lily_smug.png' }},
+    lu: { name: 'Lucy', color: '#9797bb', sprites: { normal: 'lucy.png', happy: 'placeholders/lucy_happy.png', sad: 'placeholders/lucy_sad.png', angry: 'placeholders/lucy_angry.png', flustered: 'placeholders/lucy_flustered.png', smug: 'placeholders/lucy_smug.png' } },
+    b: { name: 'Belle', color: '#9370db', sprites: { normal: 'belle.png', happy: 'placeholders/belle_happy.png', sad: 'placeholders/belle_sad.png', angry: 'placeholders/belle_angry.png', flustered: 'placeholders/belle_flustered.png', smug: 'placeholders/belle_smug.png' } },
+    s: { name: 'Sam', color: '#ff989f', sprites: { normal: 'sam.png', happy: 'placeholders/sam_happy.png', sad: 'placeholders/sam_sad.png', angry: 'placeholders/sam_angry.png', flustered: 'placeholders/sam_flustered.png', smug: 'placeholders/sam_smug.png' } },
+    m: { name: 'Molly', color: '#b6e9ba', sprites: { normal: 'molly.png', happy: 'placeholders/molly_happy.png', sad: 'placeholders/molly_sad.png', angry: 'placeholders/molly_angry.png', flustered: 'placeholders/molly_flustered.png', smug: 'placeholders/molly_smug.png' } }
 });
 
 /* ===== HELPER FUNCTIONS =====
@@ -278,7 +278,8 @@ function statCheck(statName, difficulty) {
         Function: {
             Apply: function() {
                 const storage = monogatari.storage();
-                const statValue = storage[statName] || 1;
+                const rawStat = Number(storage[statName]);
+                const statValue = Number.isFinite(rawStat) ? rawStat : 1;
                 const roll = Math.floor(Math.random() * 5) + 1;
                 const total = statValue + roll;
                 
@@ -339,6 +340,15 @@ function checkStaminaAndRoute() {
     };
 }
 
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 function showHPhoneUI(mode = 'home') {
     return {
         Function: {
@@ -354,6 +364,8 @@ function showHPhoneUI(mode = 'home') {
                 phone.id = 'hell-story-hphone';
                 phone.className = `hell-story-hphone hell-story-hphone--${mode}`;
 
+                const playerName = escapeHtml((storage.player && storage.player.name) ? storage.player.name : 'Soul');
+                const activeBuffText = storage.activeItemName ? ` | Buff: ${escapeHtml(storage.activeItemName)}` : '';
                 const isReceived = mode === 'received';
                 const isMessage = mode === 'message';
                 const isShop = mode === 'shop';
@@ -366,7 +378,7 @@ function showHPhoneUI(mode = 'home') {
                         ? 'Recommended for you: cursed subscriptions, suspicious tonics, and one-click regret.'
                         : isSocials
                             ? 'Trending in the Ninth Circle: #BananaPeelJustice'
-                            : `Souls: ${storage.money || 0} | Blocks: ${storage.dayStamina || 0}`;
+                            : `Souls: ${storage.money ?? 0} | Blocks: ${storage.dayStamina ?? 0}${activeBuffText}`;
                 const threads = isReceived
                     ? [
                         { name: 'System', preview: 'Inferno OS setup complete.', active: true },
@@ -406,7 +418,7 @@ function showHPhoneUI(mode = 'home') {
                     : isReceived
                     ? `
                         <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Welcome to Inferno OS.</div>
-                        <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Device owner: {{player.name}}</div>
+                        <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Device owner: ${playerName}</div>
                         <div class="hell-story-hphone__bubble hell-story-hphone__bubble--you">Why is it warm?</div>
                         <div class="hell-story-hphone__bubble hell-story-hphone__bubble--them">Feature, not bug.</div>
                     `
@@ -465,6 +477,9 @@ function showHPhoneUI(mode = 'home') {
                         const target = quickMenuButtons.find((item) => item.textContent.trim().toLowerCase().includes(app));
 
                         if (target) {
+                            if (app === 'quit') {
+                                phone.style.display = 'none';
+                            }
                             target.click();
                         }
                     });
@@ -499,16 +514,59 @@ function hideHPhoneUI() {
  */
 const SHOP_ITEM_POOLS = {
     day1: [
-        { name: 'Microwaved Sinner Burrito', price: 3, buffs: { CONSTITUTION: 1 }, debuffs: { RIZZ: -1 }, desc: '+1 CON, -1 RIZZ' },
-        { name: 'Off-Brand Demon Adderall', price: 4, buffs: { INTELLIGENCE: 1, DEXTERITY: 1 }, debuffs: { WISDOM: -1 }, desc: '+1 INT, +1 DEX, -1 WIS' },
-        { name: 'Confidence Cologne: Brimstone Noir', price: 4, buffs: { RIZZ: 2 }, debuffs: { CONSTITUTION: -1 }, desc: '+2 RIZZ, -1 CON' }
+        { id: 'burrito', name: 'Microwaved Sinner Burrito', price: 3, buffs: { CONSTITUTION: 1 }, debuffs: { RIZZ: -1 }, desc: '+1 CON, -1 RIZZ' },
+        { id: 'adderall', name: 'Off-Brand Demon Adderall', price: 4, buffs: { INTELLIGENCE: 1, DEXTERITY: 1 }, debuffs: { WISDOM: -1 }, desc: '+1 INT, +1 DEX, -1 WIS' },
+        { id: 'cologne', name: 'Confidence Cologne: Brimstone Noir', price: 4, buffs: { RIZZ: 2 }, debuffs: { CONSTITUTION: -1 }, desc: '+2 RIZZ, -1 CON' }
     ],
     default: [
-        { name: 'Expired Hellfire Energy Drink', price: 3, buffs: { STRENGTH: 1, CONSTITUTION: 1 }, debuffs: { WISDOM: -1 }, desc: '+1 STR, +1 CON, -1 WIS' },
-        { name: 'Meditation Incense (Slightly Toxic)', price: 3, buffs: { WISDOM: 1, RIZZ: 1 }, debuffs: { DEXTERITY: -1 }, desc: '+1 WIS, +1 RIZZ, -1 DEX' },
-        { name: 'Shady Coffee from the 9th Circle', price: 3, buffs: { DEXTERITY: 1, INTELLIGENCE: 1 }, debuffs: { RIZZ: -1 }, desc: '+1 DEX, +1 INT, -1 RIZZ' }
+        { id: 'energyDrink', name: 'Expired Hellfire Energy Drink', price: 3, buffs: { STRENGTH: 1, CONSTITUTION: 1 }, debuffs: { WISDOM: -1 }, desc: '+1 STR, +1 CON, -1 WIS' },
+        { id: 'incense', name: 'Meditation Incense (Slightly Toxic)', price: 3, buffs: { WISDOM: 1, RIZZ: 1 }, debuffs: { DEXTERITY: -1 }, desc: '+1 WIS, +1 RIZZ, -1 DEX' },
+        { id: 'coffee', name: 'Shady Coffee from the 9th Circle', price: 3, buffs: { DEXTERITY: 1, INTELLIGENCE: 1 }, debuffs: { RIZZ: -1 }, desc: '+1 DEX, +1 INT, -1 RIZZ' }
     ]
 };
+
+function allShopItems() {
+    return [...SHOP_ITEM_POOLS.day1, ...SHOP_ITEM_POOLS.default];
+}
+
+function getShopItemById(id) {
+    return allShopItems().find((item) => item.id === id) || null;
+}
+
+function isShopItemOffered(id, mustAfford) {
+    const storage = monogatari.storage();
+    const offered = Array.isArray(storage.dailyShopItems) ? storage.dailyShopItems : [];
+    const item = offered.find((entry) => entry && (entry.id === id || entry.name === getShopItemById(id)?.name));
+    if (!item) {
+        return false;
+    }
+    const canAfford = (Number(storage.money) || 0) >= item.price;
+    return mustAfford ? canAfford : !canAfford;
+}
+
+function buildShopChoiceEntries() {
+    const entries = {};
+    allShopItems().forEach((item) => {
+        entries[`Buy_${item.id}`] = {
+            Text: `${item.name} - ${item.price} souls | ${item.desc} | Instant Delivery`,
+            Do: 'jump ProcessPurchase',
+            Condition: () => isShopItemOffered(item.id, true),
+            onChosen: () => {
+                const storage = monogatari.storage();
+                storage._purchasedItem = item;
+                monogatari.storage(storage);
+                return true;
+            },
+            onRevert: () => true
+        };
+        entries[`Locked_${item.id}`] = {
+            Text: `${item.name} - ${item.price} souls | TOO EXPENSIVE`,
+            Do: 'jump CantAfford',
+            Condition: () => isShopItemOffered(item.id, false)
+        };
+    });
+    return entries;
+}
 
 function pickDailyShopItems() {
     const storage = monogatari.storage();
@@ -606,579 +664,23 @@ function showStatAllocation() {
     };
 }
 
-/* ===== PROTOTYPE SCRIPT / REFERENCE FLOW =====
- * This older block is kept as reference material only. The active Day 1 demo is the later block marked PLAYABLE DAY 1 REWRITE.
- * If two labels have the same name, Monogatari uses the later definition, so edit the later active block for demo changes.
- * This is the main place to write your script.
- *
- * Each label is a scene/section. The format is:
- *   'LabelName': [
- *       'line of narration',
- *       'characterCode dialogue',
- *       'jump AnotherLabel'
- *   ],
- *
- * IMPORTANT:
- * - Keep a comma after each line, except the very last line inside a block can
- *   skip it. Keeping commas everywhere is usually easiest.
- * - Every label name must be unique.
- * - If you add 'jump MyNewScene', you must also create 'MyNewScene': [ ... ].
- */
-monogatari.script({
-    /* ===== OPENING / OFFICE INTRO =====
-     * START is the first label because options.js says Label: 'Start'.
-     * Put the first scene of the game here.
-     */
-    'Start': [
-        // Engine command: stop menu music if it is playing.
-        'stop music menu',
-        // Engine command: show a black screen.
-        'show scene #000 with fadeIn 100',
-        // Engine command: start office music.
-        'play music office with loop',
-        // Story text begins here.
-        '......',
-        'show scene office with fadeIn 100',
-        'Oh shit!',
-        'I was asleep at work!',
-        'Shit, shit, shit.....Okay play it cool, I dont think anyone saw you',
-        'I just need to enter my name and log in my computer and just be chill, no one saw me....',
-        'jump AskName'
-    ],
-
-    /* ===== PLAYER NAME INPUT =====
-     * This asks for the player's name and saves it to player.name.
-     * You can use the name later with {{player.name}}.
-     */
-    'AskName': [
-        { Input: { Text: "What is your name?", Validation: input => input.trim().length > 0, Save: input => { const storage = monogatari.storage(); storage.player.name = input.trim(); monogatari.storage(storage); return true; }}},
-        "{{player.name}}! sucessfully logged in, welcome to SystemAssest Corp internal intranet",
-        'Phew......',
-        'Now what was I doing? Oh yeah I had that paperwork for HR to fill out',
-        "It didn't make much sense what they were asking though....Oh well, when HR says to do it, you do it I guess.......",
-        "Sigh.....",
-        'jump StatAllocation_Screen'
-    ],
-
-    // Shows the stat popup, then jumps to Intro.
-    'StatAllocation_Screen': [showStatAllocation(), 'jump Intro'],
-
-    /* ===== FIRST HELL ARRIVAL SCENE =====
-     * This is a good example of mixing story text, music, background changes,
-     * character sprites, and a choice.
-     */
-    'Intro': [
-        "y Well at least I'm done with this shit for today",
-        "y What is today anyways? Tuesday? Wednesday? If it was Friday, everyone would have made the Fri-Yay jokes.",
-        "y Fuck, I need to go home. It's quitting time",
-        "y Can't wait to be free",
-        'show scene #000000',
-        'stop music office',
-        "wait 2000",
-        "show scene traffic with fadeIn 100",
-        "play music traffic with loop",
-        "Goddamit",
-        "This is not free",
-        "stop music traffic",
-        'show character li normal at bigLeft with fadeIn',
-        'li STR: {{STRENGTH}}, DEX: {{DEXTERITY}}, RIZZ: {{RIZZ}}',
-        'show scene #880808 with fadeIn',
-        'li Welcome to Hell!',
-        // Choice example:
-        // Dialog is the question. Text is the button. Do is where it jumps.
-        { Choice: { Dialog: 'li Ready?', Yes: { Text: 'Yes', Do: 'jump Scene0' }, No: { Text: 'No', Do: 'jump Scene0' }}}
-    ],
-
-    /* ===== H-PHONE GIVEN TO PLAYER =====
-     * setVar('receivedHPhone', true) remembers that the player got the phone.
-     */
-    'Scene0': [
-        'clear',
-        'show scene #ff9a9a with fadeIn',
-        'lu Here is your H-Phone!',
-        setVar('receivedHPhone', true),
-        'y Added to: HELL SQUAD',
-        'jump GroupChatNight0'
-    ],
-
-    /* ===== GROUP CHAT NIGHT 0 =====
-     * This whole chunk is a conversation with choices.
-     *
-     * To add more texting:
-     * 1. Add more dialogue lines inside one of these labels, OR
-     * 2. Make a new label like 'GC_Scene6': [ ... ],
-     * 3. Change the previous jump to 'jump GC_Scene6'.
-     */
-    'GroupChatNight0': [
-        'show scene #1a1a1a with fadeIn',
-        'li Hey {{player.name}}!', 'm Hi!!', 'b Hello!', 's yo',
-        { Choice: { Dialog: 'What do you say?', Good: { Text: 'Hey everyone!', Do: 'jump GC_Good1' }, Bad: { Text: 'Uh... hi?', Do: 'jump GC_Bad1' }}}
-    ],
-    // Choice result: player picked the "good" answer, so Lily affection rises.
-    'GC_Good1': [changeVar('lilyAffection', 1), 'li Great attitude!', 's not bad', 'jump GC_Scene2'],
-    'GC_Bad1': [changeVar('lucyAffection', 1), 'lu lol awkward much', 'jump GC_Scene2'],
-
-    'GC_Scene2': [
-        'm How do you like Hell?',
-        { Choice: { Dialog: 'Response?', Good: { Text: 'You all seem cool!', Do: 'jump GC_Good2' }, Bad: { Text: 'Still processing...', Do: 'jump GC_Bad2' }}}
-    ],
-    'GC_Good2': [changeVar('lilyAffection', 1), changeVar('mollyAffection', 1), 'm Aww!', 'jump GC_Scene3'],
-    'GC_Bad2': [changeVar('samAffection', 1), 's fair', 'jump GC_Scene3'],
-
-    'GC_Scene3': [
-        'lu wanna hit the cafe tomorrow?', 'm YES!',
-        { Choice: { Dialog: 'Join them?', Good: { Text: 'I am in!', Do: 'jump GC_Good3' }, Bad: { Text: 'Maybe...', Do: 'jump GC_Bad3' }}}
-    ],
-    'GC_Good3': [changeVar('lucyAffection', 1), changeVar('mollyAffection', 1), 'lu nice', 'jump GC_Scene4'],
-    'GC_Bad3': ['m Oh... okay!', 'jump GC_Scene4'],
-
-    'GC_Scene4': ['s gotta bounce', 's night', 'b Goodnight!', 'jump GC_Scene5'],
-
-    'GC_Scene5': [
-        'lu yo {{player.name}}', 'lu we got your back',
-        { Choice: { Dialog: 'Final message:', Good: { Text: 'Thanks everyone', Do: 'jump GC_GoodEnd' }, Bad: { Text: 'Cool', Do: 'jump GC_BadEnd' }}}
-    ],
-    'GC_GoodEnd': [changeVar('lucyAffection', 1), changeVar('lilyAffection', 1), 'lu anytime', 'li Goodnight!', 'jump NextMorning'],
-    'GC_BadEnd': ['lu night', 'jump NextMorning'],
-
-    /* ===== DAY SYSTEM =====
-     * This starts the free-time/activity loop.
-     * The player chooses daytime activities until stamina reaches 0.
-     */
-    'NextMorning': ['clear', 'show scene hellMorning with fadeIn', 'y New day. Stamina: {{dayStamina}}', 'jump DayChoiceRouter'],
-    'DayNext': ['y Stamina: {{dayStamina}}', 'jump DayChoiceRouter'],
-
-    // Decides whether to show all day choices or hide activities already done.
-    'DayChoiceRouter': [{
-        Conditional: {
-            Condition: () => {
-                const s = monogatari.storage();
-                return !s.didGymToday && !s.didReadToday && !s.didChillToday && !s.didWorkToday && !s.didParkourToday && !s.didPoolToday && !s.didPartyToday;
-            },
-            True: 'jump DayChoice_All',
-            False: 'jump DayChoice_Filtered'
-        }
-    }],
-
-    /* Dynamic filtered menu:
-     * This rebuilds the daytime choice list and removes activities already done.
-     * You usually do not need to edit this unless you add a new daytime activity.
-     */
-    'DayChoice_Filtered': [
-        {
-            Function: {
-                Apply: function() {
-                    const s = monogatari.storage();
-                    const choices = { Dialog: 'What do you want to do?' };
-                    
-                    // To add a new activity, copy one of these lines and make a matching label below.
-                    if (!s.didGymToday) choices.Gym = { Text: 'Gym (STR Check)', Do: 'jump DayGym' };
-                    if (!s.didParkourToday) choices.Parkour = { Text: 'Parkour Park (DEX Check)', Do: 'jump DayParkour' };
-                    if (!s.didPoolToday) choices.Pool = { Text: 'Lava Pool (CON Check)', Do: 'jump DayPool' };
-                    if (!s.didReadToday) choices.Read = { Text: 'Library (INT Check)', Do: 'jump DayRead' };
-                    if (!s.didChillToday) choices.Chill = { Text: 'Meditation Garden (WIS Check)', Do: 'jump DayChill' };
-                    if (!s.didPartyToday) choices.Party = { Text: 'Social Club (RIZZ Check)', Do: 'jump DayParty' };
-                    if (!s.didWorkToday) choices.Work = { Text: 'Work (Earn Money)', Do: 'jump DayWork' };
-                    choices.CheckHPhone = { Text: 'Check H-Phone', Do: 'jump HPhone' };
-                    
-                    monogatari.script()['DayChoice_Dynamic'] = [{ Choice: choices }];
-                    return true;
-                },
-                Reverse: () => true
-            }
-        },
-        'jump DayChoice_Dynamic'
-    ],
-
-    // First daytime menu of the day. It shows every activity.
-    'DayChoice_All': [{
-        Choice: {
-            Dialog: 'What do you want to do?',
-            Gym: { Text: 'Gym (STR Check)', Do: 'jump DayGym' },
-            Parkour: { Text: 'Parkour Park (DEX Check)', Do: 'jump DayParkour' },
-            Pool: { Text: 'Lava Pool (CON Check)', Do: 'jump DayPool' },
-            Read: { Text: 'Library (INT Check)', Do: 'jump DayRead' },
-            Chill: { Text: 'Meditation Garden (WIS Check)', Do: 'jump DayChill' },
-            Party: { Text: 'Social Club (RIZZ Check)', Do: 'jump DayParty' },
-            Work: { Text: 'Work (Earn Money)', Do: 'jump DayWork' },
-            CheckHPhone: { Text: 'Check H-Phone', Do: 'jump HPhone' }
-        }
-    }],
-
-    /* ===== H-PHONE SYSTEM =====
-     * This is the phone menu. It can send the player to shop/messages/socials
-     * or back to the day activity menu.
-     */
-    'HPhone': [
-        'y Money: {{money}} souls',
-        { Conditional: { Condition: () => monogatari.storage().activeItemName !== '', True: 'jump HPhone_WithItem', False: 'jump HPhone_NoItem' }}
-    ],
-
-    'HPhone_WithItem': [
-        'y Active Item: {{activeItemName}}',
-        { Choice: {
-            Dialog: 'H-Phone Menu',
-            Shop: { Text: 'Browse Hell-Mazon', Do: 'jump HellMazon' },
-            Messages: { Text: 'Check Messages', Do: 'jump HPhoneMessages' },
-            Socials: { Text: 'Check Socials', Do: 'jump HPhoneSocials' },
-            Return: { Text: 'Put Phone Away', Do: 'jump DayNext' }
-        }}
-    ],
-
-    'HPhone_NoItem': [{
-        Choice: {
-            Dialog: 'H-Phone Menu',
-            Shop: { Text: 'Browse Hell-Mazon', Do: 'jump HellMazon' },
-            Messages: { Text: 'Check Messages', Do: 'jump HPhoneMessages' },
-            Socials: { Text: 'Check Socials', Do: 'jump HPhoneSocials' },
-            Return: { Text: 'Put Phone Away', Do: 'jump DayNext' }
-        }
-    }],
-
-    'HPhoneMessages': ['y Nothing new.', 'jump HPhone'],
-    'HPhoneSocials': ['y Same old stuff.', 'jump HPhone'],
-
-    /* ===== HELL-MAZON SHOP =====
-     * This section builds the shop choices from SHOP_ITEMS at the top.
-     * If you only want to write story, skip this.
-     */
-    'HellMazon': [
-        'show scene hellmazon with fadeIn',
-        'y Hell-Mazon!',
-        { Conditional: { Condition: () => monogatari.storage().boughtItemToday, True: 'jump HellMazon_AlreadyBought', False: 'jump HellMazon_Shop' }}
-    ],
-
-    'HellMazon_AlreadyBought': ['y Already bought today!', 'jump HPhone'],
-
-    'HellMazon_Shop': [
-        'y Money: {{money}} souls',
-        {
-            Function: {
-                Apply: function() {
-                    const storage = monogatari.storage();
-                    
-                    if (!storage.dailyShopItems?.length) {
-                        storage.dailyShopItems = pickDailyShopItems();
-                        monogatari.storage(storage);
-                    }
-                    
-                    const choices = { Dialog: 'Hell-Mazon Daily Deal' };
-                    
-                    storage.dailyShopItems.forEach((item, i) => {
-                        const key = storage.money >= item.price ? `Item${i+1}` : `Item${i+1}Locked`;
-                        choices[key] = {
-                            Text: `${item.name} - ${item.price} souls | ${storage.money >= item.price ? item.desc : 'TOO EXPENSIVE'} | Instant Delivery`,
-                            Do: storage.money >= item.price ? `jump BuyItem${i+1}` : 'jump CantAfford'
-                        };
-                    });
-                    
-                    choices.Exit = { Text: 'Close', Do: 'jump HPhone' };
-                    monogatari.script()['HellMazon_Dynamic'] = [{ Choice: choices }];
-                    return true;
-                },
-                Reverse: () => true
-            }
-        },
-        'jump HellMazon_Dynamic'
-    ],
-
-    'CantAfford': ['y Cannot afford it!', 'jump HellMazon_Shop'],
-
-    'BuyItem1': [{
-        Function: {
-            Apply: () => {
-                const storage = monogatari.storage();
-                storage._purchasedItem = storage.dailyShopItems[0];
-                monogatari.storage(storage);
-                return true;
-            },
-            Reverse: () => true
-        }
-    }, 'jump ProcessPurchase'],
-
-    'BuyItem2': [{
-        Function: {
-            Apply: () => {
-                const storage = monogatari.storage();
-                storage._purchasedItem = storage.dailyShopItems[1];
-                monogatari.storage(storage);
-                return true;
-            },
-            Reverse: () => true
-        }
-    }, 'jump ProcessPurchase'],
-
-    'ProcessPurchase': [
-        {
-            Function: {
-                Apply: function() {
-                    const storage = monogatari.storage();
-                    const item = storage._purchasedItem;
-                    if (!item) {
-                        storage._effectText = 'No item selected.';
-                        monogatari.storage(storage);
-                        return true;
-                    }
-                    
-                    storage.activeItemName = item.name;
-                    storage.activeItemBuffs = { buffs: item.buffs, debuffs: item.debuffs };
-                    
-                    [...Object.entries(item.buffs), ...Object.entries(item.debuffs)].forEach(([stat, val]) => {
-                        storage[stat] = (storage[stat] || 0) + val;
-                    });
-                    
-                    storage.boughtItemToday = true;
-                    storage.money -= item.price;
-                    document.getElementById('hell-story-hphone')?.remove();
-                    document.querySelectorAll('.hell-story-hphone').forEach((phone) => phone.remove());
-                    
-                    const effects = [...Object.entries(item.buffs).map(([s, v]) => `${s} +${v}`), ...Object.entries(item.debuffs).map(([s, v]) => `${s} ${v}`)];
-                    storage._effectText = effects.join(', ');
-                    
-                    monogatari.storage(storage);
-                    return true;
-                },
-                Reverse: () => true
-            }
-        },
-        'show scene hellmazon with fadeIn',
-        'y PURCHASED! Hell-Mazon instant delivery detonates politely in your hand.',
-        'y Consumed: {{_purchasedItem.name}}',
-        'y {{_effectText}}',
-        'y Money: {{money}}',
-        hideHPhoneUI(),
-        'jump DayNext'
-    ],
-
-    /* ===== DAY ACTIVITIES =====
-     * Each activity follows this pattern:
-     * 1. Show scene/background.
-     * 2. Mark the activity as done today with setVar(..., true).
-     * 3. Show dialogue and a choice.
-     * 4. Run a stat check or choice result.
-     * 5. Reduce stamina.
-     * 6. Call checkStaminaAndRoute().
-     */
-    'DayWork': [
-        'show scene dayWork with fadeIn',
-        setVar('didWorkToday', true),
-        {
-            Function: {
-                Apply: () => {
-                    const storage = monogatari.storage();
-                    storage._workEarnings = Math.floor(Math.random() * 4) + 3;
-                    storage.money += storage._workEarnings;
-                    monogatari.storage(storage);
-                    return true;
-                },
-                Reverse: () => true
-            }
-        },
-        'y Earned {{_workEarnings}} souls!',
-        changeVar('dayStamina', -1),
-        checkStaminaAndRoute()
-    ],
-
-    // STR activity: Gym with Sam.
-    'DayGym': [
-        'show scene dayGym with fadeIn',
-        setVar('didGymToday', true),
-        'show character s normal at bigLeft with fadeIn',
-        's Spot me?',
-        { Choice: { Dialog: 'Help Sam?', Good: { Text: 'Sure! (STR)', Do: 'jump GymCheck' }, Bad: { Text: 'Too tired (-1)', Do: 'jump GymBad' }}}
-    ],
-    'GymCheck': [statCheck('STRENGTH', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump GymGood', False: 'jump GymFail' }}],
-    'GymGood': [changeVar('samAffection', 2), changeVar('STRENGTH', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 's Damn! Nice work!', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'GymFail': [changeVar('STRENGTH', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 's Whoa! I got it.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'GymBad': [changeVar('samAffection', -1), changeVar('STRENGTH', 1), 's Alright...', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-
-    // DEX activity: Parkour with Lucy.
-    'DayParkour': [
-        'show scene #000000 with fadeIn',
-        setVar('didParkourToday', true),
-        'show character lu normal at bigLeft with fadeIn',
-        'lu Race me through the obstacle course?',
-        { Choice: { Dialog: 'Race Lucy?', Good: { Text: 'You\'re on! (DEX)', Do: 'jump ParkourCheck' }, Bad: { Text: 'Just watch (-1)', Do: 'jump ParkourBad' }}}
-    ],
-    'ParkourCheck': [statCheck('DEXTERITY', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump ParkourGood', False: 'jump ParkourFail' }}],
-    'ParkourGood': [changeVar('lucyAffection', 2), changeVar('DEXTERITY', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'lu Holy shit you\'re fast!', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'ParkourFail': [changeVar('DEXTERITY', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'lu Better luck next time!', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'ParkourBad': [changeVar('lucyAffection', -1), changeVar('DEXTERITY', 1), 'lu Boring...', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-
-    // CON activity: Lava Pool with Lily.
-    'DayPool': [
-        'show scene #000000 with fadeIn',
-        'show character li normal at bigLeft with fadeIn',
-        setVar('didPoolToday', true),
-        'li 100 laps! Join me?',
-        { Choice: { Dialog: 'Swim with Lily?', Good: { Text: 'Let\'s go! (CON)', Do: 'jump PoolCheck' }, Bad: { Text: 'Too hot (-1)', Do: 'jump PoolBad' }}}
-    ],
-    'PoolCheck': [statCheck('CONSTITUTION', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump PoolGood', False: 'jump PoolFail' }}],
-    'PoolGood': [changeVar('lilyAffection', 2), changeVar('CONSTITUTION', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'li Your endurance is incredible!', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'PoolFail': [changeVar('CONSTITUTION', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'li That\'s okay, it takes practice!', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'PoolBad': [changeVar('lilyAffection', -1), changeVar('CONSTITUTION', 1), 'li Oh... okay then.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-
-    // INT activity: Library with Belle.
-    'DayRead': [
-        'show scene #000000 with fadeIn',
-        'show character b normal at bigLeft with fadeIn',
-        setVar('didReadToday', true),
-        'b Read together?',
-        { Choice: { Dialog: 'Join Belle?', Good: { Text: 'Sure! (INT)', Do: 'jump ReadCheck' }, Bad: { Text: 'I saw it first (-1)', Do: 'jump ReadBad' }}}
-    ],
-    'ReadCheck': [statCheck('INTELLIGENCE', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump ReadGood', False: 'jump ReadFail' }}],
-    'ReadGood': [changeVar('belleAffection', 2), changeVar('INTELLIGENCE', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'b Your insights are remarkable!', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'ReadFail': [changeVar('belleAffection', 1), changeVar('INTELLIGENCE', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'b These topics are dense!', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'ReadBad': [changeVar('belleAffection', -1), changeVar('INTELLIGENCE', 1), 'b Oh... okay.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-
-    // WIS activity: Meditation with Molly.
-    'DayChill': [
-        'show scene #000000 with fadeIn',
-        'show character m normal at bigLeft with fadeIn',        
-        setVar('didChillToday', true),
-        'm Meditate together?',
-        { Choice: { Dialog: 'Join Molly?', Good: { Text: 'Sounds peaceful! (WIS)', Do: 'jump ChillCheck' }, Bad: { Text: 'Want to be alone (-1)', Do: 'jump ChillBad' }}}
-    ],
-    'ChillCheck': [statCheck('WISDOM', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump ChillGood', False: 'jump ChillFail' }}],
-    'ChillGood': [changeVar('mollyAffection', 2), changeVar('WISDOM', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'm You really get it! So nice!', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'ChillFail': [changeVar('mollyAffection', 1), changeVar('WISDOM', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'm Oh... yeah?', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'ChillBad': [changeVar('mollyAffection', -1), changeVar('WISDOM', 1), 'm Oh... okay.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-
-    // RIZZ activity: Social Club with Lucy.
-    'DayParty': [
-        'show scene #000000 with fadeIn',
-        'show character lu normal at bigLeft with fadeIn',        
-        setVar('didPartyToday', true),
-        'lu Party! Chat up some demons?',
-        { Choice: { Dialog: 'Socialize?', Good: { Text: 'Let\'s mingle! (RIZZ)', Do: 'jump PartyCheck' }, Bad: { Text: 'Wallflower (-1)', Do: 'jump PartyBad' }}}
-    ],
-    'PartyCheck': [statCheck('RIZZ', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump PartyGood', False: 'jump PartyFail' }}],
-    'PartyGood': [changeVar('lucyAffection', 2), changeVar('RIZZ', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'lu Damn you\'re smooth!', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'PartyFail': [changeVar('RIZZ', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'lu Don\'t worry, I got you.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'PartyBad': [changeVar('lucyAffection', -1), changeVar('RIZZ', 1), 'lu Come on, don\'t be boring.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-
-    /* ===== DATE SYSTEM - NIGHT 1 =====
-     * This is where the player chooses who to spend the night with.
-     *
-     * To add a new date option:
-     * 1. Add a new button here:
-     *      NewPerson: { Text: 'New Person (Place)', Do: 'jump DateNewPerson1' },
-     * 2. Create a matching label below:
-     *      'DateNewPerson1': [ ... ],
-     */
-    'Night1Texting': [
-        'clear',
-        'show scene hellOrientation with fadeIn',
-        'y Phone buzzing!',
-        'y Everyone wants to hang out!',
-        {
-            Choice: {
-                Dialog: 'Pick a date:',
-                Lily: { Text: 'Lily (Cafe)', Do: 'jump DateLily1' },
-                Lucy: { Text: 'Lucy (Bar)', Do: 'jump DateLucy1' },
-                Sam: { Text: 'Sam (Arena)', Do: 'jump DateSam1' },
-                Belle: { Text: 'Belle (Museum)', Do: 'jump DateBelle1' },
-                Molly: { Text: 'Molly (Movies)', Do: 'jump DateMolly1' }
-            }
-        }
-    ],
-
-    /* ===== LILY DATE =====
-     * Date labels are written compactly right now, but they work the same way:
-     * dialogue lines, choices, stat checks, then a jump to the next label.
-     */
-    'DateLily1': ['clear', 'show scene dateLilyRoom with fadeIn', 'li You made it!', 'li Truth or dare?', { Choice: { Dialog: 'Choose:', Truth: { Text: 'Truth (WIS)', Do: 'jump LilyTruth' }, Dare: { Text: 'Dare (RIZZ)', Do: 'jump LilyDare' }}}],
-    'LilyTruth': [statCheck('WISDOM', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump LilyTruthGood', False: 'jump LilyTruthBad' }}],
-    'LilyTruthGood': [changeVar('lilyAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'li Wow... that was honest.', 'jump LilyDate2'],
-    'LilyTruthBad': [changeVar('lilyAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'li Oh... okay.', 'jump LilyDate2'],
-    'LilyDare': [statCheck('RIZZ', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump LilyDareGood', False: 'jump LilyDareBad' }}],
-    'LilyDareGood': [changeVar('lilyAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'li You actually did it! Amazing!', 'jump LilyDate2'],
-    'LilyDareBad': [changeVar('lilyAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'li Points for trying!', 'jump LilyDate2'],
-    'LilyDate2': ['li Share dessert?', { Choice: { Dialog: 'Share?', Yes: { Text: 'Share (RIZZ)', Do: 'jump LilyDessert' }, No: { Text: 'Too full', Do: 'jump LilyEnd' }}}],
-    'LilyDessert': [statCheck('RIZZ', 4), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump LilyDessertGood', False: 'jump LilyDessertBad' }}],
-    'LilyDessertGood': [changeVar('lilyAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'li This is really nice.', 'jump LilyEnd'],
-    'LilyDessertBad': [changeVar('lilyAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'li Let me help clean that.', 'jump LilyEnd'],
-    'LilyEnd': ['li Tonight was wonderful!', 'jump BigD_Message'],
-
-    // Lucy date path.
-    'DateLucy1': ['clear', 'show scene hellmazon with fadeIn', 'lu Ready for real Hell?', 'lu Drinking game?', { Choice: { Dialog: 'Join?', Join: { Text: 'Join (CON)', Do: 'jump LucyDrink' }, Watch: { Text: 'Watch', Do: 'jump LucyDate2' }}}],
-    'LucyDrink': [statCheck('CONSTITUTION', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump LucyDrinkGood', False: 'jump LucyDrinkBad' }}],
-    'LucyDrinkGood': [changeVar('lucyAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'lu YOOO! Beast mode!', 'jump LucyDate2'],
-    'LucyDrinkBad': [changeVar('lucyAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'lu Easy there!', 'jump LucyDate2'],
-    'LucyDate2': ['lu Sketchy demon approaching...', { Choice: { Dialog: 'Handle it?', Handle: { Text: 'Handle it (RIZZ)', Do: 'jump LucyMerchant' }, LetLucy: { Text: 'Let Lucy', Do: 'jump LucyEnd' }}}],
-    'LucyMerchant': [statCheck('RIZZ', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump LucyMerchantGood', False: 'jump LucyMerchantBad' }}],
-    'LucyMerchantGood': [changeVar('lucyAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'lu That was kinda hot.', 'jump LucyEnd'],
-    'LucyMerchantBad': [changeVar('lucyAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'lu *steps in* Beat it.', 'jump LucyEnd'],
-    'LucyEnd': ['lu Tonight was fun.', 'jump BigD_Message'],
-
-    // Sam date path.
-    'DateSam1': ['clear', 'show scene hellmazon with fadeIn', 's Ready for combat?', 's Bet 20 souls?', { Choice: { Dialog: 'Bet?', Bet: { Text: 'Bet (WIS)', Do: 'jump SamBet' }, Pass: { Text: 'Just watch', Do: 'jump SamDate2' }}}],
-    'SamBet': [statCheck('WISDOM', 4), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump SamBetGood', False: 'jump SamBetBad' }}],
-    'SamBetGood': [changeVar('samAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 's You called it! Impressive.', 'jump SamDate2'],
-    'SamBetBad': [changeVar('samAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 's Better luck next time.', 'jump SamDate2'],
-    'SamDate2': ['s Hellhound wings?', { Choice: { Dialog: 'Try them?', Try: { Text: 'Challenge! (CON)', Do: 'jump SamWings' }, Pass: { Text: 'Something mild', Do: 'jump SamEnd' }}}],
-    'SamWings': [statCheck('CONSTITUTION', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump SamWingsGood', False: 'jump SamWingsBad' }}],
-    'SamWingsGood': [changeVar('samAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 's Holy shit! Respect.', 'jump SamEnd'],
-    'SamWingsBad': [changeVar('samAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 's HAHA! Here, drink this.', 'jump SamEnd'],
-    'SamEnd': ['s Tonight was solid.', 'jump BigD_Message'],
-
-    // Belle date path.
-    'DateBelle1': ['clear', 'show scene dateBelleArchive with fadeIn', 'b Welcome!', 'b Ancient puzzle!', { Choice: { Dialog: 'Solve it?', Solve: { Text: 'Solve (INT)', Do: 'jump BellePuzzle' }, Watch: { Text: 'Let Belle', Do: 'jump BelleDate2' }}}],
-    'BellePuzzle': [statCheck('INTELLIGENCE', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump BellePuzzleGood', False: 'jump BellePuzzleBad' }}],
-    'BellePuzzleGood': [changeVar('belleAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'b Brilliant!', 'jump BelleDate2'],
-    'BellePuzzleBad': [changeVar('belleAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'b Quite tricky!', 'jump BelleDate2'],
-    'BelleDate2': ['b Sneak into restricted?', { Choice: { Dialog: 'Sneak?', Sneak: { Text: 'Let\'s do it! (DEX)', Do: 'jump BelleSneak' }, No: { Text: 'Better not', Do: 'jump BelleEnd' }}}],
-    'BelleSneak': [statCheck('DEXTERITY', 4), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump BelleSneakGood', False: 'jump BelleSneakBad' }}],
-    'BelleSneakGood': [changeVar('belleAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'b Exhilarating!', 'jump BelleEnd'],
-    'BelleSneakBad': [changeVar('belleAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'b Quick, run!', 'jump BelleEnd'],
-    'BelleEnd': ['b Absolutely delightful!', 'jump BigD_Message'],
-
-    // Molly date path.
-    'DateMolly1': ['clear', 'show scene dateMollyWorkshop with fadeIn', 'm You came!', 'm Pick a movie!', { Choice: { Dialog: 'Genre?', Horror: { Text: 'Horror (CON)', Do: 'jump MollyHorror' }, Romance: { Text: 'Romance (RIZZ)', Do: 'jump MollyRomance' }}}],
-    'MollyHorror': [statCheck('CONSTITUTION', 4), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump MollyHorrorGood', False: 'jump MollyHorrorBad' }}],
-    'MollyHorrorGood': [changeVar('mollyAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'm So brave!', 'jump MollyDate2'],
-    'MollyHorrorBad': [changeVar('mollyAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'm We\'re both scared!', 'jump MollyDate2'],
-    'MollyRomance': [statCheck('RIZZ', 5), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump MollyRomanceGood', False: 'jump MollyRomanceBad' }}],
-    'MollyRomanceGood': [changeVar('mollyAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'm This is really nice.', 'jump MollyDate2'],
-    'MollyRomanceBad': [changeVar('mollyAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'm Want more popcorn?', 'jump MollyDate2'],
-    'MollyDate2': ['m Board game?', { Choice: { Dialog: 'Play?', Play: { Text: 'Let\'s play! (WIS)', Do: 'jump MollyGame' }, Keep: { Text: 'Finish movie', Do: 'jump MollyEnd' }}}],
-    'MollyGame': [statCheck('WISDOM', 4), { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump MollyGameGood', False: 'jump MollyGameBad' }}],
-    'MollyGameGood': [changeVar('mollyAffection', 2), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✓]', 'm Great team!', 'jump MollyEnd'],
-    'MollyGameBad': [changeVar('mollyAffection', 1), 'y [Roll {{_lastRoll}}+{{_lastStat}}={{_lastTotal}} vs {{_lastDifficulty}} ✗]', 'm Still fun!', 'jump MollyEnd'],
-    'MollyEnd': ['m Tonight was perfect!', 'jump BigD_Message'],
-
-    /* ===== CURRENT ENDING =====
-     * Right now every date route jumps here.
-     * To continue the story, replace 'end' with 'jump YourNextDayLabel',
-     * then create that new label below or above this ending.
-     */
-    'BigD_Message': [
-        'clear',
-        'show scene #000000 with fadeIn',
-        'y *BUZZ*',
-        'y "Unknown: Having fun?"',
-        'y "Unknown: Don\'t get TOO comfortable."',
-        'y "Unknown: See you soon~ -D"',
-        'y Who is D?',
-        'centered Day 1 Complete',
-        resetDailyActivities(),
-        'end'
-    ]
-});
-
-/* ===== PLAYABLE DAY 1 REWRITE =====
- * EDIT THIS BLOCK for Day 1 demo story, background, music, and route fixes.
- * This second script block replaces the rough prototype flow above with the
- * consolidated first-day script from FIRST_DAY_SCRIPT_DRAFT.md.
- *
- * The older block is still above as reference material, but these labels use
- * the same names, so this is the version the game should play.
+/* ===== PLAYABLE DAY 1 SCRIPT =====
+ * Main Day 1 demo script.
  * Named backgrounds like hellMorning/dateLilyRoom are registered at the top of this file.
  * Plain color scenes like #000000 are intentional transition cards, not missing art slots.
  */
 monogatari.script({
     'Start': [
         'stop music menu',
+        'stop music traffic',
+        'stop music hellAmbient',
+        'stop music dayFreeTime',
+        'stop music nightText',
+        'stop music dateLily',
+        'stop music dateLucy',
+        'stop music dateSam',
+        'stop music dateBelle',
+        'stop music dateMolly',
         'show scene office with fadeIn',
         'play music office with loop',
         'The fluorescent lights buzz like trapped insects above a maze of beige cubicles.',
@@ -1198,6 +700,7 @@ monogatari.script({
     ],
 
     'CommuteToDamnation': [
+        'stop music office',
         'show scene traffic with fadeIn',
         'play music traffic with loop',
         'Your beat-up sedan tears down the interstate, music blaring, windshield wipers losing a war against the rain.',
@@ -1235,6 +738,7 @@ monogatari.script({
     'CrashLanding': [
         'wait 1000',
         'show scene hellLanding with fadeIn',
+        'play music hellAmbient with loop',
         'You fall through smoke, heat, screaming wind, and at least three layers of municipal zoning violation.',
         'You crash through a wooden announcer table in an explosion of splinters and demonic confetti.',
         showChaosEffect('confetti', 1250),
@@ -1389,7 +893,7 @@ monogatari.script({
         'Unknown: Someone with a vested interest in your continued instability.',
         'y That is an insane way to introduce yourself.',
         'Unknown: You are not here by accident. You are also not here by ordinary damnation. The reason you are not burning will become clear.',
-        'Unknown: For now, let Hell finest try to stabilize you. It will be funny.',
+        'Unknown: For now, let Hell\'s finest try to stabilize you. It will be funny.',
         'y Is this a threat?',
         'Unknown: Think of it as paternal encouragement from a stranger.',
         'The message deletes itself.',
@@ -1400,7 +904,9 @@ monogatari.script({
 
     'NextMorning': [
         'clear',
+        'stop music hellAmbient',
         'show scene hellMorning with fadeIn',
+        'play music dayFreeTime with loop',
         setVar('dayStamina', 3),
         'show character m normal at introFarLeft with fadeIn',
         'show character s normal at introLeft with fadeIn',
@@ -1422,13 +928,13 @@ monogatari.script({
     'DayChoice_All': [{
         Choice: {
             Dialog: 'Pick a daytime activity. Blocks left: {{dayStamina}}',
-            Gym: { Text: 'Train with Sam (STR)', Do: 'jump DayGym' },
-            Parkour: { Text: 'Obstacle course with Lucy (DEX)', Do: 'jump DayParkour' },
-            Pool: { Text: 'Infernal endurance trial (CON)', Do: 'jump DayPool' },
-            Read: { Text: 'Archives with Belle (INT)', Do: 'jump DayRead' },
-            Chill: { Text: 'Meditation with Molly (WIS)', Do: 'jump DayChill' },
-            Party: { Text: 'Social club with Lily (RIZZ)', Do: 'jump DayParty' },
-            Work: { Text: 'Earn souls at Hell temp work', Do: 'jump DayWork' },
+            Gym: { Text: 'Train with Sam (STR)', Do: 'jump DayGym', Condition: () => !monogatari.storage().didGymToday },
+            Parkour: { Text: 'Obstacle course with Lucy (DEX)', Do: 'jump DayParkour', Condition: () => !monogatari.storage().didParkourToday },
+            Pool: { Text: 'Lava pool with Lily (CON)', Do: 'jump DayPool', Condition: () => !monogatari.storage().didPoolToday },
+            Read: { Text: 'Archives with Belle (INT)', Do: 'jump DayRead', Condition: () => !monogatari.storage().didReadToday },
+            Chill: { Text: 'Meditation with Molly (WIS)', Do: 'jump DayChill', Condition: () => !monogatari.storage().didChillToday },
+            Party: { Text: 'Social club with Lily (RIZZ)', Do: 'jump DayParty', Condition: () => !monogatari.storage().didPartyToday },
+            Work: { Text: 'Earn souls at Hell temp work', Do: 'jump DayWork', Condition: () => !monogatari.storage().didWorkToday },
             Phone: { Text: 'Check H-Phone', Do: 'jump HPhone' }
         }
     }],
@@ -1437,42 +943,9 @@ monogatari.script({
         'clear',
         'show scene hellMorning with fadeIn',
         'H-Phone: Daytime blocks left: {{dayStamina}}.',
-        'jump DayChoiceRouter'
+        'jump DayChoice_All'
     ],
-    'DayChoiceRouter': [{
-        Conditional: {
-            Condition: () => {
-                const s = monogatari.storage();
-                return !s.didGymToday && !s.didReadToday && !s.didChillToday && !s.didWorkToday && !s.didParkourToday && !s.didPoolToday && !s.didPartyToday;
-            },
-            True: 'jump DayChoice_All',
-            False: 'jump DayChoice_Filtered'
-        }
-    }],
-    'DayChoice_Filtered': [
-        {
-            Function: {
-                Apply: function() {
-                    const s = monogatari.storage();
-                    const choices = { Dialog: 'Pick a daytime activity. Blocks left: {{dayStamina}}' };
-
-                    if (!s.didGymToday) choices.Gym = { Text: 'Train with Sam (STR)', Do: 'jump DayGym' };
-                    if (!s.didParkourToday) choices.Parkour = { Text: 'Obstacle course with Lucy (DEX)', Do: 'jump DayParkour' };
-                    if (!s.didPoolToday) choices.Pool = { Text: 'Infernal endurance trial (CON)', Do: 'jump DayPool' };
-                    if (!s.didReadToday) choices.Read = { Text: 'Archives with Belle (INT)', Do: 'jump DayRead' };
-                    if (!s.didChillToday) choices.Chill = { Text: 'Meditation with Molly (WIS)', Do: 'jump DayChill' };
-                    if (!s.didPartyToday) choices.Party = { Text: 'Social club with Lily (RIZZ)', Do: 'jump DayParty' };
-                    if (!s.didWorkToday) choices.Work = { Text: 'Earn souls at Hell temp work', Do: 'jump DayWork' };
-                    choices.Phone = { Text: 'Check H-Phone', Do: 'jump HPhone' };
-
-                    monogatari.script()['DayChoice_Dynamic'] = [{ Choice: choices }];
-                    return true;
-                },
-                Reverse: () => true
-            }
-        },
-        'jump DayChoice_Dynamic'
-    ],
+    'DayChoiceRouter': ['jump DayChoice_All'],
 
     'DayWork': [
         'show scene dayWork with fadeIn',
@@ -1515,16 +988,17 @@ monogatari.script({
     'DayPool': [
         'show scene dayPool with fadeIn',
         setVar('didPoolToday', true),
-        'The Infernal Wellness Annex offers a free endurance assessment, which is suspicious because nothing in Hell is free except consequences.',
-        'An imp in a visor points you toward a treadmill made of bone, brass, and obvious OSHA violations.',
-        'Imp Attendant: Run until the machine respects you, collapses, or requests legal counsel.',
-        'y Which one usually happens first?',
-        'Imp Attendant: Depends how funny you are.',
+        'show character li normal at bigLeft with fadeIn',
+        'li Welcome to the Infernal Wellness Annex. 100 laps in the lava pool—or at least try not to evaporate.',
+        'Steam curls off an obsidian lap pool glowing like a neon sign. A lifeguard skeleton waves lazily from a melted folding chair.',
+        'li Endurance is underrated, babe. Last long enough and I might actually remember your name.',
+        'y Is that a challenge or a threat?',
+        'li Why pick one?',
         statCheck('CONSTITUTION', 5),
         { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump DayPoolGood', False: 'jump DayPoolFail' }}
     ],
-    'DayPoolGood': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', 'You keep running after the treadmill catches fire, which seems to impress the treadmill more than the staff.', 'Imp Attendant: Congratulations. The machine has marked you as technically alive.', 'y That is the nicest thing a machine has ever said to me.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'DayPoolFail': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', 'You last almost a full minute before sliding off the treadmill with the grace of wet laundry.', 'Imp Attendant: Do not worry. The floor signs the liability waiver for you.', 'y I hate premium wellness.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayPoolGood': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('lilyAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'You power through the heat without blistering, which visibly surprises even Lily.', 'li Look at you. Still intact and barely steaming. Dangerous.', 'y That is the nicest thing anyone has said about my survival rate.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayPoolFail': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', 'You make it half a lap before scrambling onto the tile with the dignity of boiled spaghetti.', 'li A for effort, darling. Next time, hydrate before touching magma.', 'y I hate premium wellness.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
 
     'DayRead': [
         'show scene dayLibrary with fadeIn',
@@ -1569,20 +1043,28 @@ monogatari.script({
         'show scene hellOrientation with fadeIn',
         showHPhoneUI('home'),
         'y The H-Phone opens to a glowing message thread list.',
+        { Conditional: { Condition: () => monogatari.storage().activeItemName !== '', True: 'jump HPhone_WithItem', False: 'jump HPhone_NoItem' }}
+    ],
+    'HPhone_WithItem': [
+        'y Money: {{money}} souls. Active buff: {{activeItemName}}.',
+        'jump HPhone_Menu'
+    ],
+    'HPhone_NoItem': [
         'y Money: {{money}} souls.',
-        { Choice: {
+        'jump HPhone_Menu'
+    ],
+    'HPhone_Menu': [{
+        Choice: {
             Dialog: 'H-Phone',
             Shop: { Text: 'Browse Hell-Mazon', Do: 'jump HellMazon' },
             Messages: { Text: 'Check Messages', Do: 'jump HPhoneMessages' },
             Socials: { Text: 'Check Socials', Do: 'jump HPhoneSocials' },
             Return: { Text: 'Put Phone Away', Do: 'jump HPhoneClose' }
-        }}
-    ],
+        }
+    }],
     'HPhoneClose': [hideHPhoneUI(), 'jump DayNext'],
     'HPhoneMessages': [showHPhoneUI('message'), 'Unknown: Enjoying orientation?', 'y Absolutely not.', 'Unknown: Good. Honest answers are rare down here.', 'jump HPhone'],
     'HPhoneSocials': [showHPhoneUI('socials'), 'y Hell social media is just thirst traps and municipal warnings.', 'y Somewhere in the feed, Molly has already posted about tonight.', 'jump HPhone'],
-    'HPhone_WithItem': ['jump HPhone'],
-    'HPhone_NoItem': ['jump HPhone'],
 
     'HellMazon': [
         'show scene hellmazon with fadeIn',
@@ -1590,10 +1072,82 @@ monogatari.script({
         'y Hell-Mazon loads a suspicious black market page.',
         { Conditional: { Condition: () => monogatari.storage().boughtItemToday, True: 'jump HellMazon_AlreadyBought', False: 'jump HellMazon_Shop' }}
     ],
+    'HellMazon_AlreadyBought': ['y Already bought an item today!', 'jump HPhone'],
+    'HellMazon_Shop': [
+        'y Money: {{money}} souls.',
+        {
+            Function: {
+                Apply: function() {
+                    const storage = monogatari.storage();
+                    if (!storage.dailyShopItems?.length) {
+                        storage.dailyShopItems = pickDailyShopItems();
+                        monogatari.storage(storage);
+                    }
+                    return true;
+                },
+                Reverse: () => true
+            }
+        },
+        {
+            Choice: {
+                Dialog: 'Hell-Mazon Daily Deal',
+                ...buildShopChoiceEntries(),
+                Exit: { Text: 'Close', Do: 'jump HPhone' }
+            }
+        }
+    ],
+    'CantAfford': ['y Cannot afford it!', 'jump HellMazon_Shop'],
+    'ProcessPurchase': [
+        {
+            Function: {
+                Apply: function() {
+                    const storage = monogatari.storage();
+                    const item = storage._purchasedItem;
+                    if (!item) {
+                        storage._effectText = 'No item selected.';
+                        monogatari.storage(storage);
+                        return true;
+                    }
+
+                    storage.activeItemName = item.name;
+                    storage.activeItemBuffs = { buffs: item.buffs, debuffs: item.debuffs };
+
+                    [...Object.entries(item.buffs), ...Object.entries(item.debuffs)].forEach(([stat, val]) => {
+                        const current = Number(storage[stat]);
+                        storage[stat] = (Number.isFinite(current) ? current : 1) + val;
+                    });
+
+                    storage.boughtItemToday = true;
+                    storage.money -= item.price;
+                    document.getElementById('hell-story-hphone')?.remove();
+                    document.querySelectorAll('.hell-story-hphone').forEach((phone) => phone.remove());
+
+                    const effects = [
+                        ...Object.entries(item.buffs).map(([s, v]) => `${s} +${v}`),
+                        ...Object.entries(item.debuffs).map(([s, v]) => `${s} ${v}`)
+                    ];
+                    storage._effectText = effects.join(', ');
+
+                    monogatari.storage(storage);
+                    return true;
+                },
+                Reverse: () => true
+            }
+        },
+        'show scene hellmazon with fadeIn',
+        'y PURCHASED! Hell-Mazon instant delivery detonates politely in your hand.',
+        'y Consumed: {{_purchasedItem.name}}',
+        'y {{_effectText}}',
+        'y Money: {{money}}',
+        hideHPhoneUI(),
+        'jump DayNext'
+    ],
 
     'Night1Texting': [
         'clear',
+        'stop music dayFreeTime',
         'show scene hellOrientation with fadeIn',
+        'play music nightText with loop',
         showHPhoneUI('message'),
         'H-Phone: AGENDA-666: Nightly Affinity Stabilization Required.',
         'lu Translation: pick someone before your entropy turns into a class-action lawsuit.',
@@ -1623,7 +1177,9 @@ monogatari.script({
     'DateLily1': [
         'clear',
         hideHPhoneUI(),
+        'stop music nightText',
         'show scene dateLilyRoom with fadeIn',
+        'play music dateLily with loop',
         'show character li normal at bigLeft with fadeIn',
         'y So this is where you wanted to meet?',
         'li Obviously. Hell Chilis. Technically condemned, spiritually franchised, and emotionally unsafe after 9 PM.',
@@ -1894,10 +1450,12 @@ monogatari.script({
     'DateLucy1': [
         'clear',
         hideHPhoneUI(),
+        'stop music nightText',
         'show scene dateLucyLounge with fadeIn',
+        'play music dateLucy with loop',
         'show character lu normal at bigLeft with fadeIn',
         'lu Come in. Do not touch anything that glows, bleeds, or has a tab labeled Q4 Suffering.',
-        'Lucys office looks less like a workplace and more like a cathedral built to worship deadlines.',
+        'Lucy\'s office looks less like a workplace and more like a cathedral built to worship deadlines.',
         'y Is this a date or a performance review?',
         'lu Yes.',
         'y That was not a choice.',
@@ -1914,15 +1472,15 @@ monogatari.script({
     'LucySerious': [changeVar('lucyAffection', 2), 'y Show me what needs sorting.', 'lu Unexpectedly useful. Disturbing, but useful.', 'You help her mark forms: Still Screaming, Screaming But Productive, and Promotable Screaming.', 'jump LucyDiner'],
     'LucyTease': [changeVar('lucyAffection', 1), 'y You know most people do not schedule dates in compliance folders.', 'lu Most people are inefficient.', 'y Most people are happier.', 'lu Citation needed.', 'jump LucyDiner'],
     'LucyDiner': [
-        'Lucys stomach growls. The sound is dignified, furious, and immediately denied.',
+        'Lucy\'s stomach growls. The sound is dignified, furious, and immediately denied.',
         'lu That was the building.',
         'y The building wants fries?',
-        'lu We are going to Sinnys.',
+        'lu We are going to Sinny\'s.',
         'show scene dateLucyLounge with fadeIn',
         'lu Do not let the kitschy exterior fool you. This place is an affront to culinary order.',
         'y Then why are we here?',
         'lu Because their milkshakes are transcendent and I contain multitudes.',
-        'A blob of infernal chili splatters Lucys blazer.',
+        'A blob of infernal chili splatters Lucy\'s blazer.',
         { Choice: {
             Dialog: 'Food fight response?',
             Defuse: { Text: 'Defuse the food fight.', Do: 'jump LucyDefuse' },
@@ -1931,14 +1489,16 @@ monogatari.script({
     ],
     'LucyDefuse': [changeVar('lucyAffection', 1), 'y Everyone breathe. Nobody needs to die over chili.', 'lu This blazer is an Ayperor Autocure original.', 'y Nobody needs to die permanently over chili.', 'lu Acceptable revision.', 'jump LucyEnd'],
     'LucyEscalate': [changeVar('lucyAffection', 2), 'y Permission to become a problem?', 'lu Denied.', 'y Too late.', 'You fling a napkin dispenser. Lucy stares, horrified, then delighted against her will.', 'lu You absolute agent of infinite chaos.', 'jump LucyEnd'],
-    'LucyEnd': ['By the time you escape Sinnys, the diner is smoking and Lucy is laughing so hard she has to brace one hand against the alley wall.', 'lu I cannot remember the last time I lost control and the world did not end.', 'y Low bar, but I will take it.', 'lu Do not get sentimental. I am still evaluating you.', 'Her smile lingers after the words.',
+    'LucyEnd': ['By the time you escape Sinny\'s, the diner is smoking and Lucy is laughing so hard she has to brace one hand against the alley wall.', 'lu I cannot remember the last time I lost control and the world did not end.', 'y Low bar, but I will take it.', 'lu Do not get sentimental. I am still evaluating you.', 'Her smile lingers after the words.',
         'show character lu happy at bigLeft with fadeIn', // EXPRESSION: Lucy happy — swap in lucy_happy.png when drawn.
         'jump BigD_Message'],
 
     'DateSam1': [
         'clear',
         hideHPhoneUI(),
+        'stop music nightText',
         'show scene dateSamArena with fadeIn',
+        'play music dateSam with loop',
         'show character s normal at bigLeft with fadeIn',
         's A date? You test the limits of my unholy patience.',
         'y I am just calling it like I see it. So are we going bowling or not?',
@@ -1948,7 +1508,7 @@ monogatari.script({
         'An imp gets its fingers stuck in a bowling ball and waddles down the lane screaming.',
         'y I think that one is inventing a new technique.',
         's That one is inventing a court-martial.',
-        'Cerberus Bouncer: Well butter my demonic biscuit, if it aint General Stick-Up-Her-Unholy-Crevice herself.',
+        'Cerberus Bouncer: Well butter my demonic biscuit, if it ain\'t General Stick-Up-Her-Unholy-Crevice herself.',
         'Sam goes rigid. Talons extend.',
         { Choice: {
             Dialog: 'Handle the bouncer?',
@@ -1971,13 +1531,15 @@ monogatari.script({
     ],
     'SamFullChallenge': [changeVar('samAffection', 1), 'y No mercy. Unleash the ritual.', 's Brave. Foolish. Efficient.', 'jump SamEnd'],
     'SamHandicap': ['y Maybe a slight tactical handicap for unit cohesion?', 's Very well. Even elite soldiers begin with humiliating training wheels.', 'jump SamEnd'],
-    'SamEnd': ['For an hour, Sam turns bowling into siege warfare. Pins explode. Imps flee. The snack counter catches fire twice.', 'On the final frame, the Squintyblinker wobbles, blinks wrong, and misses one single pin.', 's ...', 'The silence is absolute.', 's This abysmal performance shall not be soon forgotten.', 'y It was the balls fault.', 'Sam looks at you. The rage does not vanish, but it changes shape.',
+    'SamEnd': ['For an hour, Sam turns bowling into siege warfare. Pins explode. Imps flee. The snack counter catches fire twice.', 'On the final frame, the Squintyblinker wobbles, blinks wrong, and misses one single pin.', 's ...', 'The silence is absolute.', 's This abysmal performance shall not be soon forgotten.', 'y It was the ball\'s fault.', 'Sam looks at you. The rage does not vanish, but it changes shape.',
         'show character s flustered at bigLeft with fadeIn', /* EXPRESSION: Sam flustered — swap in sam_flustered.png when drawn. */ 's Obviously.', 's There will be a rematch.', 'y Looking forward to it, General.', 's Do not make it sound pleasant.', 'jump BigD_Message'],
 
     'DateBelle1': [
         'clear',
         hideHPhoneUI(),
+        'stop music nightText',
         'show scene dateBelleArchive with fadeIn',
+        'play music dateBelle with loop',
         'show character b normal at bigLeft with fadeIn',
         'b You came.',
         'y You sound surprised.',
@@ -1999,7 +1561,7 @@ monogatari.script({
         }}
     ],
     'BelleReassure': [changeVar('belleAffection', 2), 'y Hey. You asked for help. That is not horrible. That is honest.', 'b Honest sounds less shameful when you say it.', 'jump BelleCarts'],
-    'BelleJoke': [changeVar('belleAffection', 1), 'y For what it is worth, these people deserve consequences.', 'b Thank you. I have always said cart abandonment is civilizations quietest confession.', 'jump BelleCarts'],
+    'BelleJoke': [changeVar('belleAffection', 1), 'y For what it is worth, these people deserve consequences.', 'b Thank you. I have always said cart abandonment is civilization\'s quietest confession.', 'jump BelleCarts'],
     'BelleCarts': [
         'You and Belle sort spectral carts into categories: Lazy, Raining, I Have Kids, and Just A Bad Person.',
         'b Careful with that one. It still has a purse in it.',
@@ -2008,7 +1570,7 @@ monogatari.script({
         { Choice: {
             Dialog: 'Sorting style?',
             Faster: { Text: 'Suggest a faster system.', Do: 'jump BelleFaster' },
-            Patient: { Text: 'Follow Belles exact system.', Do: 'jump BellePatient' }
+            Patient: { Text: 'Follow Belle\'s exact system.', Do: 'jump BellePatient' }
         }}
     ],
     'BelleFaster': [changeVar('belleAffection', 1), 'y What if we sort by intent instead of cart size?', 'b That...might work.', 'b Please do not be smarter than me too quickly. I am fragile today.', 'jump BelleEnd'],
@@ -2019,9 +1581,11 @@ monogatari.script({
     'DateMolly1': [
         'clear',
         hideHPhoneUI(),
+        'stop music nightText',
         'show scene dateMollyWorkshop with fadeIn',
+        'play music dateMolly with loop',
         'show character m normal at bigLeft with fadeIn',
-        'm Whats up, meatbag? It is your girl Molly, the one and only Demon Destroyer!',
+        'm What\'s up, meatbag? It is your girl Molly, the one and only Demon Destroyer!',
         'y Should I be wearing protective gear?',
         'm Emotionally? Absolutely.',
         'm Quit whimpering and tell me if you have what it takes to ride shotgun with the wildest hellion this side of the Abyss.',
@@ -2031,7 +1595,7 @@ monogatari.script({
             Safe: { Text: 'Ask if this is safe.', Do: 'jump MollySafe' }
         }}
     ],
-    'MollyAgree': [changeVar('mollyAffection', 2), 'y Lets do this crazy thing.', 'm OH YEAH! That is the energy! Welcome to the main event!', 'jump MollyAxeRange'],
+    'MollyAgree': [changeVar('mollyAffection', 2), 'y Let\'s do this crazy thing.', 'm OH YEAH! That is the energy! Welcome to the main event!', 'jump MollyAxeRange'],
     'MollySafe': [changeVar('mollyAffection', 1), 'y Define safe.', 'm Nobody important dies twice.', 'y That did not help.', 'jump MollyAxeRange'],
     'MollyAxeRange': [
         'The Infernal Axe Throwing Range smells like hot metal, sweat, and liability waivers.',
@@ -2049,14 +1613,21 @@ monogatari.script({
             Support: { Text: 'Support Molly directly.', Do: 'jump MollySupport' }
         }}
     ],
-    'MollyTrashTalk': [changeVar('mollyAffection', 1), 'y Hey, gecko-breath! Didnt your pit momma teach you not to make a scene on date night?', 'm That was disgusting. I loved every syllable.', 'jump MollyEnd'],
-    'MollySupport': [changeVar('mollyAffection', 2), 'y Mollys got this. I am just here to witness greatness and maybe hold her hair.', 'm Ohhh, sweet emotional support with a side of violence. My favorite combo meal.', 'jump MollyEnd'],
-    'MollyEnd': ['The fight becomes less a battle and more a wrestling pay-per-view with property damage.', 'm Say my name, ugly!', 'Kezavaldraak: Demon...Destroyer...', 'm Thats right!', 'With one final impossible suplex, Molly sends Kezavaldraak crashing into the target wall. The axes spell out: DATE NIGHT.', 'Molly stumbles, laughing, then nearly collapses into your arms.',
+    'MollyTrashTalk': [changeVar('mollyAffection', 1), 'y Hey, gecko-breath! Didn\'t your pit momma teach you not to make a scene on date night?', 'm That was disgusting. I loved every syllable.', 'jump MollyEnd'],
+    'MollySupport': [changeVar('mollyAffection', 2), 'y Molly\'s got this. I am just here to witness greatness and maybe hold her hair.', 'm Ohhh, sweet emotional support with a side of violence. My favorite combo meal.', 'jump MollyEnd'],
+    'MollyEnd': ['The fight becomes less a battle and more a wrestling pay-per-view with property damage.', 'm Say my name, ugly!', 'Kezavaldraak: Demon...Destroyer...', 'm That\'s right!', 'With one final impossible suplex, Molly sends Kezavaldraak crashing into the target wall. The axes spell out: DATE NIGHT.', 'Molly stumbles, laughing, then nearly collapses into your arms.',
         'show character m happy at bigLeft with fadeIn', /* EXPRESSION: Molly happy — swap in molly_happy.png when drawn. */ 'y I got you.', 'm Heh. Fancy meeting you in the smoldering ruins of our devastatingly romantic date night.', 'For once, her voice is quiet.', 'm You do not think I am too much?', 'y Molly, we are in Hell. Too much is the dress code.', 'm Good. Because next time I am bringing fireworks.', 'jump BigD_Message'],
 
     'BigD_Message': [
         'clear',
+        hideHPhoneUI(),
+        'stop music dateLily',
+        'stop music dateLucy',
+        'stop music dateSam',
+        'stop music dateBelle',
+        'stop music dateMolly',
         'show scene #000000 with fadeIn',
+        'play music nightText with loop',
         'By the time you get back to your room, Hell feels less impossible and more like a bad neighborhood you are somehow already learning to navigate.',
         'y Day one. Dead. Dating. Bureaucratically unstable.',
         'y *BUZZ*',
@@ -2074,6 +1645,7 @@ monogatari.script({
         'For one second, the room feels colder than Hell should be.',
         'Somewhere far below, or above, or behind the world, someone laughs.',
         'centered Day 1 Complete',
+        'stop music nightText',
         resetDailyActivities(),
         'end'
     ]

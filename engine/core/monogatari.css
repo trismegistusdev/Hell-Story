@@ -13317,9 +13317,6 @@ audio,canvas,video {
     height: 100%;
     position: relative;
     background: #000;
-    background-image: url("../../assets/images/hellstorylogo.jpg");
-    background-repeat: no-repeat;
-    background-position: 50% 0%; 
 }
 
 

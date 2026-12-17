@@ -83,7 +83,7 @@ body {
 	padding: 0;
 }
 
-.gameplay-stats-hud__list + .gameplay-stats-hud__list {
+.gameplay-stats-hud__list+.gameplay-stats-hud__list {
 	margin-top: 0.45rem;
 	padding-top: 0.45rem;
 	border-top: 1px solid rgba(57, 255, 107, 0.25);
@@ -116,7 +116,8 @@ body {
 	right: 2rem;
 	bottom: 5.5rem;
 	z-index: 20;
-	pointer-events: auto;
+	pointer-events: auto;
+
 
 	animation: hell-story-hphone-enter 360ms ease-out both;
 }
@@ -242,7 +243,7 @@ body {
 	color: rgba(255, 235, 235, 0.72);
 }
 
-.hell-story-hphone__thread + .hell-story-hphone__thread {
+.hell-story-hphone__thread+.hell-story-hphone__thread {
 	margin-top: 0.22rem;
 }
 
@@ -363,6 +364,7 @@ body {
 		radial-gradient(circle at 50% 12%, rgba(255, 60, 60, 0.38), transparent 38%),
 		linear-gradient(180deg, #2b0505, #0a0505 55%, #160404);
 }
+
 .hell-story-hphone--received .hell-story-hphone__bezel {
 	border-color: rgba(255, 90, 90, 0.95);
 	box-shadow:
@@ -378,6 +380,7 @@ body {
 		radial-gradient(circle at 50% 15%, rgba(120, 255, 150, 0.22), transparent 36%),
 		linear-gradient(180deg, #0c2412, #07070b 58%, #0a1204);
 }
+
 .hell-story-hphone--shop .hell-story-hphone__bezel {
 	border-color: rgba(212, 175, 55, 0.85);
 	box-shadow:
@@ -393,6 +396,7 @@ body {
 		radial-gradient(circle at 50% 15%, rgba(255, 80, 180, 0.28), transparent 36%),
 		linear-gradient(180deg, #26041c, #07070b 58%, #160412);
 }
+
 .hell-story-hphone--socials .hell-story-hphone__bezel {
 	border-color: rgba(255, 110, 190, 0.8);
 	box-shadow:
@@ -407,10 +411,12 @@ body {
 		opacity: 0;
 		transform: translateY(115%) rotate(7deg) scale(0.92);
 	}
+
 	62% {
 		opacity: 1;
 		transform: translateY(-0.35rem) rotate(-2.5deg) scale(1.01);
 	}
+
 	100% {
 		opacity: 1;
 		transform: translateY(0) rotate(-2deg) scale(1);
@@ -476,6 +482,8 @@ button:hover {
 }
 
 #monogatari:has([data-screen="main"].active) {
+	background-image: url("../assets/images/hellstorylogo.jpg");
+	background-repeat: no-repeat;
 	background-position: 50% -9rem;
 	animation: hell-story-logo-idle-bounce 4s ease-in-out infinite;
 }
@@ -487,10 +495,13 @@ button:hover {
 }
 
 @keyframes hell-story-logo-idle-bounce {
-	0%, 100% {
+
+	0%,
+	100% {
 		background-position: 50% -9rem;
 		background-size: auto 100%;
 	}
+
 	50% {
 		background-position: 50% -9rem;
 		background-size: auto 105%;
@@ -645,6 +656,14 @@ button:hover {
 	left: 82%;
 }
 
+[data-screen="game"] [data-character].bigLeft {
+	bottom: 12.2rem;
+	left: 22%;
+	right: auto;
+	max-height: 62vh;
+	transform: translateX(-50%);
+}
+
 /**
  * Speaking indicator: Monogatari adds `.focus` to whoever is talking.
  * Only a soft brightness pulse Ã¢â‚¬â€ no transform, bottom, or margin Ã¢â‚¬â€ so sprites
@@ -658,21 +677,23 @@ button:hover {
 }
 
 @keyframes hell-story-speaking-hint {
-	0%, 100% {
+
+	0%,
+	100% {
 		translate: 0 0;
 	}
+
 	35% {
 		translate: 0 -18px;
 	}
+
 	65% {
 		translate: 0 4px;
 	}
 }
 
 /* Other Images Styles */
-[data-screen="game"] [data-image] {
-
-}
+[data-screen="game"] [data-image] {}
 
 /**
  * ===========================
@@ -709,7 +730,7 @@ button:hover {
 }
 
 /* Quick Menu Buttons Icon Style */
-[data-component="quick-menu"] > span > .fa {
+[data-component="quick-menu"]>span>.fa {
 	color: var(--hell-ui-red-hot);
 }
 
@@ -720,88 +741,54 @@ button:hover {
 **/
 
 /* Use the background property to set a color for these */
-input[type=range]:focus::-webkit-slider-runnable-track {
+input[type=range]:focus::-webkit-slider-runnable-track {}
 
-}
+input[type=range]::-webkit-slider-runnable-track {}
 
-input[type=range]::-webkit-slider-runnable-track {
+input[type=range]:focus::-ms-fill-upper {}
 
-}
+input[type=range]:focus::-ms-fill-lower {}
 
-input[type=range]:focus::-ms-fill-upper {
+input[type=range]::-moz-range-track {}
 
-}
+input[type=range]::-ms-fill-lower {}
 
-input[type=range]:focus::-ms-fill-lower {
-
-}
-
-input[type=range]::-moz-range-track {
-
-}
-
-input[type=range]::-ms-fill-lower {
-
-}
-
-input[type=range]::-ms-fill-upper {
-
-}
+input[type=range]::-ms-fill-upper {}
 
 /** Medium Screens, Phablets (601px) **/
 @media screen and (min-width: 37.56255em) {
 	/* Styles for the desktop version of the Quick Menu */
 
 	/* Quick Menu Style */
-	[data-component="quick-menu"] {
-
-	}
+	[data-component="quick-menu"] {}
 
 	/* Quick Menu Buttons Style */
-	[data-component="quick-menu"] span {
-
-	}
+	[data-component="quick-menu"] span {}
 
 	/* Quick Menu Buttons Style on Hover */
-	[data-component="quick-menu"] span:hover {
-
-	}
+	[data-component="quick-menu"] span:hover {}
 }
 
 /** Medium Devices, Tablets (992px)**/
-@media screen and (min-width: 62em) {
-
-}
+@media screen and (min-width: 62em) {}
 
 /** HD Screen, Large Devices, Wide Screens, Desktop (1200px) **/
-@media screen and (min-width: 75em) {
-
-}
+@media screen and (min-width: 75em) {}
 
 /** Full HD Screen, Large Devices, Wide Screens, Large Desktops (1920px) **/
-@media screen and (min-width: 120em) {
-
-}
+@media screen and (min-width: 120em) {}
 
 /** Retina Screen , Large Devices, Wide Screens(2560px) **/
-@media screen and (min-width: 160em) {
-
-}
+@media screen and (min-width: 160em) {}
 
 /** 4k Screens, Large Devices, Wide Screens (3840px) **/
-@media screen and (min-width: 240em) {
-
-}
+@media screen and (min-width: 240em) {}
 
 /** 5k Screens, Large Devices, Wide Screens (5000px) **/
-@media screen and (min-width: 312.5em) {
-
-}
+@media screen and (min-width: 312.5em) {}
 
 /** 8k Screens, Large Devices, Wide Screens (8000px) **/
-@media screen and (min-width: 500em) {
-
-}
+@media screen and (min-width: 500em) {}
 
 
 
@@ -904,7 +891,7 @@ input[type=range]::-ms-fill-upper {
 	box-shadow: 0 0.2rem 0.7rem rgba(0, 0, 0, 0.5);
 }
 
-.hell-story-stat-card button + button {
+.hell-story-stat-card button+button {
 	margin-left: 0.45rem;
 }
 
@@ -941,7 +928,7 @@ input[type=range]::-ms-fill-upper {
 	right: 8%;
 	bottom: 28%;
 	height: 0.35rem;
-	background: repeating-linear-gradient(90deg, rgba(255,255,255,0.85) 0 2rem, transparent 2rem 4rem);
+	background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 2rem, transparent 2rem 4rem);
 	opacity: 0.75;
 }
 
@@ -975,8 +962,13 @@ input[type=range]::-ms-fill-upper {
 	border: 0.18rem solid #ddd;
 }
 
-.hell-story-chaos__car::before { left: 0.45rem; }
-.hell-story-chaos__car::after { right: 0.45rem; }
+.hell-story-chaos__car::before {
+	left: 0.45rem;
+}
+
+.hell-story-chaos__car::after {
+	right: 0.45rem;
+}
 
 .hell-story-chaos__caption {
 	left: 50%;
@@ -1004,8 +996,13 @@ input[type=range]::-ms-fill-upper {
 	animation: hell-chaos-semi 1.15s ease-out forwards;
 }
 
-.hell-story-chaos--semi .hell-story-chaos__car { animation: hell-chaos-car-dodge 1.1s ease-in-out forwards; }
-.hell-story-chaos--semi .hell-story-chaos__caption::before { content: "HONK???"; }
+.hell-story-chaos--semi .hell-story-chaos__car {
+	animation: hell-chaos-car-dodge 1.1s ease-in-out forwards;
+}
+
+.hell-story-chaos--semi .hell-story-chaos__caption::before {
+	content: "HONK???";
+}
 
 .hell-story-chaos--sinkhole .hell-story-chaos__main {
 	left: 50%;
@@ -1028,7 +1025,9 @@ input[type=range]::-ms-fill-upper {
 	animation: hell-chaos-firetrail 1.15s ease-out forwards;
 }
 
-.hell-story-chaos--sinkhole .hell-story-chaos__caption::before { content: "NOPE ROAD"; }
+.hell-story-chaos--sinkhole .hell-story-chaos__caption::before {
+	content: "NOPE ROAD";
+}
 
 .hell-story-chaos--bikers .hell-story-chaos__main {
 	left: -12rem;
@@ -1049,10 +1048,18 @@ input[type=range]::-ms-fill-upper {
 	animation: hell-chaos-muzzle 0.18s steps(2) infinite;
 }
 
-.hell-story-chaos--bikers .hell-story-chaos__caption::before { content: "PEW PEW PANIC"; }
+.hell-story-chaos--bikers .hell-story-chaos__caption::before {
+	content: "PEW PEW PANIC";
+}
 
-.hell-story-chaos--banana .hell-story-chaos__road { display: none; }
-.hell-story-chaos--banana .hell-story-chaos__car { display: none; }
+.hell-story-chaos--banana .hell-story-chaos__road {
+	display: none;
+}
+
+.hell-story-chaos--banana .hell-story-chaos__car {
+	display: none;
+}
+
 .hell-story-chaos--banana .hell-story-chaos__main {
 	left: 45%;
 	bottom: 28%;
@@ -1075,11 +1082,19 @@ input[type=range]::-ms-fill-upper {
 	animation: hell-chaos-slip 1.1s ease-out forwards;
 }
 
-.hell-story-chaos--banana .hell-story-chaos__caption::before { content: "FINAL BOSS"; }
+.hell-story-chaos--banana .hell-story-chaos__caption::before {
+	content: "FINAL BOSS";
+}
 
 .hell-story-chaos--falling .hell-story-chaos__road,
-.hell-story-chaos--falling .hell-story-chaos__car { display: none; }
-.hell-story-chaos--falling { background: radial-gradient(circle at 50% 100%, rgba(255, 48, 58, 0.55), transparent 45%); }
+.hell-story-chaos--falling .hell-story-chaos__car {
+	display: none;
+}
+
+.hell-story-chaos--falling {
+	background: radial-gradient(circle at 50% 100%, rgba(255, 48, 58, 0.55), transparent 45%);
+}
+
 .hell-story-chaos--falling .hell-story-chaos__main {
 	left: 50%;
 	top: -8rem;
@@ -1100,18 +1115,93 @@ input[type=range]::-ms-fill-upper {
 	animation: hell-chaos-flames 1.6s ease-out forwards;
 }
 
-.hell-story-chaos--falling .hell-story-chaos__caption::before { content: "WHEEEEE"; }
+.hell-story-chaos--falling .hell-story-chaos__caption::before {
+	content: "WHEEEEE";
+}
 
-@keyframes hell-chaos-semi { to { left: 112%; transform: rotate(-7deg); } }
-@keyframes hell-chaos-car-dodge { 30% { transform: translateX(7rem) rotate(14deg); } 65% { transform: translateX(-4rem) rotate(-8deg); } }
-@keyframes hell-chaos-sinkhole { to { width: 18rem; height: 6rem; transform: translateX(-50%) scaleY(0.55); } }
-@keyframes hell-chaos-firetrail { from { opacity: 0; transform: translateX(-8rem); } to { opacity: 1; transform: translateX(8rem); } }
-@keyframes hell-chaos-bikers { to { left: 110%; } }
-@keyframes hell-chaos-muzzle { 50% { opacity: 0.25; } }
-@keyframes hell-chaos-banana { to { transform: rotate(720deg) translateX(5rem); } }
-@keyframes hell-chaos-slip { 35% { transform: rotate(0deg); } 100% { transform: rotate(92deg) translateX(4rem); } }
-@keyframes hell-chaos-fall { to { top: 84%; transform: translateX(-50%) rotate(380deg); } }
-@keyframes hell-chaos-flames { from { transform: translateY(8rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes hell-chaos-semi {
+	to {
+		left: 112%;
+		transform: rotate(-7deg);
+	}
+}
+
+@keyframes hell-chaos-car-dodge {
+	30% {
+		transform: translateX(7rem) rotate(14deg);
+	}
+
+	65% {
+		transform: translateX(-4rem) rotate(-8deg);
+	}
+}
+
+@keyframes hell-chaos-sinkhole {
+	to {
+		width: 18rem;
+		height: 6rem;
+		transform: translateX(-50%) scaleY(0.55);
+	}
+}
+
+@keyframes hell-chaos-firetrail {
+	from {
+		opacity: 0;
+		transform: translateX(-8rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(8rem);
+	}
+}
+
+@keyframes hell-chaos-bikers {
+	to {
+		left: 110%;
+	}
+}
+
+@keyframes hell-chaos-muzzle {
+	50% {
+		opacity: 0.25;
+	}
+}
+
+@keyframes hell-chaos-banana {
+	to {
+		transform: rotate(720deg) translateX(5rem);
+	}
+}
+
+@keyframes hell-chaos-slip {
+	35% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(92deg) translateX(4rem);
+	}
+}
+
+@keyframes hell-chaos-fall {
+	to {
+		top: 84%;
+		transform: translateX(-50%) rotate(380deg);
+	}
+}
+
+@keyframes hell-chaos-flames {
+	from {
+		transform: translateY(8rem);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
 
 /* Extra crash payoff: announcer table confetti burst. */
 .hell-story-chaos--confetti .hell-story-chaos__road,
@@ -1150,14 +1240,31 @@ input[type=range]::-ms-fill-upper {
 }
 
 @keyframes hell-chaos-table-smash {
-	45% { transform: translateX(-50%) scaleY(0.55) rotate(1deg); }
-	100% { transform: translateX(-50%) scaleY(0.2) rotate(-3deg); opacity: 0.65; }
+	45% {
+		transform: translateX(-50%) scaleY(0.55) rotate(1deg);
+	}
+
+	100% {
+		transform: translateX(-50%) scaleY(0.2) rotate(-3deg);
+		opacity: 0.65;
+	}
 }
 
 @keyframes hell-chaos-confetti-burst {
-	0% { transform: translateX(-50%) scale(0.1); opacity: 0; }
-	35% { transform: translateX(-50%) scale(1.6); opacity: 1; }
-	100% { transform: translateX(-50%) translateY(-6rem) scale(2.4) rotate(90deg); opacity: 0; }
+	0% {
+		transform: translateX(-50%) scale(0.1);
+		opacity: 0;
+	}
+
+	35% {
+		transform: translateX(-50%) scale(1.6);
+		opacity: 1;
+	}
+
+	100% {
+		transform: translateX(-50%) translateY(-6rem) scale(2.4) rotate(90deg);
+		opacity: 0;
+	}
 }
 
 /* Hide comic caption tiles on short chaos animations; keep the animation art only. */
@@ -1182,8 +1289,8 @@ input[type=range]::-ms-fill-upper {
 .hell-story-chaos--glitch .hell-story-chaos__main {
 	inset: 0;
 	background:
-		linear-gradient(90deg, transparent 0 8%, rgba(255,255,255,0.72) 8% 10%, transparent 10% 22%, rgba(255,48,58,0.64) 22% 25%, transparent 25% 100%),
-		repeating-linear-gradient(0deg, transparent 0 1.2rem, rgba(0,0,0,0.75) 1.2rem 1.55rem);
+		linear-gradient(90deg, transparent 0 8%, rgba(255, 255, 255, 0.72) 8% 10%, transparent 10% 22%, rgba(255, 48, 58, 0.64) 22% 25%, transparent 25% 100%),
+		repeating-linear-gradient(0deg, transparent 0 1.2rem, rgba(0, 0, 0, 0.75) 1.2rem 1.55rem);
 	mix-blend-mode: screen;
 	animation: hell-chaos-glitch-bars 0.75s steps(4, end) forwards;
 }
@@ -1195,21 +1302,53 @@ input[type=range]::-ms-fill-upper {
 }
 
 @keyframes hell-chaos-glitch-screen {
-	0%, 100% { opacity: 0; filter: none; }
-	15%, 78% { opacity: 1; filter: contrast(1.8) saturate(1.8); }
-	35% { transform: translateX(-0.5rem); }
-	55% { transform: translateX(0.45rem); }
+
+	0%,
+	100% {
+		opacity: 0;
+		filter: none;
+	}
+
+	15%,
+	78% {
+		opacity: 1;
+		filter: contrast(1.8) saturate(1.8);
+	}
+
+	35% {
+		transform: translateX(-0.5rem);
+	}
+
+	55% {
+		transform: translateX(0.45rem);
+	}
 }
 
 @keyframes hell-chaos-glitch-bars {
-	0% { transform: translateX(-20%); }
-	100% { transform: translateX(20%); }
+	0% {
+		transform: translateX(-20%);
+	}
+
+	100% {
+		transform: translateX(20%);
+	}
 }
 
 @keyframes hell-chaos-glitch-flash {
-	0%, 100% { opacity: 0; }
-	20%, 50% { opacity: 0.72; }
-	70% { opacity: 0.2; }
+
+	0%,
+	100% {
+		opacity: 0;
+	}
+
+	20%,
+	50% {
+		opacity: 0.72;
+	}
+
+	70% {
+		opacity: 0.2;
+	}
 }
 
 /* ===== MOBILE RESPONSIVE FIXES ===== */
@@ -1280,7 +1419,7 @@ input[type=range]::-ms-fill-upper {
 		gap: 0.05rem 0.35rem;
 	}
 
-	.gameplay-stats-hud__list + .gameplay-stats-hud__list {
+	.gameplay-stats-hud__list+.gameplay-stats-hud__list {
 		margin-top: 0.22rem;
 		padding-top: 0.22rem;
 	}
@@ -1344,7 +1483,7 @@ input[type=range]::-ms-fill-upper {
 		font-size: 0.68rem;
 	}
 
-	.hell-story-stat-card button + button {
+	.hell-story-stat-card button+button {
 		margin-left: 0.22rem;
 	}
 
@@ -1362,6 +1501,13 @@ input[type=range]::-ms-fill-upper {
 	[data-screen="game"] [data-character].introFarRight {
 		bottom: 118px;
 		max-height: 34vh;
+	}
+
+	[data-screen="game"] [data-character].bigLeft {
+		bottom: 6rem;
+		left: 32%;
+		right: auto;
+		max-height: 46vh;
 	}
 }
 
@@ -1475,7 +1621,7 @@ input[type=range]::-ms-fill-upper {
 
 
 /* Final clean dialogue box layout: one full-width panel, centered readable content. */
-#monogatari > visual-novel > game-screen > text-box,
+#monogatari>visual-novel>game-screen>text-box,
 [data-component="text-box"],
 text-box {
 	left: 0 !important;
@@ -1495,7 +1641,7 @@ text-box {
 }
 
 game-screen::after,
-#monogatari > visual-novel > game-screen > text-box::before,
+#monogatari>visual-novel>game-screen>text-box::before,
 [data-component="text-box"]::before,
 text-box::before {
 	content: none !important;
@@ -1527,7 +1673,8 @@ text-box p {
 }
 
 @media screen and (max-width: 48em) {
-	#monogatari > visual-novel > game-screen > text-box,
+
+	#monogatari>visual-novel>game-screen>text-box,
 	[data-component="text-box"],
 	text-box {
 		bottom: 0.95rem !important;
@@ -1586,7 +1733,7 @@ text-box p {
 	z-index: 1;
 	width: min(46rem, 86vw);
 	height: auto;
-	animation: hell-story-logo-title 2.8s cubic-bezier(.2,.9,.2,1) forwards;
+	animation: hell-story-logo-title 2.8s cubic-bezier(.2, .9, .2, 1) forwards;
 }
 
 .hell-story-logo-sting__subtitle {
@@ -1605,40 +1752,112 @@ text-box p {
 }
 
 @keyframes hell-story-logo-sting-screen {
-	0% { opacity: 0; filter: blur(0.4rem); }
-	14%, 78% { opacity: 1; filter: blur(0); }
-	100% { opacity: 0; filter: blur(0.85rem); }
+	0% {
+		opacity: 0;
+		filter: blur(0.4rem);
+	}
+
+	14%,
+	78% {
+		opacity: 1;
+		filter: blur(0);
+	}
+
+	100% {
+		opacity: 0;
+		filter: blur(0.85rem);
+	}
 }
 
 @keyframes hell-story-logo-title {
-	0% { opacity: 0; transform: scale(2.2) rotate(-2deg); letter-spacing: 0.4em; }
-	18% { opacity: 1; transform: scale(0.92) rotate(0deg); letter-spacing: 0.08em; }
-	32%, 76% { opacity: 1; transform: scale(1); }
-	88% { opacity: 1; transform: scale(1.05); }
-	100% { opacity: 0; transform: scale(0.25) rotate(4deg); }
+	0% {
+		opacity: 0;
+		transform: scale(2.2) rotate(-2deg);
+		letter-spacing: 0.4em;
+	}
+
+	18% {
+		opacity: 1;
+		transform: scale(0.92) rotate(0deg);
+		letter-spacing: 0.08em;
+	}
+
+	32%,
+	76% {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	88% {
+		opacity: 1;
+		transform: scale(1.05);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scale(0.25) rotate(4deg);
+	}
 }
 
 @keyframes hell-story-logo-subtitle {
-	0%, 28% { opacity: 0; transform: translateY(0.8rem); }
-	40%, 76% { opacity: 1; transform: translateY(0); }
-	100% { opacity: 0; transform: translateY(-0.5rem); }
+
+	0%,
+	28% {
+		opacity: 0;
+		transform: translateY(0.8rem);
+	}
+
+	40%,
+	76% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	100% {
+		opacity: 0;
+		transform: translateY(-0.5rem);
+	}
 }
 
 @keyframes hell-story-logo-seal {
-	0% { opacity: 0; transform: scale(0.25) rotate(-90deg); }
-	22%, 76% { opacity: 1; transform: scale(1) rotate(0deg); }
-	100% { opacity: 0; transform: scale(1.7) rotate(35deg); }
+	0% {
+		opacity: 0;
+		transform: scale(0.25) rotate(-90deg);
+	}
+
+	22%,
+	76% {
+		opacity: 1;
+		transform: scale(1) rotate(0deg);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scale(1.7) rotate(35deg);
+	}
 }
 
 @keyframes hell-story-logo-embers {
-	0% { opacity: 0; transform: translateY(8rem); }
-	18%, 82% { opacity: 1; }
-	100% { opacity: 0; transform: translateY(-10rem); }
+	0% {
+		opacity: 0;
+		transform: translateY(8rem);
+	}
+
+	18%,
+	82% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+		transform: translateY(-10rem);
+	}
 }
 
 
 
-@media screen and (max-width: 48em), screen and (max-height: 32em) {
+@media screen and (max-width: 48em),
+screen and (max-height: 32em) {
 	.hell-story-stat-overlay {
 		align-items: flex-start;
 		justify-content: center;
@@ -1867,6 +2086,7 @@ textarea:focus {
 }
 
 @media screen and (max-width: 48em) {
+
 	#monogatari button,
 	[data-component="choice-container"] button,
 	.hell-story-stat-card button,

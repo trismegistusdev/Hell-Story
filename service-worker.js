@@ -5,7 +5,7 @@ const name = 'Monogatari';
 
 // The version of the cache, changing this will force everything to be cached
 // again.
-const version = '0.1.0';
+const version = '0.1.1';
 
 const files = [
 
@@ -104,7 +104,12 @@ self.addEventListener ('fetch', (event) => {
 				.then (fetchedFromNetwork, unableToResolve)
 				.catch (unableToResolve);
 
-			return cached || networked;
+			return networked.then ((response) => {
+				if (response && response.ok) {
+					return response;
+				}
+				return cached || response;
+			});
 		})
 	);
 });
