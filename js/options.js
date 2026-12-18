@@ -14,8 +14,9 @@
 // Dialogue Text Speed (Tweak This Number)
 // =======================================
 // Change this number to adjust how fast dialogue text types out (ms per character).
-// Higher = slower, lower = faster (20 was the old fast default; 55 is slower; 0 = instant).
-const DIALOG_TEXT_SPEED = 55;
+// Monogatari randomizes each letter between 1.0x and 1.5x this value (44 -> ~55ms avg),
+// and values 0-49 map cleanly to the Settings screen slider (20 = old fast default; 44 = balanced slow; 0 = instant).
+const DIALOG_TEXT_SPEED = 44;
 window.DIALOG_TEXT_SPEED = DIALOG_TEXT_SPEED;
 
 const monogatari  = Monogatari.default;
@@ -181,20 +182,20 @@ monogatari.preferences ({
  */
 window.HELL_STORY_DIALOG_SETTINGS = {
 	blipEnabled: true,
-	blipVolume: 0.78,
-	commaPauseMs: 180,
-	periodPauseMs: 320,
+	blipVolume: 0.62,
+	commaPauseMs: 130,
+	periodPauseMs: 250,
 
 	voices: {
-		li:       { file: 'blip_lily.wav',     basePitch: 1.04, pitchVariance: 0.08, volume: 0.95 },
-		lu:       { file: 'blip_lucy.wav',     basePitch: 1.00, pitchVariance: 0.07, volume: 0.90 },
-		b:        { file: 'blip_belle.wav',    basePitch: 1.03, pitchVariance: 0.08, volume: 0.90 },
-		s:        { file: 'blip_sam.wav',      basePitch: 0.96, pitchVariance: 0.07, volume: 0.95 },
-		m:        { file: 'blip_molly.wav',    basePitch: 1.06, pitchVariance: 0.10, volume: 0.98 },
-		y:        { file: 'blip_you.wav',      basePitch: 0.98, pitchVariance: 0.06, volume: 0.85 },
-		narrator: { file: 'blip_narrator.wav', basePitch: 0.94, pitchVariance: 0.06, volume: 0.72 },
-		centered: { file: 'blip_narrator.wav', basePitch: 0.90, pitchVariance: 0.05, volume: 0.65 },
-		unknown:  { file: 'blip_unknown.wav',  basePitch: 1.00, pitchVariance: 0.09, volume: 0.90 }
+		li:       { file: 'blip_lily.wav',     basePitch: 1.00, pitchVariance: 0.08, volume: 0.84 },
+		lu:       { file: 'blip_lucy.wav',     basePitch: 1.02, pitchVariance: 0.07, volume: 0.90 },
+		b:        { file: 'blip_belle.wav',    basePitch: 0.98, pitchVariance: 0.08, volume: 0.84 },
+		s:        { file: 'blip_sam.wav',      basePitch: 0.96, pitchVariance: 0.07, volume: 0.98 },
+		m:        { file: 'blip_molly.wav',    basePitch: 0.98, pitchVariance: 0.09, volume: 0.78 },
+		y:        { file: 'blip_you.wav',      basePitch: 0.99, pitchVariance: 0.06, volume: 0.88 },
+		narrator: { file: 'blip_narrator.wav', basePitch: 0.94, pitchVariance: 0.06, volume: 0.76 },
+		centered: { file: 'blip_narrator.wav', basePitch: 0.90, pitchVariance: 0.05, volume: 0.68 },
+		unknown:  { file: 'blip_unknown.wav',  basePitch: 0.95, pitchVariance: 0.09, volume: 0.92 }
 	},
 
 	prefixVoices: {

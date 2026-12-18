@@ -88,7 +88,7 @@ monogatari.assets('scenes', {
     'dateMollyWorkshop': 'placeholders/dateMollyWorkshop.png'
 });
 
-/* Voice blip SFX for per-character typewriter dialogue (and slot for future SFX). */
+/* Voice blip SFX for per-character typewriter dialogue + Day 1 scene sound effects. */
 monogatari.assets('sounds', {
     'blip_lily': 'blip_lily.wav',
     'blip_lucy': 'blip_lucy.wav',
@@ -97,7 +97,21 @@ monogatari.assets('sounds', {
     'blip_molly': 'blip_molly.wav',
     'blip_you': 'blip_you.wav',
     'blip_narrator': 'blip_narrator.wav',
-    'blip_unknown': 'blip_unknown.wav'
+    'blip_unknown': 'blip_unknown.wav',
+    'buzz': 'sfx_buzz.wav',
+    'msg_delete': 'sfx_msg_delete.wav',
+    'semi_horn': 'sfx_semi_horn.wav',
+    'sinkhole': 'sfx_sinkhole.wav',
+    'bikers': 'sfx_bikers.wav',
+    'glitch': 'sfx_glitch.wav',
+    'banana_slip': 'sfx_banana_slip.wav',
+    'fall_thud': 'sfx_fall_thud.wav',
+    'table_crash': 'sfx_table_crash.wav',
+    'confetti': 'sfx_confetti.wav',
+    'weights_clang': 'sfx_weights_clang.wav',
+    'splash_lava': 'sfx_splash_lava.wav',
+    'hellmazon_pop': 'sfx_hellmazon_pop.wav',
+    'boom_crash': 'sfx_boom_crash.wav'
 });
 
 
@@ -861,19 +875,23 @@ monogatari.script({
         'Your beat-up sedan tears down the interstate, music blaring, windshield wipers losing a war against the rain.',
         'y Okay. Home. Shower. Food. Maybe stare at a wall for two hours and call it self-care.',
         'Ahead, a semi-truck jackknifes across four lanes.',
+        'play sound semi_horn with volume 70',
         showChaosEffect('semi', 1200),
         'y Whoa, shit!',
         'You swerve at the last second. The car lifts onto two wheels, threads through flying sparks, and lands clean.',
         'y Okay. Cool. Normal Tuesday.',
         'The highway collapses into a sinkhole.',
+        'play sound sinkhole with volume 75',
         showChaosEffect('sinkhole', 1250),
         'y That is less normal.',
         'You floor it. For one impossible second, a trail of hellfire burns under your tires and carries you across.',
         'y What the actual fu-',
         'A biker gang bursts out of the rain behind you, guns blazing.',
+        'play sound bikers with volume 70',
         showChaosEffect('bikers', 1200),
         'y I AM SORRY! I DID NOT MEAN TO CUT YOU OFF OR WHATEVER!',
         'Explosions. Drifts. Screaming. A brief moment where reality pixelates like the universe is buffering.',
+        'play sound glitch with volume 65',
         showChaosEffect('glitch', 800),
         'y No no no. I am not dying to lag.',
         'stop music traffic',
@@ -881,9 +899,11 @@ monogatari.script({
         'Somehow, you make it home.',
         'y I made it. I actually made it through that entire impossible gauntlet of bullsh-',
         'Your foot hits a banana peel on the welcome mat.',
+        'play sound banana_slip with volume 75',
         showChaosEffect('banana', 1150),
         'y ...No.',
         'Concrete rushes up to greet you with professional enthusiasm.',
+        'play sound fall_thud with volume 75',
         showChaosEffect('falling', 1600),
         'show scene #000000 with fadeIn',
         showHellStoryLogoSting(2800),
@@ -894,7 +914,9 @@ monogatari.script({
         'wait 1000',
         'show scene hellLanding with fadeIn',
         'You fall through smoke, heat, screaming wind, and at least three layers of municipal zoning violation.',
+        'play sound table_crash with volume 75',
         'You crash through a wooden announcer table in an explosion of splinters and demonic confetti.',
+        'play sound confetti with volume 70',
         showChaosEffect('confetti', 1250),
         'show character m normal at introFarLeft with fadeIn',
         'show character s normal at introLeft with fadeIn',
@@ -1041,6 +1063,7 @@ monogatari.script({
         'Drew, the three-headed hyena clerk, shoves you into your suite and growls something about complimentary suffering.',
         'The room is luxurious in the way a haunted casino is luxurious. Velvet sheets. Bone chandelier. A minibar labeled DO NOT MAKE EYE CONTACT.',
         'y Okay. Dead. Hell. Hot demons. Government problem. Phone made of screaming.',
+        'play sound buzz with volume 75',
         'y *BUZZ*',
         showHPhoneUI('center-unknown'),
         'Unknown: Ah, there you are.',
@@ -1051,6 +1074,7 @@ monogatari.script({
         'Unknown: For now, let Hell\'s finest try to stabilize you. It will be funny.',
         'y Is this a threat?',
         'Unknown: Think of it as paternal encouragement from a stranger.',
+        'play sound msg_delete with volume 70',
         'The message deletes itself.',
         hideHPhoneUI(),
         'y I hate that paternal was the worst word in there.',
@@ -1118,14 +1142,15 @@ monogatari.script({
         setVar('didGymToday', true),
         'show character s normal at bigLeft with fadeIn',
         's Spot me, recruit. If the weights scream, scream louder.',
+        'play sound weights_clang with volume 65',
         'A barbell chained in silver rattles on the rack. Every plate has a tiny face and every tiny face looks judgmental.',
         's Lift clean. Breathe correctly. Do not flirt with spinal injury.',
         'y That was my whole plan.',
         statCheck('STRENGTH', 5),
         { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump DayGymGood', False: 'jump DayGymFail' }}
     ],
-    'DayGymGood': ['H-Phone: {{_lastCheckText}}.', changeVar('STRENGTH', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('samAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'You get the bar up. The screaming weights go briefly silent, like they are embarrassed on your behalf.', 's Adequate. Disturbingly adequate.', 'y Was that a compliment?', 's It was a tactical observation. Treasure it quietly.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'DayGymFail': ['H-Phone: {{_lastCheckText}}.', changeVar('STRENGTH', 1), 'H-Phone: {{_lastChangeText}}.', 'The barbell rises three inches, makes direct eye contact, and returns to the rack with legal authority.', 'show character s unhappy at bigLeft with fadeIn', /* EXPRESSION: Sam unhappy — swap in sam_unhappy.png when drawn. */ 's You survived. That is the lowest possible form of victory.', 'y I will put it on my resume.', 's Do not. I will check.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayGymGood': ['H-Phone: {{_lastCheckText}}.', changeVar('STRENGTH', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('samAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'play sound weights_clang with volume 55', 'You get the bar up. The screaming weights go briefly silent, like they are embarrassed on your behalf.', 's Adequate. Disturbingly adequate.', 'y Was that a compliment?', 's It was a tactical observation. Treasure it quietly.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayGymFail': ['H-Phone: {{_lastCheckText}}.', changeVar('STRENGTH', 1), 'H-Phone: {{_lastChangeText}}.', 'play sound weights_clang with volume 70', 'The barbell rises three inches, makes direct eye contact, and returns to the rack with legal authority.', 'show character s unhappy at bigLeft with fadeIn', /* EXPRESSION: Sam unhappy — swap in sam_unhappy.png when drawn. */ 's You survived. That is the lowest possible form of victory.', 'y I will put it on my resume.', 's Do not. I will check.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
 
     'DayParkour': [
         'show scene dayParkour with fadeIn',
@@ -1145,6 +1170,7 @@ monogatari.script({
         setVar('didPoolToday', true),
         'show character li normal at bigLeft with fadeIn',
         'li Welcome to the Infernal Wellness Annex. 100 laps in the lava pool—or at least try not to evaporate.',
+        'play sound splash_lava with volume 60',
         'Steam curls off an obsidian lap pool glowing like a neon sign. A lifeguard skeleton waves lazily from a melted folding chair.',
         'li Endurance is underrated, babe. Last long enough and I might actually remember your name.',
         'y Is that a challenge or a threat?',
@@ -1153,7 +1179,7 @@ monogatari.script({
         { Conditional: { Condition: () => monogatari.storage()._lastSuccess, True: 'jump DayPoolGood', False: 'jump DayPoolFail' }}
     ],
     'DayPoolGood': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', changeVar('lilyAffection', 1), 'H-Phone: {{_lastChangeText}}.', 'You power through the heat without blistering, which visibly surprises even Lily.', 'li Look at you. Still intact and barely steaming. Dangerous.', 'y That is the nicest thing anyone has said about my survival rate.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
-    'DayPoolFail': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', 'You make it half a lap before scrambling onto the tile with the dignity of boiled spaghetti.', 'show character li unhappy at bigLeft with fadeIn', /* EXPRESSION: Lily unhappy — swap in lily_unhappy.png when drawn. */ 'li A for effort, darling. Next time, hydrate before touching magma.', 'y I hate premium wellness.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
+    'DayPoolFail': ['H-Phone: {{_lastCheckText}}.', changeVar('CONSTITUTION', 1), 'H-Phone: {{_lastChangeText}}.', 'play sound splash_lava with volume 65', 'You make it half a lap before scrambling onto the tile with the dignity of boiled spaghetti.', 'show character li unhappy at bigLeft with fadeIn', /* EXPRESSION: Lily unhappy — swap in lily_unhappy.png when drawn. */ 'li A for effort, darling. Next time, hydrate before touching magma.', 'y I hate premium wellness.', changeVar('dayStamina', -1), checkStaminaAndRoute()],
 
     'DayRead': [
         'show scene dayLibrary with fadeIn',
@@ -1306,6 +1332,7 @@ monogatari.script({
             }
         },
         'show scene hellmazon with fadeIn',
+        'play sound hellmazon_pop with volume 70',
         'y PURCHASED! Hell-Mazon instant delivery detonates politely in your hand.',
         'y Consumed: {{_purchasedItem.name}}',
         'y {{_effectText}}',
@@ -1704,7 +1731,7 @@ monogatari.script({
     ],
     'SamFullChallenge': [changeVar('samAffection', 1), 'y No mercy. Unleash the ritual.', 's Brave. Foolish. Efficient.', 'jump SamEnd'],
     'SamHandicap': ['y Maybe a slight tactical handicap for unit cohesion?', 's Very well. Even elite soldiers begin with humiliating training wheels.', 'jump SamEnd'],
-    'SamEnd': ['For an hour, Sam turns bowling into siege warfare. Pins explode. Imps flee. The snack counter catches fire twice.', 'On the final frame, the Squintyblinker wobbles, blinks wrong, and misses one single pin.', 'show character s unhappy at bigLeft with fadeIn', /* EXPRESSION: Sam unhappy — swap in sam_unhappy.png when drawn. */ 's ...', 'The silence is absolute.', 's This abysmal performance shall not be soon forgotten.', 'y It was the ball\'s fault.', 'Sam looks at you. The rage does not vanish, but it changes shape.',
+    'SamEnd': ['play sound boom_crash with volume 65', 'For an hour, Sam turns bowling into siege warfare. Pins explode. Imps flee. The snack counter catches fire twice.', 'On the final frame, the Squintyblinker wobbles, blinks wrong, and misses one single pin.', 'show character s unhappy at bigLeft with fadeIn', /* EXPRESSION: Sam unhappy — swap in sam_unhappy.png when drawn. */ 's ...', 'The silence is absolute.', 's This abysmal performance shall not be soon forgotten.', 'y It was the ball\'s fault.', 'Sam looks at you. The rage does not vanish, but it changes shape.',
         'show character s flustered at bigLeft with fadeIn', /* EXPRESSION: Sam flustered — swap in sam_flustered.png when drawn. */ 's Obviously.', 's There will be a rematch.', 'y Looking forward to it, General.', 's Do not make it sound pleasant.', 'jump BigD_Message'],
 
     'DateBelle1': [
@@ -1776,6 +1803,7 @@ monogatari.script({
         'm They call me Demon Destroyer for a reason.',
         'y Because you destroy demons?',
         'm Because I destroy expectations. And sometimes demons. And once a buffet.',
+        'play sound boom_crash with volume 75',
         'The floor explodes.',
         'show character m unhappy at bigLeft with fadeIn', // EXPRESSION: Molly unhappy — swap in molly_unhappy.png when drawn.
         'Kezavaldraak: FOOLISH DEMONS! Your games have awakened Kezavaldraak from volcanic slumber!',
@@ -1790,7 +1818,7 @@ monogatari.script({
     ],
     'MollyTrashTalk': [changeVar('mollyAffection', 1), 'show character m normal at bigLeft with fadeIn', 'y Hey, gecko-breath! Didn\'t your pit momma teach you not to make a scene on date night?', 'm That was disgusting. I loved every syllable.', 'jump MollyEnd'],
     'MollySupport': [changeVar('mollyAffection', 2), 'show character m normal at bigLeft with fadeIn', 'y Molly\'s got this. I am just here to witness greatness and maybe hold her hair.', 'm Ohhh, sweet emotional support with a side of violence. My favorite combo meal.', 'jump MollyEnd'],
-    'MollyEnd': ['The fight becomes less a battle and more a wrestling pay-per-view with property damage.', 'm Say my name, ugly!', 'Kezavaldraak: Demon...Destroyer...', 'm That\'s right!', 'With one final impossible suplex, Molly sends Kezavaldraak crashing into the target wall. The axes spell out: DATE NIGHT.', 'Molly stumbles, laughing, then nearly collapses into your arms.',
+    'MollyEnd': ['The fight becomes less a battle and more a wrestling pay-per-view with property damage.', 'm Say my name, ugly!', 'Kezavaldraak: Demon...Destroyer...', 'm That\'s right!', 'play sound boom_crash with volume 75', 'With one final impossible suplex, Molly sends Kezavaldraak crashing into the target wall. The axes spell out: DATE NIGHT.', 'Molly stumbles, laughing, then nearly collapses into your arms.',
         'show character m happy at bigLeft with fadeIn', /* EXPRESSION: Molly happy — swap in molly_happy.png when drawn. */ 'y I got you.', 'm Heh. Fancy meeting you in the smoldering ruins of our devastatingly romantic date night.', 'For once, her voice is quiet.', 'm You do not think I am too much?', 'y Molly, we are in Hell. Too much is the dress code.', 'm Good. Because next time I am bringing fireworks.', 'jump BigD_Message'],
 
     'BigD_Message': [
@@ -1804,6 +1832,7 @@ monogatari.script({
         'show scene #000000 with fadeIn',
         'By the time you get back to your room, Hell feels less impossible and more like a bad neighborhood you are somehow already learning to navigate.',
         'y Day one. Dead. Dating. Bureaucratically unstable.',
+        'play sound buzz with volume 75',
         'y *BUZZ*',
         showHPhoneUI('center-unknown'),
         'Unknown: You made an impression.',
@@ -1815,6 +1844,7 @@ monogatari.script({
         'y And what am I?',
         'Unknown: Potential.',
         'Unknown: Goodnight, kid.',
+        'play sound msg_delete with volume 70',
         'The message deletes itself.',
         hideHPhoneUI(),
         'y Kid?',
