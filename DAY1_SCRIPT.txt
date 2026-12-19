@@ -3,12 +3,16 @@ HELL STORY — DAY 1 (PLAYABLE SCRIPT)
 Readable copy of the Day 1 script in js/script.js.
 js/script.js is the source of truth; this file matches what currently plays in-game.
 Player lines are marked YOU. {{player.name}} is the name the player types at the start.
+The player also picks he/him, she/her, or they/them. Lines where someone talks ABOUT the player use
+{{player.they}}-style tokens (token list: top of js/pronouns.js). Below, each such line is shown in its
+they/them form first, with the token version in braces so the two stay in sync.
 
 SCENE: OFFICE INTRO (Start)
 [Scene: office | Music: office]
 [The fluorescent lights buzz like trapped insects above a maze of beige cubicles.]
 [Your monitor displays a spreadsheet so dense it seems less like data and more like a curse.]
 [Name input: "What is your name?" — saved as {{player.name}}.]
+[Pronoun picker (PronounPicker): "Which pronouns should the story use for you?" — He/Him, She/Her, or They/Them. Saved in {{player.pronouns}} and used by the {{player.they}} tokens.]
 YOU: Thanks for holding, this is {{player.name}} with Aeroplex Supply Solutions. One moment while I pull up your account details.
 CALLER: This is unacceptable! I need those EKG leads by tomorrow and you people never have anything in stock!
 YOU: Absolutely, I understand how frustrating that must be.
@@ -54,8 +58,10 @@ SAM: For the last time, Molly, this is not one of your ridiculous wrestling exhi
 LILY: And still intact. Impressive. Also potentially snack material.
 BELLE: A human soul crash-landed directly into the Ninth Circle? That defies every trans-dimensional intake ordinance I have ever catalogued.
 LUCY: Or it means our onboarding department finally processed my VIP requisition.
-SAM: They do not look VIP. They look like raw recruitment material.
-MOLLY: They look like they owe me one announcer table.
+SAM: {{player.They}} {{player.does}} not look VIP. {{player.They}} look{{player.s}} like raw recruitment material.
+   (they/them: They do not look VIP. They look like raw recruitment material. | he/him: He does not look VIP. He looks like raw recruitment material. | she/her: She does not look VIP. She looks like raw recruitment material.)
+MOLLY: {{player.They}} look{{player.s}} like {{player.they}} owe{{player.s}} me one announcer table.
+   (they/them: They look like they owe me one announcer table. | he/him: He looks like he owes me one announcer table. | she/her: She looks like she owes me one announcer table.)
 YOU: Am I dead?
 LUCY: Technically, yes.
 YOU: Am I in Hell?
