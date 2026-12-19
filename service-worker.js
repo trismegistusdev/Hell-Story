@@ -5,7 +5,7 @@ const name = 'HellStory';
 
 // The version of the cache, changing this will force everything to be cached
 // again.
-const version = '0.1.3';
+const version = '0.1.4';
 
 const files = [
 
@@ -27,6 +27,7 @@ const files = [
 	// JavaScript Files
 	'js/options.js',
 	'js/storage.js',
+	'js/pronouns.js',
 	'js/script.js',
 	'js/main.js',
 

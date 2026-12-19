@@ -22,6 +22,13 @@
  *       'jump NextScene'
  *   ],
  *
+ * Talking ABOUT the player (he/she/they)? Use the pronoun tokens, never a
+ * hardcoded pronoun, because the player picks he/him, she/her, or they/them:
+ *   's {{player.They}} look{{player.s}} lost, and {{player.they}} know{{player.s}} it.',
+ *   'm Somebody get {{player.them}} a helmet. {{player.Theyre}} going to need it.',
+ * "You"/"your" lines need nothing. The full token list and verb rules are at
+ * the top of js/pronouns.js. Other characters (Lily, Sam...) keep plain she/her.
+ *
  * The safest place to paste new story is inside monogatari.script({ ... })
  * farther down in this file. Add a new label near the section it belongs to,
  * then jump to it from an existing scene.
@@ -855,6 +862,28 @@ monogatari.script({
         'The fluorescent lights buzz like trapped insects above a maze of beige cubicles.',
         'Your monitor displays a spreadsheet so dense it seems less like data and more like a curse.',
         { Input: { Text: 'What is your name?', Validation: input => input.trim().length > 0, Save: input => { const storage = monogatari.storage(); storage.player.name = input.trim(); monogatari.storage(storage); return true; }}},
+        'jump PronounPicker'
+    ],
+
+    /* ===== PRONOUN PICKER =====
+     * Runs once, right after the name prompt. The choice is saved in storage.player
+     * (see js/pronouns.js), and the story reads it with {{player.they}}, {{player.them}},
+     * {{player.s}} and friends. To offer another set, add it to PRONOUN_SETS in
+     * js/pronouns.js and copy one of the three small labels below.
+     */
+    'PronounPicker': [{
+        Choice: {
+            Dialog: 'Which pronouns should the story use for you?',
+            HeHim: { Text: 'He/Him', Do: 'jump PronounsHe' },
+            SheHer: { Text: 'She/Her', Do: 'jump PronounsShe' },
+            TheyThem: { Text: 'They/Them', Do: 'jump PronounsThey' }
+        }
+    }],
+    'PronounsHe': [setPlayerPronouns('he'), 'jump OfficeCall'],
+    'PronounsShe': [setPlayerPronouns('she'), 'jump OfficeCall'],
+    'PronounsThey': [setPlayerPronouns('they'), 'jump OfficeCall'],
+
+    'OfficeCall': [
         'y Thanks for holding, this is {{player.name}} with Aeroplex Supply Solutions. One moment while I pull up your account details.',
         'This is unacceptable! I need those EKG leads by tomorrow and you people never have anything in stock!',
         'y Absolutely, I understand how frustrating that must be.',
@@ -928,8 +957,8 @@ monogatari.script({
         'li And still intact. Impressive. Also potentially snack material.',
         'b A human soul crash-landed directly into the Ninth Circle? That defies every trans-dimensional intake ordinance I have ever catalogued.',
         'lu Or it means our onboarding department finally processed my VIP requisition.',
-        's They do not look VIP. They look like raw recruitment material.',
-        'm They look like they owe me one announcer table.',
+        's {{player.They}} {{player.does}} not look VIP. {{player.They}} look{{player.s}} like raw recruitment material.',
+        'm {{player.They}} look{{player.s}} like {{player.they}} owe{{player.s}} me one announcer table.',
         'y Am I dead?',
         'lu Technically, yes.',
         'y Am I in Hell?',

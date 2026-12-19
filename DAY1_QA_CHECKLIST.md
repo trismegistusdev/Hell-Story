@@ -6,6 +6,8 @@ Use this before calling the Day 1 demo ready. This is for testing and polish onl
 
 - **Start game**: title/menu loads, music starts if expected, no console errors.
 - **Name input**: player name saves and appears later as `{{player.name}}`.
+- **Pronoun picker**: after the name prompt, He/Him, She/Her and They/Them all appear and each one continues to the office call.
+- **Pronoun lines**: on the Crash Landing, Sam's and Molly's lines about the player match the pick ("He does not look VIP. He looks like...", "She looks like she owes me...", "They look like they owe me..."). Test all three sets, and check a save/load keeps the pick.
 - **Office intro**: office background and office music load.
 - **Commute sequence**: traffic background, traffic music, and chaos overlays play in order.
 - **Logo sting**: falling animation cuts to black, home-screen logo sting appears, then continues.
