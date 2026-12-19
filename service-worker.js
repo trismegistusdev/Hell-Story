@@ -1,11 +1,11 @@
 'use strict';
 
 // The name of your game, no spaces or special characters.
-const name = 'Monogatari';
+const name = 'HellStory';
 
 // The version of the cache, changing this will force everything to be cached
 // again.
-const version = '0.1.2';
+const version = '0.1.3';
 
 const files = [
 
@@ -29,6 +29,40 @@ const files = [
 	'js/storage.js',
 	'js/script.js',
 	'js/main.js',
+
+	// Active Images, Scenes & Characters
+	'assets/images/hellstorylogo.jpg',
+	'assets/scenes/office.jpg',
+	'assets/scenes/traffic.jpg',
+	'assets/characters/lily.png',
+	'assets/characters/lucy.png',
+	'assets/characters/belle.png',
+	'assets/characters/sam.png',
+	'assets/characters/molly.png',
+
+	// Voice Blips & Story Sound Effects
+	'assets/sounds/blip_lily.wav',
+	'assets/sounds/blip_lucy.wav',
+	'assets/sounds/blip_belle.wav',
+	'assets/sounds/blip_sam.wav',
+	'assets/sounds/blip_molly.wav',
+	'assets/sounds/blip_you.wav',
+	'assets/sounds/blip_narrator.wav',
+	'assets/sounds/blip_unknown.wav',
+	'assets/sounds/sfx_buzz.wav',
+	'assets/sounds/sfx_msg_delete.wav',
+	'assets/sounds/sfx_semi_horn.wav',
+	'assets/sounds/sfx_sinkhole.wav',
+	'assets/sounds/sfx_bikers.wav',
+	'assets/sounds/sfx_glitch.wav',
+	'assets/sounds/sfx_banana_slip.wav',
+	'assets/sounds/sfx_fall_thud.wav',
+	'assets/sounds/sfx_table_crash.wav',
+	'assets/sounds/sfx_confetti.wav',
+	'assets/sounds/sfx_weights_clang.wav',
+	'assets/sounds/sfx_splash_lava.wav',
+	'assets/sounds/sfx_hellmazon_pop.wav',
+	'assets/sounds/sfx_boom_crash.wav',
 
 	// App Images
 	'favicon.ico',

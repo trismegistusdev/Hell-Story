@@ -106,7 +106,7 @@ MOLLY (key: m) — Normal: assets/characters/molly.png
 3. OTHER VISUAL / AUDIO ITEMS TO TRACK
 ================================================================================
 - Title / Logo Sting: assets/images/hellstorylogo.jpg (check if final or placeholder)
-- Legacy placeholder file left unused: assets/scenes/hell_landing_bg_placeholder.jpg
+- Hell Socials Phone Feed Slot: .hell-story-hphone__socials-canvas in js/script.js (blank image slot in HPhoneSocials ready for final feed artwork)
 - Music: only title.mp3, menu.mp3, office.mp3, traffic.mp3 exist in assets/music/
   (hellAmbient, dayFreeTime, nightText, and all 5 date* keys currently reuse those 4 files).
-- SFX: assets/sounds/ is empty (monogatari.assets('sounds', {}) is empty in js/script.js).
+- SFX: assets/sounds/ contains 8 dialogue voice blips (blip_*.wav) + 14 Day 1 scene SFX (sfx_*.wav), all wired in js/script.js.

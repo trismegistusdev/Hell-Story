@@ -1,8 +1,8 @@
 {
 	"short_name": "Hell Story",
 	"name": "Hell Story",
-	"background_color": "#F7F7F7",
-	"theme_color": "#F7F7F7",
+	"background_color": "#070707",
+	"theme_color": "#070707",
 	"orientation": "landscape",
 	"display": "fullscreen",
 	"start_url": "index.html",

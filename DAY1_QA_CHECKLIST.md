@@ -53,32 +53,22 @@ Test on real phone Chrome or installed fullscreen Chrome app, not only desktop e
 ## Audio checks
 
 - **Menu/title music**: not too loud compared to story music.
-- **Office music**: starts in intro and does not continue over commute unless intended.
-- **Traffic music**: starts during commute and stops before home/landing transition.
+- **Office & Traffic music**: start cleanly on their scenes and stop before Hell transition cards.
+- **Dialogue blips & text speed**: verify `DIALOG_TEXT_SPEED` and `HELL_STORY_DIALOG_SETTINGS` in `js/options.js` pace smoothly, cut immediately on click-to-finish / Skip / Back, and respect the in-game Sound slider.
+- **Scene SFX & UI SFX**: verify `sfx_*.wav` story cues (chaos sequence, `*BUZZ*`, message delete, gym/pool/bowling/floor booms, Hell-Mazon pop) and Web Audio menu/stat SFX balance cleanly with music.
 - **Date music**: once final tracks are added, verify each date has the right mood.
-- **SFX volume**: UI clicks/phone buzz/crash/confetti should be noticeable but not painful.
 
 ## Technical checks
 
-Run after script edits:
+Run after JS/CSS edits:
 
 ```powershell
-node --check js/script.js
+node --check js/options.js; node --check js/storage.js; node --check js/main.js; node --check js/script.js
 ```
 
 Optional manual checks:
 
-- **Console**: no red errors during a full Day 1 playthrough.
-- **Saves**: saving before night choice and loading still works.
+- **Console**: no red errors or 404s during a full Day 1 playthrough.
+- **Saves & Rollback**: saving before night choice, loading, and rolling back (`Back`) during centered H-Phone chats work cleanly.
 - **Refresh**: refreshing the page does not trap the game in a broken overlay.
-- **Deployment**: Netlify/deployed build uses the same asset paths and has no 404s for final assets.
-
-## Known structure note
-
-`js/script.js` contains an older prototype script block and a later active Day 1 rewrite block. For demo edits, use the later block marked:
-
-```js
-/* ===== PLAYABLE DAY 1 REWRITE ===== */
-```
-
-The later block wins when label names are duplicated.
+- **Deployment**: hosted build (`itch.io`/Netlify/local server) serves all assets cleanly and registers `service-worker.js` with no 404s.

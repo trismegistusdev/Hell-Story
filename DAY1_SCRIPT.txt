@@ -24,30 +24,30 @@ SCENE: COMMUTE (CommuteToDamnation)
 [Scene: traffic | Music: traffic (office stopped)]
 [Your beat-up sedan tears down the interstate, music blaring, windshield wipers losing a war against the rain.]
 YOU: Okay. Home. Shower. Food. Maybe stare at a wall for two hours and call it self-care.
-[Ahead, a semi-truck jackknifes across four lanes. Chaos overlay: semi.]
+[Ahead, a semi-truck jackknifes across four lanes. SFX: semi_horn. Chaos overlay: semi.]
 YOU: Whoa, shit!
 [You swerve at the last second. The car lifts onto two wheels, threads through flying sparks, and lands clean.]
 YOU: Okay. Cool. Normal Tuesday.
-[The highway collapses into a sinkhole. Chaos overlay: sinkhole.]
+[The highway collapses into a sinkhole. SFX: sinkhole. Chaos overlay: sinkhole.]
 YOU: That is less normal.
 [You floor it. For one impossible second, a trail of hellfire burns under your tires and carries you across.]
 YOU: What the actual fu-
-[A biker gang bursts out of the rain behind you, guns blazing. Chaos overlay: bikers.]
+[A biker gang bursts out of the rain behind you, guns blazing. SFX: bikers. Chaos overlay: bikers.]
 YOU: I AM SORRY! I DID NOT MEAN TO CUT YOU OFF OR WHATEVER!
-[Explosions. Drifts. Screaming. A brief moment where reality pixelates like the universe is buffering. Chaos overlay: glitch.]
+[Explosions. Drifts. Screaming. A brief moment where reality pixelates like the universe is buffering. SFX: glitch. Chaos overlay: glitch.]
 YOU: No no no. I am not dying to lag.
 [Music stops. Cut to black (#000000).]
 [Somehow, you make it home.]
 YOU: I made it. I actually made it through that entire impossible gauntlet of bullsh-
-[Your foot hits a banana peel on the welcome mat. Chaos overlay: banana.]
+[Your foot hits a banana peel on the welcome mat. SFX: banana_slip. Chaos overlay: banana.]
 YOU: ...No.
-[Concrete rushes up to greet you with professional enthusiasm. Chaos overlay: falling.]
+[Concrete rushes up to greet you with professional enthusiasm. SFX: fall_thud. Chaos overlay: falling.]
 [Cut to black (#000000). HELL STORY logo sting.]
 
 SCENE: CRASH LANDING (CrashLanding)
-[Scene: hellLanding | Music: hellAmbient]
+[Scene: hellLanding]
 [You fall through smoke, heat, screaming wind, and at least three layers of municipal zoning violation.]
-[You crash through a wooden announcer table in an explosion of splinters and demonic confetti. Chaos overlay: confetti.]
+[You crash through a wooden announcer table in an explosion of splinters and demonic confetti. SFX: table_crash, confetti. Chaos overlay: confetti.]
 [All five girls appear at once: Molly, Sam, Lily, Belle, Lucy.]
 MOLLY: OH YEAH! Did everybody see that supreme spitfire bomb through my custom announcer table?!
 SAM: For the last time, Molly, this is not one of your ridiculous wrestling exhibitions. That was an actual soul.
@@ -100,9 +100,10 @@ LUCY: That is not a category. That is a budget meeting.
 BELLE: I am going to run a manual aptitude spread. Strength, Dexterity, Constitution, Intelligence, Wisdom, and...
 LILY: Rizz.
 BELLE: I hate that the official form says Rizz.
+BELLE: Put points into these six stats carefully—they decide whether you pass daytime activity checks and win over your hosts.
 
 SCENE: STAT ALLOCATION (StatAllocation_Screen)
-[Stat allocation screen: distribute 10 points across STR / DEX / CON / INT / WIS / RIZZ (max 6 per stat). Confirm enables only when 0 points remain.]
+[Stat allocation screen: distribute 10 points across STR / DEX / CON / INT / WIS / RIZZ (max 6 per stat). Confirm enables only when 0 points remain. Sprite swaps to Belle (unhappy).]
 BELLE: Okay. That is...not good, but it is data.
 YOU: Do I pass?
 LUCY: Nobody passes Hell. They merely become actionable.
@@ -137,8 +138,9 @@ SCENE: UNKNOWN MESSAGE (UnknownMessage1)
 [Drew, the three-headed hyena clerk, shoves you into your suite and growls something about complimentary suffering.]
 [The room is luxurious in the way a haunted casino is luxurious. Velvet sheets. Bone chandelier. A minibar labeled DO NOT MAKE EYE CONTACT.]
 YOU: Okay. Dead. Hell. Hot demons. Government problem. Phone made of screaming.
+[SFX: buzz.]
 YOU: *BUZZ*
-[H-Phone UI appears ('message' mode).]
+[Centered H-Phone UI appears ('center-unknown' mode).]
 UNKNOWN: Ah, there you are.
 YOU: Who is this?
 UNKNOWN: Someone with a vested interest in your continued instability.
@@ -147,30 +149,31 @@ UNKNOWN: You are not here by accident. You are also not here by ordinary damnati
 UNKNOWN: For now, let Hell's finest try to stabilize you. It will be funny.
 YOU: Is this a threat?
 UNKNOWN: Think of it as paternal encouragement from a stranger.
-[The message deletes itself. H-Phone UI hides.]
+[SFX: msg_delete. The message deletes itself. H-Phone UI hides.]
 YOU: I hate that paternal was the worst word in there.
 
 SCENE: DAY LOOP — MORNING (NextMorning / DayChoice_All)
-[Scene: hellMorning | Music: dayFreeTime (hellAmbient stopped)]
+[Scene: hellMorning (hellAmbient stopped)]
 [Stamina resets to 3 daytime blocks. All five girls appear.]
 [Morning arrives in Hell without sunlight. Instead, the sky turns from black-red to slightly more judgmental red.]
 YOU: I slept maybe forty minutes and dreamed about my W-2 biting me.
-H-PHONE: AGENDA-666 NOTICE: Entropy Stabilization Activities Available.
-H-PHONE: You have 3 daytime blocks. Training, work, and hangouts spend time. Phone and shopping are free.
-LUCY: Do at least one productive thing today. If the CBA asks, I want to say we made an effort.
-SAM: Train. Weakness is just failure before it gets honest.
-LILY: Or come relax. Stress is terrible for the skin, and yours still technically has mortal warranty.
-BELLE: The Archives are open if you want answers. Or dust inhalation. Usually both.
-MOLLY: HEY. WANNA DO SOMETHING STUPID?
-[Each activity costs 1 block and hides itself from the menu once completed. Checking H-Phone is free. When blocks reach 0, night falls (Night1Texting).]
-CHOICE: "Train with Sam (STR)" -> DayGym
-CHOICE: "Obstacle course with Lucy (DEX)" -> DayParkour
-CHOICE: "Lava pool with Lily (CON)" -> DayPool
-CHOICE: "Archives with Belle (INT)" -> DayRead
-CHOICE: "Meditation with Molly (WIS)" -> DayChill
-CHOICE: "Social club with Lily (RIZZ)" -> DayParty
-CHOICE: "Earn souls at Hell temp work" -> DayWork
-CHOICE: "Check H-Phone" -> HPhone
+H-PHONE: AGENDA-666 NOTICE: Day 1 Orientation — How Your Day Works.
+H-PHONE: You start each day with 3 Daytime Blocks (tracked under STAMINA in the top-right Status box). Once all 3 are used, Night falls.
+LUCY: Six Day Hangouts train your stats with us: Sam (STR), Lucy (DEX), Lily (CON or RIZZ), Belle (INT), and Molly (WIS).
+BELLE: Each hangout always gives +1 to that stat—and if your stat + a 1-to-5 roll hits 5 or more, you also earn +1 Affection.
+SAM: Need cash? Hell Temp Work trades 1 block for +5 Souls guaranteed, no stat check needed.
+LILY: Checking your H-Phone is completely FREE (0 blocks!). Use Hell-Mazon inside it to buy 1 Daily Deal buff per day before you train, or check Messages and Hell Socials.
+LUCY: When all 3 blocks are spent, we text you through Agenda-666 and you pick ONE demon to take out on a Night Date.
+MOLLY: TRANSLATION: TRAIN STATS, GRIND SOULS, BUY CURSED BUFFS, THEN TAKE ONE OF US OUT TONIGHT! HEY, WANNA DO SOMETHING STUPID?
+[Each hangout/work activity costs 1 block and hides itself from the menu once completed. Checking H-Phone is free (0 blocks). When blocks reach 0, night falls (Night1Texting).]
+CHOICE: "Gym w/ Sam (STR · 1 Block)" -> DayGym
+CHOICE: "Obstacle Course w/ Lucy (DEX · 1 Block)" -> DayParkour
+CHOICE: "Lava Pool w/ Lily (CON · 1 Block)" -> DayPool
+CHOICE: "Archives w/ Belle (INT · 1 Block)" -> DayRead
+CHOICE: "Meditation w/ Molly (WIS · 1 Block)" -> DayChill
+CHOICE: "Social Club w/ Lily (RIZZ · 1 Block)" -> DayParty
+CHOICE: "Hell Temp Work (+5 Souls · 1 Block)" -> DayWork
+CHOICE: "Check H-Phone / Hell-Mazon (Free · 0 Blocks)" -> HPhone
 
 SCENE: DAY ACTIVITY — TEMP WORK (DayWork)
 [Scene: dayWork]
@@ -182,19 +185,19 @@ YOU: Earned 5 souls and one new stress twitch.
 SCENE: DAY ACTIVITY — GYM WITH SAM (DayGym)
 [Scene: dayGym | Sprite: Sam (normal)]
 SAM: Spot me, recruit. If the weights scream, scream louder.
-[A barbell chained in silver rattles on the rack. Every plate has a tiny face and every tiny face looks judgmental.]
+[SFX: weights_clang. A barbell chained in silver rattles on the rack. Every plate has a tiny face and every tiny face looks judgmental.]
 SAM: Lift clean. Breathe correctly. Do not flirt with spinal injury.
 YOU: That was my whole plan.
 [Stat check: STRENGTH + 1d5 vs 5.]
 -- If the check passes (DayGymGood) --
-[H-Phone: roll text. Result: +1 STRENGTH, +1 Sam affection.]
+[H-Phone: roll text. Result: +1 STRENGTH, +1 Sam affection. SFX: weights_clang.]
 [You get the bar up. The screaming weights go briefly silent, like they are embarrassed on your behalf.]
 SAM: Adequate. Disturbingly adequate.
 YOU: Was that a compliment?
 SAM: It was a tactical observation. Treasure it quietly.
 -- If the check fails (DayGymFail) --
-[H-Phone: roll text. Result: +1 STRENGTH.]
-[The barbell rises three inches, makes direct eye contact, and returns to the rack with legal authority.]
+[H-Phone: roll text. Result: +1 STRENGTH. SFX: weights_clang.]
+[The barbell rises three inches, makes direct eye contact, and returns to the rack with legal authority. Sprite swaps to Sam (unhappy).]
 SAM: You survived. That is the lowest possible form of victory.
 YOU: I will put it on my resume.
 SAM: Do not. I will check.
@@ -214,7 +217,7 @@ YOU: Please title it: Mortal Briefly Useful.
 LUCY: Already drafted.
 -- If the check fails (DayParkourFail) --
 [H-Phone: roll text. Result: +1 DEXTERITY.]
-[You miss a platform and are caught by a safety net made of disappointed hands.]
+[You miss a platform and are caught by a safety net made of disappointed hands. Sprite swaps to Lucy (unhappy).]
 LUCY: You fell with memorable commitment.
 YOU: That sounds almost positive.
 LUCY: It is not. But it is memorable.
@@ -223,7 +226,7 @@ LUCY: It is not. But it is memorable.
 SCENE: DAY ACTIVITY — LAVA POOL WITH LILY (DayPool)
 [Scene: dayPool | Sprite: Lily (normal)]
 LILY: Welcome to the Infernal Wellness Annex. 100 laps in the lava pool—or at least try not to evaporate.
-[Steam curls off an obsidian lap pool glowing like a neon sign. A lifeguard skeleton waves lazily from a melted folding chair.]
+[SFX: splash_lava. Steam curls off an obsidian lap pool glowing like a neon sign. A lifeguard skeleton waves lazily from a melted folding chair.]
 LILY: Endurance is underrated, babe. Last long enough and I might actually remember your name.
 YOU: Is that a challenge or a threat?
 LILY: Why pick one?
@@ -234,8 +237,8 @@ LILY: Why pick one?
 LILY: Look at you. Still intact and barely steaming. Dangerous.
 YOU: That is the nicest thing anyone has said about my survival rate.
 -- If the check fails (DayPoolFail) --
-[H-Phone: roll text. Result: +1 CONSTITUTION.]
-[You make it half a lap before scrambling onto the tile with the dignity of boiled spaghetti.]
+[H-Phone: roll text. Result: +1 CONSTITUTION. SFX: splash_lava.]
+[You make it half a lap before scrambling onto the tile with the dignity of boiled spaghetti. Sprite swaps to Lily (unhappy).]
 LILY: A for effort, darling. Next time, hydrate before touching magma.
 YOU: I hate premium wellness.
 [Costs 1 daytime block.]
@@ -254,7 +257,7 @@ YOU: I understood half of it.
 BELLE: In Archives work, that is basically fluency.
 -- If the check fails (DayReadFail) --
 [H-Phone: roll text. Result: +1 INTELLIGENCE.]
-[You open a book upside down. The book takes this personally and turns your bookmark into ash.]
+[You open a book upside down. The book takes this personally and turns your bookmark into ash. Sprite swaps to Belle (unhappy).]
 BELLE: That answer is wrong, but in an educational direction.
 YOU: Is that better than regular wrong?
 BELLE: Marginally. Please cherish marginally.
@@ -274,7 +277,7 @@ YOU: I do not know what that means.
 MOLLY: Me neither, but I felt it in my punching soul.
 -- If the check fails (DayChillFail) --
 [H-Phone: roll text. Result: +1 WISDOM.]
-[Your mind clears completely, then immediately fills with the phrase bone chandelier on repeat.]
+[Your mind clears completely, then immediately fills with the phrase bone chandelier on repeat. Sprite swaps to Molly (unhappy).]
 MOLLY: Your aura fell down the stairs, but it got back up.
 YOU: Inspirational?
 MOLLY: Injured, but inspirational.
@@ -294,37 +297,37 @@ YOU: Is that rare?
 LILY: In Hell? That is basically marriage material. Do not panic.
 -- If the check fails (DayPartyFail) --
 [H-Phone: roll text. Result: +1 RIZZ.]
-[You deliver a compliment so awkward it somehow becomes a minor haunting.]
+[You deliver a compliment so awkward it somehow becomes a minor haunting. Sprite swaps to Lily (unhappy).]
 LILY: Rough landing, but cute debris field.
 YOU: I died less dramatically than that sentence.
 LILY: Good. Then we can rebuild you with better lighting.
 [Costs 1 daytime block.]
 
 SCENE: H-PHONE MENU (HPhone)
-[Scene: hellOrientation | H-Phone UI appears ('home' mode).]
+[Scene: hellOrientation | Centered H-Phone device menu appears.]
 YOU: The H-Phone opens to a glowing message thread list.
 [If no active item:] YOU: Money: {{money}} souls.
 [If active item:] YOU: Money: {{money}} souls. Active buff: {{activeItemName}}.
-CHOICE: "Browse Hell-Mazon" -> HellMazon
-CHOICE: "Check Messages" -> HPhoneMessages
-CHOICE: "Check Socials" -> HPhoneSocials
-CHOICE: "Put Phone Away" -> HPhoneClose (hides phone, returns to DayNext)
+CHOICE: "Hell-Mazon" -> HellMazon
+CHOICE: "Messages" -> HPhoneMessages
+CHOICE: "Hell Socials" -> HPhoneSocials
+CHOICE: "Put Away" -> HPhoneClose (hides phone, returns to DayNext)
 
 -- Messages (HPhoneMessages) --
-[H-Phone UI switches to 'message' mode.]
+[Centered H-Phone UI switches to 'center-messages' mode.]
 UNKNOWN: Enjoying orientation?
 YOU: Absolutely not.
 UNKNOWN: Good. Honest answers are rare down here.
 [Returns to HPhone.]
 
 -- Socials (HPhoneSocials) --
-[H-Phone UI switches to 'socials' mode.]
+[Centered H-Phone UI switches to 'center-socials' mode with blank feed image slot.]
 YOU: Hell social media is just thirst traps and municipal warnings.
 YOU: Somewhere in the feed, Molly has already posted about tonight.
 [Returns to HPhone.]
 
 -- Hell-Mazon (HellMazon / HellMazon_Shop / ProcessPurchase) --
-[Scene: hellmazon | H-Phone UI switches to 'shop' mode.]
+[Scene: hellmazon | Centered H-Phone UI switches to 'hell-story-hphone-device--shop' mode.]
 YOU: Hell-Mazon loads a suspicious black market page.
 [If boughtItemToday is true:] YOU: Already bought an item today! [Returns to HPhone.]
 [Otherwise:] YOU: Money: {{money}} souls.
@@ -332,7 +335,7 @@ YOU: Hell-Mazon loads a suspicious black market page.
 - Microwaved Sinner Burrito (3 souls | +1 CON, -1 RIZZ)
 - Off-Brand Demon Adderall (4 souls | +1 INT, +1 DEX, -1 WIS)
 - Confidence Cologne: Brimstone Noir (4 souls | +2 RIZZ, -1 CON)
-[On purchase (ProcessPurchase):]
+[On purchase (ProcessPurchase): SFX: hellmazon_pop.]
 YOU: PURCHASED! Hell-Mazon instant delivery detonates politely in your hand.
 YOU: Consumed: {{_purchasedItem.name}}
 YOU: {{_effectText}}
@@ -340,9 +343,9 @@ YOU: Money: {{money}}
 [H-Phone hides and returns to DayNext.]
 
 SCENE: NIGHT TEXTING (Night1Texting)
-[Scene: hellOrientation | Music: nightText (dayFreeTime stopped) | H-Phone UI ('message' mode)]
-H-PHONE: AGENDA-666: Nightly Affinity Stabilization Required.
-LUCY: Translation: pick someone before your entropy turns into a class-action lawsuit.
+[Scene: hellOrientation | Centered H-Phone UI ('center-group' mode) (dayFreeTime stopped)]
+H-PHONE: AGENDA-666: Nightly Affinity Stabilization Required (all 3 daytime blocks spent).
+LUCY: Translation: daytime prep is done. Pick ONE of us for tonight's date—your choices during the date earn Affection and unlock her route.
 LILY: Pick someone fun.
 SAM: Pick someone competent.
 BELLE: Pick someone who has prepared a reasonable itinerary.
@@ -548,7 +551,7 @@ LILY: Oh, babe. Most fun things are.
 YOU: That is not an answer.
 LILY: It is if you are hot enough.
 YOU: Lily.
-[Her smile falters.]
+[Her smile falters. Sprite swaps to Lily (unhappy).]
 LILY: I do not know.
 [The honesty is so sudden it feels like the room loses pressure.]
 LILY: It was not a mistake. But if you treat it like destiny, I will make it one.
@@ -624,7 +627,7 @@ LUCY: We are going to Sinny's.
 LUCY: Do not let the kitschy exterior fool you. This place is an affront to culinary order.
 YOU: Then why are we here?
 LUCY: Because their milkshakes are transcendent and I contain multitudes.
-[A blob of infernal chili splatters Lucy's blazer.]
+[A blob of infernal chili splatters Lucy's blazer. Sprite swaps to Lucy (unhappy).]
 CHOICE: "Defuse the food fight." -> LucyDefuse
 CHOICE: "Escalate the food fight." -> LucyEscalate
 
@@ -702,8 +705,8 @@ SAM: Very well. Even elite soldiers begin with humiliating training wheels.
 [Continues to: SamEnd.]
 
 -- Ending (SamEnd) --
-[For an hour, Sam turns bowling into siege warfare. Pins explode. Imps flee. The snack counter catches fire twice.]
-[On the final frame, the Squintyblinker wobbles, blinks wrong, and misses one single pin.]
+[SFX: boom_crash. For an hour, Sam turns bowling into siege warfare. Pins explode. Imps flee. The snack counter catches fire twice.]
+[On the final frame, the Squintyblinker wobbles, blinks wrong, and misses one single pin. Sprite swaps to Sam (unhappy).]
 SAM: ...
 [The silence is absolute.]
 SAM: This abysmal performance shall not be soon forgotten.
@@ -727,7 +730,7 @@ YOU: And that giant chasm?
 BELLE: People who leave shopping carts in parking lots instead of returning them.
 YOU: Holy shit. That is the biggest section.
 BELLE: Yes.
-[She laughs nervously, then immediately looks like she regrets making sound.]
+[She laughs nervously, then immediately looks like she regrets making sound. Sprite swaps to Belle (unhappy).]
 BELLE: That is why I asked you here. I let it get out of hand.
 BELLE: This is a horrible first date. I dragged you into my work because I cannot relax until the work stops screaming.
 CHOICE: "Reassure her." -> BelleReassure
@@ -805,7 +808,7 @@ YOU: That did not help.
 MOLLY: They call me Demon Destroyer for a reason.
 YOU: Because you destroy demons?
 MOLLY: Because I destroy expectations. And sometimes demons. And once a buffet.
-[The floor explodes.]
+[SFX: boom_crash. The floor explodes. Sprite swaps to Molly (unhappy).]
 KEZAVALDRAAK: FOOLISH DEMONS! Your games have awakened Kezavaldraak from volcanic slumber!
 MOLLY: Well, well, if it is not my oldest frenemy.
 YOU: You know him?
@@ -830,7 +833,7 @@ MOLLY: Ohhh, sweet emotional support with a side of violence. My favorite combo 
 MOLLY: Say my name, ugly!
 KEZAVALDRAAK: Demon...Destroyer...
 MOLLY: That's right!
-[With one final impossible suplex, Molly sends Kezavaldraak crashing into the target wall. The axes spell out: DATE NIGHT.]
+[With one final impossible suplex, Molly sends Kezavaldraak crashing into the target wall. SFX: boom_crash. The axes spell out: DATE NIGHT.]
 [Molly stumbles, laughing, then nearly collapses into your arms. Sprite swaps to Molly (happy).]
 YOU: I got you.
 MOLLY: Heh. Fancy meeting you in the smoldering ruins of our devastatingly romantic date night.
@@ -841,9 +844,10 @@ MOLLY: Good. Because next time I am bringing fireworks.
 [Continues to: BigD_Message.]
 
 SCENE: ENDING — BIG D MESSAGE (BigD_Message)
-[Scene: #000000 | Music: nightText (all date music stopped)]
+[Scene: #000000 | Centered H-Phone UI ('center-unknown' mode) (all date music stopped)]
 [By the time you get back to your room, Hell feels less impossible and more like a bad neighborhood you are somehow already learning to navigate.]
 YOU: Day one. Dead. Dating. Bureaucratically unstable.
+[SFX: buzz.]
 YOU: *BUZZ*
 UNKNOWN: You made an impression.
 YOU: Stop doing that.
@@ -854,7 +858,7 @@ UNKNOWN: None of them realize what you are teaching them.
 YOU: And what am I?
 UNKNOWN: Potential.
 UNKNOWN: Goodnight, kid.
-[The message deletes itself.]
+[SFX: msg_delete. The message deletes itself. H-Phone UI hides.]
 YOU: Kid?
 [For one second, the room feels colder than Hell should be.]
 [Somewhere far below, or above, or behind the world, someone laughs.]

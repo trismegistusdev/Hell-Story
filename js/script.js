@@ -58,9 +58,9 @@ monogatari.assets('music', {
  * 2. Add it here like 'bedroom': 'bedroom.jpg',
  * 3. Use it below as 'show scene bedroom with fadeIn'
  */
-/* FINAL ART DROP-IN: 16 scene keys below still point at the placeholder
- * (hell_landing_bg_placeholder.jpg, 1920x1080). When Ezra draws final art,
- * drop the file in assets/scenes and change ONLY the filename on the right
+/* FINAL ART DROP-IN: 16 scene keys below still point at labeled
+ * PLACEHOLDER PNGs in assets/scenes/placeholders/ (1920x1080). When Ezra draws
+ * final art, drop the file in assets/scenes and change ONLY the filename on the right
  * of that key — never the key on the left. Placeholder keys: hellLanding,
  * hellOrientation, hphoneChat, hellMorning, hellmazon, dayGym, dayParkour,
  * dayPool, dayLibrary, dayMeditation, daySocialClub, dateLilyRoom,
@@ -124,7 +124,7 @@ monogatari.action('Notification').notifications({
 });
 
 monogatari.action('Message').messages({
-    'Help': { title: 'Help', subtitle: 'Need assistance?', body: 'This game says: "You should read the documentation!"' }
+    'Help': { title: 'Agenda-666 Orientation', subtitle: 'How Day 1 Works', body: 'Spend your 3 daytime blocks training stats, working for Souls, or checking your H-Phone (free). At 0 blocks, pick one demon for your Night Date.' }
 });
 
 /* ===== GAME STORAGE / VARIABLES =====
