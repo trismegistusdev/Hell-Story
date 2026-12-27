@@ -60,7 +60,8 @@ monogatari.settings({
 	'Preload': true,
 
 	// Time interval between autosaves (In Minutes). Default: 0 (Off)
-	'AutoSave': 0,
+	// Set to 1 so a refresh no longer loses progress; js/main.js also autosaves on each new scene.
+	'AutoSave': 1,
 
 	// Enable service workers; Default: true *
 	'ServiceWorkers': true,

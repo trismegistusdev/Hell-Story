@@ -308,6 +308,7 @@ function initGameplayStatsHud(onUiSyncCallbacks = []) {
   window.setInterval(() => {
     refreshGameplayStatsHud();
     syncCustomOverlays();
+    checkLabelAutoSave(); // autosave check (see SAVE / LOAD FIXES + AUTOSAVE)
   }, 1000);
 
   const host = document.getElementById('monogatari');
@@ -327,12 +328,9 @@ function initGameplayStatsHud(onUiSyncCallbacks = []) {
     const mo = new MutationObserver(scheduleUiSync);
     mo.observe(host, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
 
-    host.addEventListener('click', (event) => {
-      if (event.target.closest('[data-screen="load"] [data-component="save-slot"]')) {
-        document.getElementById('hell-story-hphone')?.remove();
-        document.body.classList.remove('hell-story-center-phone-open');
-      }
-    });
+    // The old click handler here removed the phone when a load slot was clicked. It could run
+    // after the load had already finished and wipe the restored phone, so the cleanup now
+    // happens in the didLoadGame hook (restoreHPhoneState) instead.
   }
 }
 
@@ -1419,13 +1417,157 @@ function initDialogTypingAndBlips() {
   };
 }
 
+/* ===== SAVE / LOAD FIXES + AUTOSAVE =====
+ * 1. Saves now remember the open H-Phone (mode + chat bubbles) so loading a save made
+ *    during a phone chat brings the phone back instead of dumping the line in the text box.
+ * 2. Autosave: the engine timer ('AutoSave' in js/options.js) plus a save shortly after each
+ *    new scene label. Autosaves show in the Load screen's autosave row.
+ * 3. A small "Auto Saving" flame flashes bottom right on every autosave (style/main.css).
+ */
+const AUTOSAVE_MIN_GAP_MS = 15000; // shortest time between two autosaves
+let lastAutoSaveLabel = null;
+let lastAutoSaveAt = 0;
+let autoSavePending = false;
+let autoSaveFlameTimer = null;
+
+// Reads the phone that is on screen right now. Returns null when no phone is open.
+function snapshotHPhoneState() {
+  const phone = document.getElementById('hell-story-hphone');
+  if (!phone || !phone.dataset.hphoneMode) {
+    return null;
+  }
+  const chat = phone.querySelector('#hell-story-hphone-live-chat');
+  const caption = phone.querySelector('#hell-story-hphone-live-caption');
+  return {
+    mode: phone.dataset.hphoneMode,
+    messages: chat ? [...chat.children].map((el) => el.dataset.msgKey).filter(Boolean) : [],
+    caption: caption ? caption.textContent : ''
+  };
+}
+
+// Rebuilds the phone from a snapshot (or removes it when the save had no phone open).
+function restoreHPhoneState(snap) {
+  if (typeof removeHPhoneNodes === 'function') {
+    removeHPhoneNodes();
+  }
+  if (!snap || !snap.mode || typeof showHPhoneUI !== 'function') {
+    return;
+  }
+  const sfx = window.playStatAllocationSfx;
+  window.playStatAllocationSfx = null; // no phone-open sound while restoring
+  try {
+    showHPhoneUI(snap.mode).Function.Apply();
+  } finally {
+    window.playStatAllocationSfx = sfx;
+  }
+  const chat = document.getElementById('hell-story-hphone-live-chat');
+  if (chat && Array.isArray(snap.messages)) {
+    for (const key of snap.messages) {
+      const cut = String(key).indexOf('|');
+      if (cut > 0) {
+        pushHPhoneLiveMessage(key.slice(0, cut), key.slice(cut + 1));
+      }
+    }
+  }
+  const caption = document.getElementById('hell-story-hphone-live-caption');
+  if (caption && snap.caption) {
+    caption.textContent = snap.caption;
+  }
+  syncCustomOverlays();
+}
+
+// Autosaves are skipped while a popup or overlay owns the screen, so a save never
+// captures a half-finished state (for example stats still being allocated).
+function canAutoSaveNow() {
+  return Boolean(monogatari.global('playing'))
+    && isGameScreenActive()
+    && !document.querySelector('#stat-allocation-overlay, .hell-story-chaos-overlay, .hell-story-logo-sting');
+}
+
+function showAutoSaveFlame() {
+  let el = document.getElementById('hell-story-autosave');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'hell-story-autosave';
+    el.className = 'hell-story-autosave';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `
+      <svg class="hell-story-autosave__flame" viewBox="0 0 24 32" focusable="false">
+        <path class="hell-story-autosave__flame-outer" d="M12 1c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1-5 3-7 0 3 1 4 2 4 0-5 0-9 2-13z"/>
+        <path class="hell-story-autosave__flame-inner" d="M12 14c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 0 2 1 2 0-2 0-4 1-6z"/>
+      </svg>
+      <span class="hell-story-autosave__text">Auto Saving</span>
+    `;
+    document.body.appendChild(el);
+  }
+  el.classList.add('hell-story-autosave--visible');
+  window.clearTimeout(autoSaveFlameTimer);
+  autoSaveFlameTimer = window.setTimeout(() => {
+    el.classList.remove('hell-story-autosave--visible');
+  }, 1800);
+}
+
+// Saves into the engine's rotating autosave slots (same slots the engine timer uses).
+function runAutoSave() {
+  const slot = monogatari.global('current_auto_save_slot') || 1;
+  monogatari.saveTo('AutoSaveLabel', slot);
+  monogatari.global('current_auto_save_slot', slot >= monogatari.setting('Slots') ? 1 : slot + 1);
+}
+
+// Called from the regular UI sync: queues an autosave when the scene label changes.
+function checkLabelAutoSave() {
+  if (!monogatari.global('playing')) {
+    lastAutoSaveLabel = null;
+    autoSavePending = false;
+    return;
+  }
+  const label = monogatari.state('label');
+  if (label !== lastAutoSaveLabel) {
+    lastAutoSaveLabel = label;
+    autoSavePending = true;
+  }
+  if (autoSavePending && canAutoSaveNow() && Date.now() - lastAutoSaveAt >= AUTOSAVE_MIN_GAP_MS) {
+    runAutoSave();
+  }
+}
+
+function initSaveLoadFixes() {
+  const origSaveTo = monogatari.saveTo;
+  monogatari.saveTo = function(prefix = 'SaveLabel', ...rest) {
+    const isAuto = prefix === 'AutoSaveLabel';
+    if (isAuto && !canAutoSaveNow()) {
+      return Promise.resolve();
+    }
+    // Store the open phone with the save so loading can rebuild it.
+    const storage = monogatari.storage();
+    storage._hphoneSave = snapshotHPhoneState();
+    monogatari.storage(storage);
+
+    const result = origSaveTo.call(this, prefix, ...rest);
+    if (isAuto) {
+      lastAutoSaveAt = Date.now();
+      autoSavePending = false;
+      showAutoSaveFlame();
+    }
+    return result;
+  };
+
+  monogatari.on('didLoadGame', () => {
+    restoreHPhoneState(monogatari.storage()._hphoneSave);
+    // The game we just loaded is already saved; do not autosave it again right away.
+    lastAutoSaveLabel = monogatari.state('label');
+    autoSavePending = false;
+  });
+}
+
 // This runs once the page is ready and starts the Monogatari engine.
 $_ready(() => {
   monogatari.init('#monogatari').then(() => {
     console.log('Monogatari initialized');
     const refreshSpeakingSprite = initSpeakingSpriteBounce();
     const stopBlipsIfNotInGame = initDialogTypingAndBlips();
-    initGameplayStatsHud([refreshSpeakingSprite, stopBlipsIfNotInGame]);
+    initSaveLoadFixes(); // phone restore on load + autosave hooks
+    initGameplayStatsHud([refreshSpeakingSprite, stopBlipsIfNotInGame, checkLabelAutoSave]);
     const statSfxEngine = createStatUiSfxEngine();
     window.playStatAllocationSfx = (eventType, detail) => statSfxEngine.play(eventType, detail);
     initGlobalMenuSfx(statSfxEngine);

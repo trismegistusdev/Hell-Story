@@ -3254,3 +3254,317 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 		font-size: 0.64rem;
 	}
 }
+
+/* ===== AUTOSAVE FLAME =====
+ * Small "Auto Saving" indicator, bottom right. js/main.js (showAutoSaveFlame) adds
+ * .hell-story-autosave--visible for about two seconds on every autosave.
+ * Pure CSS + inline SVG, no image file. Never catches clicks.
+ */
+.hell-story-autosave {
+	position: fixed;
+	right: 0.75rem;
+	bottom: 0.45rem;
+	z-index: 30;
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.2rem 0.65rem 0.2rem 0.45rem;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 48, 58, 0.44);
+	background: linear-gradient(180deg, rgba(22, 6, 8, 0.94), rgba(6, 5, 7, 0.96));
+	box-shadow: 0 0 1rem rgba(255, 28, 36, 0.25), 0 0.35rem 1rem rgba(0, 0, 0, 0.78);
+	font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+	font-size: 0.66rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #ff9499;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(0.35rem);
+	transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hell-story-autosave--visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.hell-story-autosave__flame {
+	width: 1rem;
+	height: 1.35rem;
+	overflow: visible;
+	transform-origin: 50% 100%;
+	filter: drop-shadow(0 0 0.3rem rgba(255, 48, 58, 0.9));
+	animation: hell-story-autosave-burn 0.55s ease-in-out infinite alternate;
+}
+
+.hell-story-autosave__flame-outer {
+	fill: #e01a24;
+}
+
+.hell-story-autosave__flame-inner {
+	fill: #ffb347;
+	transform-origin: 50% 100%;
+	animation: hell-story-autosave-core 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes hell-story-autosave-burn {
+	0% { transform: scale(1, 0.92) skewX(-4deg); }
+	50% { transform: scale(0.94, 1.06) skewX(3deg); }
+	100% { transform: scale(1.04, 0.98) skewX(-2deg); }
+}
+
+@keyframes hell-story-autosave-core {
+	0% { transform: scale(0.9, 0.85); opacity: 0.85; }
+	100% { transform: scale(1.05, 1.1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hell-story-autosave__flame,
+	.hell-story-autosave__flame-inner {
+		animation: none;
+	}
+}
+
+/* ===== SMALL SCREEN FIXES (2026-12-25 playtest) =====
+ * Added at the end so they win over the older mobile blocks above. Desktop is not touched.
+ * 1) portrait phones (e.g. 412x915)   2) short landscape phones (e.g. 915x412, 667x320)
+ */
+
+/* The idle-bounce animation above pins the logo at "auto 100%" / -9rem on every screen size,
+ * which crops it on phones. These two do the same bounce at a size that fits. */
+@keyframes hell-story-logo-idle-bounce-portrait {
+	0%,
+	100% {
+		background-position: 50% 12%;
+		background-size: 96% auto;
+	}
+
+	50% {
+		background-position: 50% 12%;
+		background-size: 100% auto;
+	}
+}
+
+@keyframes hell-story-logo-idle-bounce-short {
+	0%,
+	100% {
+		background-position: 50% 0.2rem;
+		background-size: auto 66%;
+	}
+
+	50% {
+		background-position: 50% 0.2rem;
+		background-size: auto 69%;
+	}
+}
+
+/* ----- 1) Portrait phones ----- */
+@media screen and (max-width: 48em) and (orientation: portrait) {
+	/* Title: whole logo visible, not cropped at the sides */
+	#monogatari:has([data-screen="main"].active) {
+		background-position: 50% 12%;
+		background-size: 96% auto;
+		animation-name: hell-story-logo-idle-bounce-portrait;
+	}
+
+	/* Quick menu: one short row at the very bottom instead of a full-height pill */
+	[data-component="quick-menu"] {
+		top: auto !important;
+		bottom: 0.2rem !important;
+		height: auto !important;
+		max-height: 2.2rem !important;
+		width: auto !important;
+		max-width: calc(100vw - 0.6rem) !important;
+		display: flex !important;
+		flex-wrap: nowrap !important;
+		align-items: center;
+		justify-content: center;
+		gap: 0.1rem !important;
+		border-radius: 999px;
+		/* left-aligned so the "Auto Saving" flame has the bottom-right corner to itself */
+		left: 0.3rem !important;
+		transform: none !important;
+	}
+
+	.hell-story-autosave {
+		right: 0.35rem;
+		bottom: 0.4rem;
+		font-size: 0.5rem;
+	}
+
+	[data-component="quick-menu"] button {
+		min-height: 1.7rem !important;
+		margin: 0 !important;
+		flex: 0 0 auto;
+	}
+
+	/* Text box sits just above the quick menu row */
+	#monogatari > visual-novel > game-screen > text-box,
+	[data-component="text-box"] {
+		bottom: 2.5rem !important;
+	}
+
+	/* Choices: two per row, above the text box, scroll if the list is long */
+	[data-component="choice-container"]:not(.hell-story-hphone-device) {
+		top: auto !important;
+		bottom: 14.4rem !important;
+		max-height: calc(100dvh - 15rem) !important;
+		overflow-y: auto !important;
+	}
+
+	[data-component="choice-container"]:not(.hell-story-hphone-device) [data-content="wrapper"] {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	/* H-Phone home / Hell-Mazon: above the text box too */
+	[data-component="choice-container"].hell-story-hphone-device {
+		bottom: 14.4rem !important;
+		height: min(26rem, calc(100dvh - 15rem)) !important;
+	}
+
+	/* Status box: smaller so it leaves room for the characters; it sits above text and choices */
+	#gameplay-stats-hud {
+		scale: 0.72;
+		transform-origin: top right;
+	}
+}
+
+/* ----- 2) Short landscape phones ----- */
+@media screen and (max-height: 30em) and (orientation: landscape) {
+	/* Title: logo fits above the menu buttons */
+	#monogatari:has([data-screen="main"].active) {
+		background-position: 50% 0.2rem;
+		background-size: auto 66%;
+		animation-name: hell-story-logo-idle-bounce-short;
+	}
+
+	[data-screen="main"] main-menu {
+		bottom: 0.6rem !important;
+	}
+
+	/* Status box: smaller, in its own column on the right */
+	#gameplay-stats-hud {
+		top: 0.3rem !important;
+		right: 0.3rem !important;
+		scale: 0.62;
+		transform-origin: top right;
+	}
+
+	/* Quick menu: one short row at the bottom, left of the status column */
+	[data-component="quick-menu"] {
+		top: auto !important;
+		bottom: 0.1rem !important;
+		left: calc((100vw - 7.6rem) / 2) !important;
+		height: auto !important;
+		max-height: 1.7rem !important;
+		width: auto !important;
+		max-width: calc(100vw - 8.2rem) !important;
+		display: flex !important;
+		flex-wrap: nowrap !important;
+		align-items: center;
+		justify-content: center;
+		gap: 0.1rem !important;
+		padding: 0.05rem 0.3rem !important;
+		transform: translateX(-50%) !important;
+		scale: 1 !important;
+		border-radius: 999px;
+	}
+
+	[data-component="quick-menu"] button {
+		min-height: 1.4rem !important;
+		margin: 0 !important;
+		padding: 0.1rem 0.3rem !important;
+		font-size: 0.56rem !important;
+		flex: 0 0 auto;
+	}
+
+	/* Text box: shorter, smaller type, stops before the status column */
+	#monogatari > visual-novel > game-screen > text-box,
+	[data-component="text-box"] {
+		left: 0.4rem !important;
+		right: 7.6rem !important;
+		width: auto !important;
+		bottom: 1.95rem !important;
+		min-height: 4.6rem !important;
+		max-height: 40dvh !important;
+		transform: none !important;
+	}
+
+	text-box [data-content="name"],
+	[data-ui="who"] {
+		font-size: 1.05rem !important;
+	}
+
+	text-box [data-content="name"] {
+		padding: 0.15rem 0.8rem 0 !important;
+	}
+
+	text-box [data-content="text"],
+	text-box [data-content="dialog"],
+	text-box [data-ui="say"],
+	text-box p {
+		font-size: 1rem !important;
+		line-height: 1.25 !important;
+	}
+
+	/* Choices: fill the space above the text box, left of the status column, scroll if long */
+	[data-component="choice-container"]:not(.hell-story-hphone-device) {
+		top: auto !important;
+		bottom: 7rem !important;
+		left: 0.4rem !important;
+		right: 7.6rem !important;
+		width: auto !important;
+		max-width: none !important;
+		max-height: calc(100dvh - 7.3rem) !important;
+		transform: none !important;
+		padding: 0.25rem !important;
+		overflow-y: auto !important;
+	}
+
+	[data-component="choice-container"]:not(.hell-story-hphone-device) [data-content="wrapper"] {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.3rem !important;
+	}
+
+	[data-component="choice-container"]:not(.hell-story-hphone-device) button {
+		padding: 0.35rem 0.4rem !important;
+		font-size: 0.62rem !important;
+		line-height: 1.2;
+		white-space: normal;
+	}
+
+	/* H-Phone home / Hell-Mazon: whole device on screen, left of the status column; the app
+	 * list scrolls inside the phone when it is taller than the screen */
+	[data-component="choice-container"].hell-story-hphone-device {
+		top: 0.3rem !important;
+		bottom: 1.95rem !important;
+		left: calc((100vw - 7.6rem) / 2) !important;
+		height: auto !important;
+		width: min(30rem, calc(100vw - 9rem)) !important;
+		max-width: min(30rem, calc(100vw - 9rem)) !important;
+		flex-direction: column !important;
+		flex-wrap: nowrap !important;
+	}
+
+	/* wider phone, so the four apps sit in one row and the shop shows two items per row */
+	[data-component="choice-container"].hell-story-hphone-device:not(.hell-story-hphone-device--shop) [data-content="wrapper"] {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	}
+
+	[data-component="choice-container"].hell-story-hphone-device--shop [data-content="wrapper"] {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	/* Centered chat phone: same slot */
+	.hell-story-hphone.hell-story-hphone--center {
+		left: calc((100vw - 7.6rem) / 2) !important;
+		bottom: 1.95rem !important;
+	}
+
+	.hell-story-hphone.hell-story-hphone--center .hell-story-hphone__bezel {
+		height: calc(100dvh - 2.4rem) !important;
+	}
+}

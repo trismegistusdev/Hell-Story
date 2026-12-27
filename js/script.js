@@ -236,6 +236,8 @@ function showChaosEffect(type, duration = 1300) {
     return {
         Function: {
             Apply: function() {
+                // Block keyboard/skip advance until this finishes (the engine unblocks when the Promise resolves).
+                monogatari.global('block', true);
                 return new Promise((resolve) => {
                     const oldOverlay = document.querySelector('.hell-story-chaos-overlay');
 
@@ -273,6 +275,8 @@ function showHellStoryLogoSting(duration = 2600) {
     return {
         Function: {
             Apply: function() {
+                // Block keyboard/skip advance until this finishes (the engine unblocks when the Promise resolves).
+                monogatari.global('block', true);
                 return new Promise((resolve) => {
                     document.querySelector('.hell-story-logo-sting')?.remove();
 
@@ -414,6 +418,7 @@ function showHPhoneUI(mode = 'home') {
 
                 const phone = document.createElement('aside');
                 phone.id = 'hell-story-hphone';
+                phone.dataset.hphoneMode = mode; // read by js/main.js so saves can restore the phone
 
                 const playerName = escapeHtml((storage.player && storage.player.name) ? storage.player.name : 'Soul');
                 const activeBuffText = storage.activeItemName ? ` | Buff: ${escapeHtml(storage.activeItemName)}` : '';
@@ -721,6 +726,8 @@ function showStatAllocation() {
     return {
         Function: {
             Apply: function() {
+                // Block keyboard/skip advance while the stat popup is open (the engine unblocks when the Promise resolves).
+                monogatari.global('block', true);
                 return new Promise((resolve) => {
                     document.getElementById('stat-allocation-overlay')?.remove();
 
@@ -861,7 +868,8 @@ monogatari.script({
         'play music office with loop',
         'The fluorescent lights buzz like trapped insects above a maze of beige cubicles.',
         'Your monitor displays a spreadsheet so dense it seems less like data and more like a curse.',
-        { Input: { Text: 'What is your name?', Validation: input => input.trim().length > 0, Save: input => { const storage = monogatari.storage(); storage.player.name = input.trim(); monogatari.storage(storage); return true; }}},
+        // Warning text shows when the name is left blank (without it the engine threw a JS error).
+        { Input: { Text: 'What is your name?', Warning: 'Please enter a name to continue.', Validation: input => input.trim().length > 0, Save: input => { const storage = monogatari.storage(); storage.player.name = input.trim(); monogatari.storage(storage); return true; }}},
         'jump PronounPicker'
     ],
 

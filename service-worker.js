@@ -5,7 +5,8 @@ const name = 'HellStory';
 
 // The version of the cache, changing this will force everything to be cached
 // again.
-const version = '0.1.4';
+// 0.1.5: bumped 2026-12-25 so players get the bug-fix files instead of the cached old ones
+const version = '0.1.5';
 
 const files = [
 
