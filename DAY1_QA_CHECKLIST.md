@@ -38,7 +38,7 @@ When replacing art/audio, update only the filename on the right side of the asse
 - **Music keys**: confirm every playable `play music key` has a matching key in `monogatari.assets('music', {...})`.
 - **SFX keys**: add sound keys only after files exist in `assets/sounds`.
 - **Character sprites**: confirm all filenames in `monogatari.characters({...})` exist in `assets/characters`.
-- **Logo image**: confirm `assets/images/hellstorylogo.jpg` is final or intentionally placeholder.
+- **Logo image**: confirm `assets/images/hellstorylogo.png` is final or intentionally placeholder.
 
 ## Mobile checks
 

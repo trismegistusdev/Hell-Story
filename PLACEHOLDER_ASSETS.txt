@@ -105,7 +105,7 @@ MOLLY (key: m) — Normal: assets/characters/molly.png
 ================================================================================
 3. OTHER VISUAL / AUDIO ITEMS TO TRACK
 ================================================================================
-- Title / Logo Sting: assets/images/hellstorylogo.jpg (check if final or placeholder)
+- Title / Logo Sting: assets/images/hellstorylogo.png (check if final or placeholder)
 - Hell Socials Phone Feed Slot: .hell-story-hphone__socials-canvas in js/script.js (blank image slot in HPhoneSocials ready for final feed artwork)
 - Music: only title.mp3, menu.mp3, office.mp3, traffic.mp3 exist in assets/music/
   (hellAmbient, dayFreeTime, nightText, and all 5 date* keys currently reuse those 4 files).

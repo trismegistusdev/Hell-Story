@@ -5,8 +5,8 @@ const name = 'HellStory';
 
 // The version of the cache, changing this will force everything to be cached
 // again.
-// 0.1.5: bumped 2026-12-25 so players get the bug-fix files instead of the cached old ones
-const version = '0.1.5';
+// 0.1.9: bumped so players get full-height visuals stage with zero dialogue-box gap
+const version = '0.1.9';
 
 const files = [
 
@@ -33,7 +33,9 @@ const files = [
 	'js/main.js',
 
 	// Active Images, Scenes & Characters
-	'assets/images/hellstorylogo.jpg',
+	'assets/images/hellstorylogo.png',
+	'assets/images/hell_flames_back.svg',
+	'assets/images/hell_flames_front.svg',
 	'assets/scenes/office.jpg',
 	'assets/scenes/traffic.jpg',
 	'assets/characters/lily.png',

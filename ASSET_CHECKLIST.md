@@ -69,7 +69,7 @@ Suggested future keys:
 
 ## Logo/title
 
-- **Home/cinematic logo image**: `assets/images/hellstorylogo.jpg`
+- **Home/cinematic logo image**: `assets/images/hellstorylogo.png`
 - **Hell landing placeholder duplicate**: `assets/images/hell_landing_bg_placeholder.jpg`
 
 ## Recommended asset sizes

@@ -119,42 +119,78 @@ body {
 
 .hell-story-hphone {
 	position: fixed;
-	right: 2rem;
-	bottom: 5.5rem;
+	right: clamp(2.8rem, 4vw, 4.4rem);
+	bottom: clamp(1rem, 2.2vh, 1.75rem);
 	z-index: 20;
 	pointer-events: auto;
-
-
+	transform-origin: 50% 100%;
 	animation: hell-story-hphone-enter 360ms ease-out both;
 }
 
+.hell-story-hphone.hell-story-hphone--received {
+	pointer-events: none;
+}
+
 .hell-story-hphone__bezel {
-	width: 14rem;
-	height: 25rem;
-	padding: 0.85rem 0.7rem 1rem;
-	border-radius: 2rem;
+	position: relative;
+	width: clamp(16rem, 18.5vw, 19.5rem);
+	height: min(27.5rem, calc(100dvh - 5.5rem));
+	padding: 0.72rem 0.65rem 0.65rem;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	overflow: visible;
+	border-radius: 2.15rem;
 	background:
 		linear-gradient(145deg, rgba(255, 255, 255, 0.16), transparent 22%),
 		linear-gradient(160deg, #0b0b0f, #260707 56%, #060609);
-	border: 0.14rem solid rgba(255, 72, 72, 0.75);
+	border: 2px solid rgba(255, 72, 72, 0.85);
 	box-shadow:
-		inset 0 0 0.8rem rgba(255, 255, 255, 0.08),
-		inset 0 0 1.5rem rgba(255, 0, 0, 0.2),
-		0 0 1.2rem rgba(255, 26, 26, 0.28);
+		inset 0 0 0.85rem rgba(255, 255, 255, 0.08),
+		inset 0 0 1.4rem rgba(255, 28, 36, 0.22),
+		0 0 1.8rem rgba(255, 32, 42, 0.38),
+		0 1.4rem 3rem rgba(0, 0, 0, 0.86);
+}
+
+.hell-story-hphone__horns {
+	position: absolute;
+	left: 0;
+	top: -2.4rem;
+	width: 100%;
+	height: 3.1rem;
+	pointer-events: none;
+	z-index: -1;
+	filter: drop-shadow(0 -0.25rem 0.65rem rgba(255, 36, 46, 0.48));
+}
+
+.hell-story-hphone__tail {
+	position: absolute;
+	right: -3.45rem;
+	bottom: 1.2rem;
+	width: 4.2rem;
+	height: 4.6rem;
+	pointer-events: none;
+	z-index: -1;
+	filter: drop-shadow(0 0 0.6rem rgba(255, 36, 46, 0.45));
 }
 
 .hell-story-hphone__speaker {
-	width: 3.2rem;
-	height: 0.32rem;
-	margin: 0 auto 0.65rem;
+	flex: 0 0 auto;
+	width: 3.6rem;
+	height: 0.34rem;
+	margin: 0 auto 0.6rem;
 	border-radius: 999px;
 	background: rgba(255, 255, 255, 0.25);
 }
 
 .hell-story-hphone__screen {
-	height: 20.8rem;
-	padding: 0.55rem;
-	border-radius: 1.35rem;
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: 0.72rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	border-radius: 1.45rem;
 	color: #ffe9e9;
 	background:
 		radial-gradient(circle at 50% 20%, rgba(255, 54, 54, 0.42), transparent 34%),
@@ -164,18 +200,19 @@ body {
 }
 
 .hell-story-hphone__status {
+	flex: 0 0 auto;
 	display: flex;
 	justify-content: space-between;
-	font-size: 0.58rem;
+	font-size: 0.7rem;
 	font-weight: 700;
 	letter-spacing: 0.08em;
-	color: rgba(255, 220, 220, 0.76);
+	color: rgba(255, 220, 220, 0.78);
 }
 
 .hell-story-hphone__sigil {
 	flex: 0 0 auto;
-	width: 1.9rem;
-	height: 1.9rem;
+	width: 2.25rem;
+	height: 2.25rem;
 	margin: 0;
 	border-radius: 50%;
 	border: 0.12rem solid rgba(255, 55, 55, 0.8);
@@ -188,25 +225,26 @@ body {
 
 .hell-story-hphone h2 {
 	margin: 0;
-	font-size: 0.9rem;
-	letter-spacing: 0.15em;
+	font-size: 1.15rem;
+	letter-spacing: 0.14em;
 	color: #ff4545;
 	text-shadow: 0 0 0.75rem rgba(255, 0, 0, 0.7);
 }
 
 .hell-story-hphone__subtitle {
-	margin: 0.18rem 0 0;
-	font-size: 0.48rem;
+	margin: 0.16rem 0 0;
+	font-size: 0.66rem;
 	font-weight: 800;
-	letter-spacing: 0.1em;
-	color: rgba(255, 235, 235, 0.78);
+	letter-spacing: 0.09em;
+	color: rgba(255, 235, 235, 0.8);
 }
 
 .hell-story-hphone__body {
-	margin: 0.45rem 0;
-	padding: 0.45rem;
-	border-radius: 0.55rem;
-	font-size: 0.52rem;
+	flex: 0 0 auto;
+	margin: 0.15rem 0;
+	padding: 0.5rem 0.6rem;
+	border-radius: 0.65rem;
+	font-size: 0.76rem;
 	line-height: 1.35;
 	color: #ffe0e0;
 	background: rgba(0, 0, 0, 0.34);
@@ -214,16 +252,18 @@ body {
 }
 
 .hell-story-hphone__header {
+	flex: 0 0 auto;
 	display: flex;
-	gap: 0.45rem;
+	gap: 0.55rem;
 	align-items: center;
 }
 
 .hell-story-hphone__text-ui {
+	flex: 1 1 auto;
+	min-height: 0;
 	display: grid;
-	grid-template-columns: 4.7rem 1fr;
-	gap: 0.35rem;
-	height: 11.9rem;
+	grid-template-columns: 6.2rem 1fr;
+	gap: 0.45rem;
 }
 
 .hell-story-hphone__threads,
@@ -236,21 +276,22 @@ body {
 }
 
 .hell-story-hphone__threads {
-	padding: 0.28rem;
+	padding: 0.35rem;
+	overflow-y: auto;
 }
 
 .hell-story-hphone__thread {
 	display: grid;
-	grid-template-columns: 1.15rem 1fr;
-	gap: 0.28rem;
+	grid-template-columns: 1.45rem 1fr;
+	gap: 0.35rem;
 	align-items: center;
-	padding: 0.28rem;
-	border-radius: 0.45rem;
-	color: rgba(255, 235, 235, 0.72);
+	padding: 0.35rem;
+	border-radius: 0.5rem;
+	color: rgba(255, 235, 235, 0.76);
 }
 
 .hell-story-hphone__thread+.hell-story-hphone__thread {
-	margin-top: 0.22rem;
+	margin-top: 0.26rem;
 }
 
 .hell-story-hphone__thread--active {
@@ -261,11 +302,11 @@ body {
 
 .hell-story-hphone__avatar {
 	display: grid;
-	width: 1.15rem;
-	height: 1.15rem;
+	width: 1.45rem;
+	height: 1.45rem;
 	place-items: center;
 	border-radius: 50%;
-	font-size: 0.45rem;
+	font-size: 0.64rem;
 	font-weight: 900;
 	color: #fff4f4;
 	background: linear-gradient(180deg, #d32332, #52070c);
@@ -280,29 +321,30 @@ body {
 }
 
 .hell-story-hphone__thread strong {
-	font-size: 0.46rem;
+	font-size: 0.68rem;
 }
 
 .hell-story-hphone__thread span {
 	margin-top: 0.1rem;
-	font-size: 0.36rem;
-	color: rgba(255, 225, 225, 0.68);
+	font-size: 0.56rem;
+	color: rgba(255, 225, 225, 0.72);
 }
 
 .hell-story-hphone__chat {
 	display: flex;
 	flex-direction: column;
-	gap: 0.32rem;
-	padding: 0.35rem;
+	gap: 0.38rem;
+	padding: 0.45rem;
 	justify-content: flex-end;
+	overflow-y: auto;
 }
 
 .hell-story-hphone__bubble {
-	max-width: 82%;
-	padding: 0.34rem 0.42rem;
-	border-radius: 0.52rem;
-	font-size: 0.44rem;
-	line-height: 1.25;
+	max-width: 86%;
+	padding: 0.44rem 0.58rem;
+	border-radius: 0.65rem;
+	font-size: 0.8rem;
+	line-height: 1.3;
 	box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.25);
 }
 
@@ -321,26 +363,28 @@ body {
 }
 
 .hell-story-hphone__home {
-	width: 2.5rem;
+	flex: 0 0 auto;
+	width: 3rem;
 	height: 0.28rem;
-	margin: 0.7rem auto 0;
+	margin: 0.65rem auto 0;
 	border-radius: 999px;
 	background: rgba(255, 255, 255, 0.24);
 }
 
 .hell-story-hphone__apps {
+	flex: 0 0 auto;
 	display: grid;
 	grid-template-columns: repeat(5, 1fr);
-	gap: 0.25rem;
-	margin-top: 0.45rem;
+	gap: 0.28rem;
+	margin-top: 0.25rem;
 }
 
 .hell-story-hphone__app {
 	min-width: 0;
-	padding: 0.32rem 0.12rem;
+	padding: 0.42rem 0.12rem;
 	border: 1px solid rgba(255, 75, 75, 0.42);
-	border-radius: 0.45rem;
-	font-size: 0.42rem;
+	border-radius: 0.5rem;
+	font-size: 0.64rem;
 	font-weight: 800;
 	color: #fff1f1;
 	background: linear-gradient(180deg, rgba(132, 12, 20, 0.88), rgba(34, 0, 4, 0.92));
@@ -488,9 +532,16 @@ button:hover {
 }
 
 #monogatari:has([data-screen="main"].active) {
-	background-image: url("../assets/images/hellstorylogo.jpg");
-	background-repeat: no-repeat;
-	background-position: 50% -9rem;
+	background-color: #050203;
+	background-image:
+		url("../assets/images/hellstorylogo.png"),
+		radial-gradient(ellipse at 50% 42%, rgba(5, 2, 3, 0.56) 14%, rgba(5, 2, 3, 0.22) 42%, transparent 66%),
+		url("../assets/images/hell_flames_front.svg"),
+		url("../assets/images/hell_flames_back.svg"),
+		radial-gradient(ellipse at 50% 96%, rgba(125, 42, 18, 0.26), rgba(55, 8, 10, 0.14) 48%, transparent 74%);
+	background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+	background-position: 50% -9rem, 50% 42%, 50% 100%, 48% 100%, 50% 100%;
+	background-size: auto 100%, 100% 100%, 102% 52%, 104% 62%, 100% 100%;
 	animation: hell-story-logo-idle-bounce 4s ease-in-out infinite;
 }
 
@@ -504,13 +555,13 @@ button:hover {
 
 	0%,
 	100% {
-		background-position: 50% -9rem;
-		background-size: auto 100%;
+		background-position: 50% -9rem, 50% 42%, 50% 100%, 48% 100%, 50% 100%;
+		background-size: auto 100%, 100% 100%, 102% 52%, 104% 62%, 100% 100%;
 	}
 
 	50% {
-		background-position: 50% -9rem;
-		background-size: auto 105%;
+		background-position: 50% -9rem, 50% 42%, 48% 100%, 52% 100%, 50% 100%;
+		background-size: auto 104%, 100% 100%, 106% 57%, 108% 67%, 100% 100%;
 	}
 }
 
@@ -521,34 +572,36 @@ button:hover {
 **/
 
 /* Slots Style */
-[data-component="save-slot"] figure {
-	background: linear-gradient(180deg, rgba(28, 7, 8, 0.94), rgba(7, 7, 7, 0.96));
-	border: 1px solid var(--hell-ui-border);
-	border-radius: 0.9rem;
-	box-shadow: var(--hell-ui-glow);
-	color: var(--hell-ui-cream);
-	overflow: hidden;
+[data-component="save-slot"] {
+	background: linear-gradient(180deg, rgba(28, 7, 9, 0.96), rgba(8, 6, 9, 0.98)) !important;
+	border: 1.5px solid var(--hell-ui-border) !important;
+	border-radius: 1rem !important;
+	box-shadow: var(--hell-ui-glow) !important;
+	color: var(--hell-ui-cream) !important;
+	overflow: hidden !important;
 }
 
 /* Slot's Image Style */
+[data-component="save-slot"] [data-content="background"],
 [data-component="save-slot"] img {
-	filter: saturate(0.85) contrast(1.08);
-	border-bottom: 1px solid rgba(255, 48, 58, 0.28);
+	filter: saturate(0.92) contrast(1.06);
+	border: 0 !important;
+	border-bottom: 1px solid rgba(255, 48, 58, 0.32) !important;
 }
 
 /* Slots Title Style */
 [data-component="save-slot"] figcaption {
-	color: var(--hell-ui-cream);
-	background: rgba(0, 0, 0, 0.48);
-	text-shadow: 0 0 0.45rem rgba(255, 32, 42, 0.55);
+	color: var(--hell-ui-cream) !important;
+	background: rgba(8, 6, 9, 0.88);
+	text-shadow: 0 0 0.45rem rgba(255, 32, 42, 0.4);
 }
 
 /* Slots Delete Button Style */
-[data-component="save-slot"] button {
+[data-component="save-slot"] [data-delete] {
 	color: #fff;
-	background: linear-gradient(180deg, var(--hell-ui-red), var(--hell-ui-red-dark));
-	border: 1px solid var(--hell-ui-red-hot);
-	border-radius: 0.45rem;
+	background: linear-gradient(180deg, rgba(48, 9, 13, 0.92), rgba(14, 5, 7, 0.96)) !important;
+	border: 1px solid rgba(255, 72, 78, 0.72) !important;
+	border-radius: 999px !important;
 }
 
 /**
@@ -626,6 +679,16 @@ button:hover {
 	pointer-events: none !important;
 }
 
+/* Close the gap between the stage (`[data-content="visuals"]`, default 73% height) and the dialogue box,
+   while keeping characters anchored flush with the top edge of `text-box`. */
+#monogatari > visual-novel > game-screen > [data-content="visuals"] {
+	height: 100% !important;
+}
+
+#monogatari > visual-novel > game-screen > div > img[data-character] {
+	bottom: 12.85rem;
+}
+
 /* ===== STORY SPRITE POSITIONS =====
  * These are custom positions used by js/script.js.
  *
@@ -640,7 +703,7 @@ button:hover {
 [data-screen="game"] [data-character].introCenter,
 [data-screen="game"] [data-character].introRight,
 [data-screen="game"] [data-character].introFarRight {
-	bottom: 155px;
+	bottom: 12.85rem;
 	max-height: 47vh;
 	left: 50%;
 	right: auto;
@@ -668,7 +731,7 @@ button:hover {
 }
 
 [data-screen="game"] [data-character].bigLeft {
-	bottom: 12.2rem;
+	bottom: 12.85rem;
 	left: 50%;
 	right: auto;
 	max-height: 62vh;
@@ -1016,6 +1079,21 @@ button:hover {
 	content: "PEW PEW PANIC";
 }
 
+.hell-chaos-svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.hell-chaos-svg--banana {
+	filter: drop-shadow(0 0 0.85rem rgba(255, 214, 70, 0.78));
+}
+
+.hell-chaos-svg--human {
+	filter: drop-shadow(0 0 0.95rem rgba(255, 48, 58, 0.82));
+}
+
 .hell-story-chaos--banana .hell-story-chaos__road {
 	display: none;
 }
@@ -1025,25 +1103,33 @@ button:hover {
 }
 
 .hell-story-chaos--banana .hell-story-chaos__main {
-	left: 45%;
-	bottom: 28%;
-	width: 5rem;
-	height: 2.6rem;
-	border-radius: 50% 0 50% 20%;
-	background: #ffd166;
-	box-shadow: 0 0 0.8rem rgba(255, 209, 102, 0.85);
-	animation: hell-chaos-banana 1.1s ease-out forwards;
+	left: 44%;
+	bottom: 27%;
+	width: 6.4rem;
+	height: 4.4rem;
+	background: transparent;
+	border-radius: 0;
+	box-shadow: none;
+	animation: hell-chaos-banana 1.15s ease-out forwards;
 }
 
 .hell-story-chaos--banana .hell-story-chaos__fx {
 	left: 50%;
-	bottom: 35%;
-	width: 3rem;
-	height: 7rem;
-	border-radius: 2rem 2rem 0.4rem 0.4rem;
-	background: #050505;
-	transform-origin: bottom center;
-	animation: hell-chaos-slip 1.1s ease-out forwards;
+	bottom: 30%;
+	width: 8.5rem;
+	height: 10rem;
+	background: transparent;
+	border-radius: 0;
+	transform-origin: center 78%;
+	animation: hell-chaos-slip 1.15s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
+}
+
+.hell-story-chaos--banana .hell-chaos-svg--human g {
+	stroke: rgba(255, 232, 226, 0.82);
+}
+
+.hell-story-chaos--banana .hell-chaos-svg--human {
+	filter: drop-shadow(0 0 0.75rem rgba(255, 209, 102, 0.45));
 }
 
 .hell-story-chaos--banana .hell-story-chaos__caption::before {
@@ -1061,12 +1147,12 @@ button:hover {
 
 .hell-story-chaos--falling .hell-story-chaos__main {
 	left: 50%;
-	top: -8rem;
-	width: 3rem;
-	height: 7rem;
-	border-radius: 2rem 2rem 0.5rem 0.5rem;
-	background: #020202;
-	box-shadow: 0 0 1rem rgba(255, 48, 58, 0.8);
+	top: -11rem;
+	width: 8.5rem;
+	height: 10rem;
+	background: transparent;
+	border-radius: 0;
+	box-shadow: none;
 	animation: hell-chaos-fall 1.6s ease-in forwards;
 }
 
@@ -1133,25 +1219,48 @@ button:hover {
 }
 
 @keyframes hell-chaos-banana {
-	to {
-		transform: rotate(720deg) translateX(5rem);
+	0% {
+		transform: translate(0, 0) rotate(-8deg) scale(1);
+	}
+
+	28% {
+		transform: translate(-1.2rem, -1.6rem) rotate(140deg) scale(1.06);
+	}
+
+	100% {
+		transform: translate(-8rem, 1.5rem) rotate(680deg) scale(0.88);
+		opacity: 0.7;
 	}
 }
 
 @keyframes hell-chaos-slip {
-	35% {
-		transform: rotate(0deg);
+	0% {
+		transform: translateX(-50%) rotate(0deg);
+	}
+
+	25% {
+		transform: translate(-38%, -2.8rem) rotate(-28deg);
+	}
+
+	65% {
+		transform: translate(-10%, -1.2rem) rotate(68deg);
 	}
 
 	100% {
-		transform: rotate(92deg) translateX(4rem);
+		transform: translate(22%, 2.4rem) rotate(102deg);
+		opacity: 0.88;
 	}
 }
 
 @keyframes hell-chaos-fall {
-	to {
+	0% {
+		top: -11rem;
+		transform: translateX(-50%) rotate(-18deg) scale(1.08);
+	}
+
+	100% {
 		top: 84%;
-		transform: translateX(-50%) rotate(380deg);
+		transform: translateX(-50%) rotate(385deg) scale(0.76);
 	}
 }
 
@@ -1388,13 +1497,6 @@ button:hover {
 		padding-top: 0.22rem;
 	}
 
-	.hell-story-hphone {
-		right: 0.35rem;
-		bottom: 4.1rem;
-		transform-origin: bottom right;
-		scale: 0.58;
-	}
-
 	.hell-story-stat-overlay {
 		align-items: center;
 		padding: 0.55rem;
@@ -1460,17 +1562,21 @@ button:hover {
 		font-size: 0.72rem;
 	}
 
+	#monogatari > visual-novel > game-screen > div > img[data-character] {
+		bottom: 9.35rem;
+	}
+
 	[data-screen="game"] [data-character].introFarLeft,
 	[data-screen="game"] [data-character].introLeft,
 	[data-screen="game"] [data-character].introCenter,
 	[data-screen="game"] [data-character].introRight,
 	[data-screen="game"] [data-character].introFarRight {
-		bottom: 118px;
+		bottom: 9.35rem;
 		max-height: 34vh;
 	}
 
 	[data-screen="game"] [data-character].bigLeft {
-		bottom: 6rem;
+		bottom: 9.35rem;
 		left: 50%;
 		right: auto;
 		max-height: 46vh;
@@ -1482,12 +1588,6 @@ button:hover {
 	[data-component="choice-container"] button {
 		max-width: calc(100vw - 1.2rem);
 		width: calc(100vw - 1.2rem);
-	}
-
-	.hell-story-hphone {
-		scale: 0.48;
-		right: 0.15rem;
-		bottom: 3.65rem;
 	}
 
 	#gameplay-stats-hud {
@@ -1527,15 +1627,9 @@ button:hover {
 		transform: translateX(-61%);
 	}
 
-	.hell-story-hphone {
-		scale: 0.38;
-		right: 0.05rem;
-		bottom: 4.45rem;
-	}
-
 	#monogatari:has([data-screen="main"].active) {
-		background-position: 50% -1.6rem;
-		background-size: auto 78%;
+		background-position: 50% -1.6rem, 50% 42%, 50% 100%, 48% 100%, 50% 100%;
+		background-size: auto 78%, 100% 100%, 118% 46%, 122% 55%, 100% 100%;
 	}
 
 	[data-screen="main"] main-menu {
@@ -1569,15 +1663,9 @@ button:hover {
 		padding: 0.42rem 0.3rem;
 	}
 
-	.hell-story-hphone {
-		scale: 0.32;
-		right: -0.05rem;
-		bottom: 4.15rem;
-	}
-
 	#monogatari:has([data-screen="main"].active) {
-		background-position: 50% -0.8rem;
-		background-size: auto 70%;
+		background-position: 50% -0.8rem, 50% 42%, 50% 100%, 48% 100%, 50% 100%;
+		background-size: auto 70%, 100% 100%, 126% 42%, 130% 51%, 100% 100%;
 	}
 
 	[data-screen="main"] main-menu {
@@ -1670,52 +1758,74 @@ text-box p {
 	overflow: hidden;
 	color: #fff0e8;
 	background:
-		radial-gradient(circle at 50% 58%, rgba(255, 48, 58, 0.32), transparent 28%),
-		radial-gradient(circle at 50% 100%, rgba(255, 116, 24, 0.24), transparent 38%),
-		#020202;
+		radial-gradient(ellipse at 50% 52%, rgba(255, 42, 48, 0.16), transparent 46%),
+		radial-gradient(ellipse at 50% 105%, rgba(155, 58, 22, 0.28), rgba(65, 8, 10, 0.18) 42%, transparent 68%),
+		#040102;
 	animation: hell-story-logo-sting-screen 2.8s ease-in-out forwards;
 }
 
 .hell-story-logo-sting__embers {
 	position: absolute;
 	inset: 0;
+	overflow: hidden;
 	background:
-		radial-gradient(circle, rgba(255, 186, 92, 0.85) 0 0.14rem, transparent 0.16rem) 8% 80% / 7rem 7rem,
-		radial-gradient(circle, rgba(255, 48, 58, 0.78) 0 0.12rem, transparent 0.15rem) 22% 90% / 5rem 6rem,
-		radial-gradient(circle, rgba(255, 240, 232, 0.65) 0 0.08rem, transparent 0.12rem) 60% 86% / 9rem 8rem;
-	filter: blur(0.02rem);
-	animation: hell-story-logo-embers 2.8s linear forwards;
+		radial-gradient(ellipse at 50% 100%, rgba(138, 48, 20, 0.26), transparent 58%);
+	animation: hell-story-logo-embers 2.8s ease-in-out forwards;
+}
+
+.hell-story-logo-sting__flames {
+	position: absolute;
+	left: -6%;
+	bottom: -1rem;
+	width: 112%;
+	height: clamp(18rem, 60dvh, 40rem);
+	transform-origin: 50% 100%;
+}
+
+.hell-story-logo-sting__flames--back {
+	opacity: 0.92;
+	filter: drop-shadow(0 -0.4rem 1.2rem rgba(90, 12, 10, 0.28));
+	animation: hell-flame-sway-back 1.4s ease-in-out infinite alternate;
+}
+
+.hell-story-logo-sting__flames--mid {
+	opacity: 0.88;
+	height: clamp(16rem, 55dvh, 37rem);
+	animation: hell-flame-sway-mid 1.1s ease-in-out infinite alternate;
+}
+
+.hell-story-logo-sting__flames--front {
+	opacity: 0.88;
+	height: clamp(15rem, 50dvh, 34rem);
+	animation: hell-flame-sway-front 0.85s ease-in-out infinite alternate;
 }
 
 .hell-story-logo-sting__seal {
 	display: none;
 }
 
-
-
-
-
 .hell-story-logo-sting__logo {
 	position: relative;
 	z-index: 1;
-	width: min(46rem, 86vw);
+	width: min(44rem, 86vw);
 	height: auto;
+	filter: drop-shadow(0 0 1rem rgba(0, 0, 0, 0.95)) drop-shadow(0 0 1.6rem rgba(255, 42, 48, 0.35));
 	animation: hell-story-logo-title 2.8s cubic-bezier(.2, .9, .2, 1) forwards;
 }
 
-.hell-story-logo-sting__subtitle {
-	position: absolute;
-	top: calc(50% + clamp(2.3rem, 7vw, 5.2rem));
-	left: 1rem;
-	right: 1rem;
-	font-size: clamp(0.72rem, 2vw, 1.05rem);
-	font-weight: 800;
-	letter-spacing: 0.2em;
-	text-align: center;
-	text-transform: uppercase;
-	color: rgba(255, 184, 188, 0.88);
-	text-shadow: 0 0 0.85rem rgba(255, 48, 58, 0.8);
-	animation: hell-story-logo-subtitle 2.8s ease-in-out forwards;
+@keyframes hell-flame-sway-back {
+	0% { transform: translateX(-2%) scaleY(0.94); }
+	100% { transform: translateX(2%) scaleY(1.06); }
+}
+
+@keyframes hell-flame-sway-mid {
+	0% { transform: translateX(2%) scaleY(1.05); }
+	100% { transform: translateX(-2.5%) scaleY(0.92); }
+}
+
+@keyframes hell-flame-sway-front {
+	0% { transform: translateX(-1.5%) scaleY(0.96); }
+	100% { transform: translateX(2%) scaleY(1.08); }
 }
 
 @keyframes hell-story-logo-sting-screen {
@@ -1807,17 +1917,18 @@ text-box p {
 @keyframes hell-story-logo-embers {
 	0% {
 		opacity: 0;
-		transform: translateY(8rem);
+		transform: translateY(3.5rem);
 	}
 
-	18%,
+	16%,
 	82% {
 		opacity: 1;
+		transform: translateY(0);
 	}
 
 	100% {
 		opacity: 0;
-		transform: translateY(-10rem);
+		transform: translateY(-1.5rem);
 	}
 }
 
@@ -1966,7 +2077,7 @@ screen and (max-height: 32em) {
 
 [data-component="text-box"],
 .hell-story-stat-screen,
-[data-component="save-slot"] figure,
+[data-component="save-slot"],
 .hell-story-hphone__bezel,
 #gameplay-stats-hud {
 	background: var(--hell-ui-panel-strong);
@@ -2017,11 +2128,11 @@ screen and (max-height: 32em) {
 	transform: scale(var(--hell-story-menu-hover-scale, 1.12));
 }
 
-[data-component="save-slot"] figure:hover,
-[data-component="save-slot"] figure:focus-within,
+[data-component="save-slot"]:hover,
+[data-component="save-slot"]:focus-within,
 .hell-story-stat-card:hover {
-	border-color: var(--hell-ui-red-hot, #ff303a);
-	box-shadow: var(--hell-ui-glow, 0 0 0.85rem rgba(255, 28, 36, 0.55));
+	border-color: var(--hell-ui-red-hot, #ff303a) !important;
+	box-shadow: var(--hell-ui-glow, 0 0 0.85rem rgba(255, 28, 36, 0.55)) !important;
 }
 
 .hell-story-hphone__screen {
@@ -2256,9 +2367,9 @@ textarea:focus {
 	transform: translateY(-1px) scale(1.04);
 }
 
-/* Main Menu dock & atmospheric vignette (keeps hellstorylogo.jpg intact) */
+/* Main Menu dock & atmospheric vignette (keeps hellstorylogo.png intact) */
 [data-screen="main"] {
-	background: linear-gradient(to top, rgba(6, 3, 4, 0.92) 0%, rgba(6, 3, 4, 0.42) 28%, transparent 56%);
+	background: linear-gradient(to top, rgba(5, 2, 3, 0.68) 0%, rgba(5, 2, 3, 0.22) 20%, transparent 45%);
 }
 
 [data-screen="main"] main-menu {
@@ -2497,14 +2608,33 @@ save-screen input {
 	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
 }
 
-text-input button {
+text-input button,
+alert-modal .horizontal button {
 	width: auto !important;
 	min-width: 7.5rem;
 	height: auto !important;
+	margin: 0 !important;
 	padding: 0.65rem 1.4rem !important;
-	margin-top: 0.85rem !important;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
+}
+
+text-input button {
+	margin-top: 0.85rem !important;
+}
+
+alert-modal .horizontal {
+	display: flex !important;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem !important;
+	margin-top: 0.5rem;
+}
+
+alert-modal input[type="text"] {
+	width: 100%;
+	box-sizing: border-box;
+	margin-bottom: 1.15rem !important;
 }
 
 /* Dialog Log Modal */
@@ -2551,37 +2681,287 @@ dialog-log .modal__content button[data-action="dialog-log"] {
 	text-transform: uppercase;
 }
 
-/* Save & Load Slots */
-[data-component="save-slot"] {
-	background: transparent !important;
-	margin: 0.75rem !important;
+/* Save & Load Screens */
+[data-screen="save"],
+[data-screen="load"] {
+	padding: 4.5rem 1.5rem 3rem !important;
+	box-sizing: border-box;
 }
 
-[data-component="save-slot"] figure {
-	border-radius: 0.9rem !important;
-	border: 1.5px solid rgba(255, 48, 58, 0.5) !important;
+[data-screen="save"]::before {
+	content: "Save Game";
+	display: block;
+	width: min(72rem, 100%);
+	margin: 0 auto 1.35rem;
+	padding-bottom: 0.65rem;
+	border-bottom: 1px solid rgba(255, 64, 72, 0.26);
+	text-align: center;
+	font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+	font-weight: 900;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #ff9499;
+	text-shadow: 0 0 0.75rem rgba(255, 48, 58, 0.48);
+}
+
+[data-screen="load"] h2 {
+	width: min(72rem, 100%);
+	margin: 0 auto 1.35rem !important;
+	padding-bottom: 0.65rem;
+	border-bottom: 1px solid rgba(255, 64, 72, 0.26);
+	text-align: center;
+	font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+	font-weight: 900;
+	letter-spacing: 0.14em;
+}
+
+[data-screen="load"] [data-ui="saveSlots"],
+[data-screen="load"] [data-ui="autoSaveSlots"] {
+	width: min(72rem, 100%);
+	margin: 0 auto 1.5rem;
+}
+
+[data-screen="load"] h3 {
+	width: 100%;
+	margin: 0 0 0.75rem !important;
+	padding: 0 0.25rem;
+	font-size: 0.98rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-align: center;
+}
+
+[data-screen="save"] .horizontal.horizontal--center {
+	width: min(44rem, 100%);
+	margin: 0 auto 1.65rem;
+	padding: 0.9rem 1rem;
+	box-sizing: border-box;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	background:
+		radial-gradient(circle at 50% 0%, rgba(255, 48, 58, 0.16), transparent 60%),
+		linear-gradient(180deg, rgba(30, 8, 10, 0.94), rgba(10, 7, 9, 0.98));
+	border: 1.5px solid rgba(255, 54, 62, 0.62);
+	border-radius: 0.95rem;
+	box-shadow: inset 0 1px 0 rgba(255, 196, 196, 0.14), 0 0 1.25rem rgba(255, 28, 36, 0.22), 0 0.7rem 1.8rem rgba(0, 0, 0, 0.75);
+}
+
+[data-screen="save"] input[data-content="slot-name"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 3rem !important;
+	margin: 0 !important;
+	padding: 0 1rem !important;
+	box-sizing: border-box;
+	font-size: 0.98rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	background: rgba(8, 6, 8, 0.95) !important;
+	color: #fff4ee !important;
+	border: 1.5px solid rgba(255, 58, 66, 0.5) !important;
+	border-radius: 0.65rem !important;
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+[data-screen="save"] input[data-content="slot-name"]::placeholder {
+	color: rgba(255, 212, 206, 0.48);
+}
+
+[data-screen="save"] input[data-content="slot-name"]:focus,
+alert-modal input[type="text"]:focus,
+text-input input:focus {
+	outline: none;
+	border-color: #ff4d56 !important;
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 0.75rem rgba(255, 48, 58, 0.45) !important;
+}
+
+[data-screen="save"] button[data-action="save"] {
+	flex: 0 0 auto;
+	width: auto !important;
+	min-width: 8.5rem !important;
+	height: 3rem !important;
+	margin: 0 !important;
+	padding: 0 1.5rem !important;
+	font-size: 0.9rem !important;
+	font-weight: 900 !important;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	border-radius: 0.65rem !important;
+	background: linear-gradient(180deg, #df202a, #6c080d) !important;
+	border: 1.5px solid rgba(255, 92, 98, 0.8) !important;
+	color: #ffffff !important;
+	box-shadow: inset 0 1px 0 rgba(255, 210, 210, 0.25), 0 0 0.9rem rgba(255, 36, 46, 0.36) !important;
+}
+
+[data-screen="save"] button[data-action="save"]:hover,
+[data-screen="save"] button[data-action="save"]:focus-visible {
+	background: linear-gradient(180deg, #ff3640, #8a0b12) !important;
+	border-color: #ff7a80 !important;
+	box-shadow: 0 0 1.25rem rgba(255, 48, 58, 0.65) !important;
+	transform: translateY(-1px);
+}
+
+[data-screen="save"] [data-ui="slots"],
+[data-screen="load"] [data-ui="slots"] {
+	width: min(72rem, 100%) !important;
+	margin: 0 auto !important;
+	padding: 0.35rem 0 1.25rem !important;
+}
+
+[data-component="slot-container"] {
+	width: 100% !important;
+	display: flex !important;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: stretch;
+	gap: 1.35rem !important;
+	padding: 0.25rem;
+	box-sizing: border-box;
+}
+
+[data-component="slot-container"] [data-string="NoSavedGames"] {
+	margin: 1rem auto;
+	padding: 1.35rem 2.25rem;
+	border-radius: 0.9rem;
+	background: linear-gradient(180deg, rgba(24, 7, 9, 0.86), rgba(9, 7, 9, 0.94));
+	border: 1px dashed rgba(255, 68, 76, 0.45);
+	color: rgba(255, 224, 218, 0.78);
+	font-size: 0.96rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-align: center;
+}
+
+/* Save & Load Slot Cards */
+[data-component="save-slot"] {
+	flex: 0 1 19.5rem;
+	width: min(19.5rem, 100%) !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	position: relative;
+	display: flex !important;
+	flex-direction: column;
+	justify-content: flex-start !important;
+	background: linear-gradient(180deg, rgba(30, 8, 11, 0.96), rgba(8, 6, 9, 0.99)) !important;
+	border: 1.5px solid rgba(255, 56, 64, 0.56) !important;
+	border-radius: 1rem !important;
+	box-shadow: inset 0 1px 0 rgba(255, 195, 195, 0.14), 0 0.65rem 1.65rem rgba(0, 0, 0, 0.78) !important;
+	overflow: hidden !important;
+	cursor: pointer;
 	transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
-[data-component="save-slot"] figure:hover {
-	transform: translateY(-3px);
+[data-component="save-slot"]:hover,
+[data-component="save-slot"]:focus-within {
+	transform: translateY(-4px);
+	border-color: #ff4852 !important;
+	box-shadow: inset 0 1px 0 rgba(255, 210, 210, 0.22), 0 0 1.35rem rgba(255, 36, 46, 0.45), 0 0.9rem 2rem rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-component="save-slot"] [data-content="background"],
+[data-component="save-slot"] img {
+	width: 100% !important;
+	height: 10.6rem !important;
+	margin: 0 !important;
+	display: block;
+	background-color: #0e0608;
+	background-size: cover !important;
+	background-position: 50% 50% !important;
+	border: 0 !important;
+	border-bottom: 1px solid rgba(255, 58, 66, 0.34) !important;
+	box-shadow: inset 0 -2.2rem 2.2rem rgba(7, 5, 7, 0.58);
 }
 
 [data-component="save-slot"] .badge {
-	background: linear-gradient(135deg, #cf171f, #6a090e) !important;
-	color: #fff0e8 !important;
-	border-bottom-right-radius: 0.5rem;
+	position: absolute !important;
+	top: 0.62rem !important;
+	left: 0.62rem !important;
+	z-index: 2;
+	max-width: calc(100% - 3.6rem);
+	padding: 0.3rem 0.68rem !important;
+	border-radius: 0.5rem !important;
+	background: linear-gradient(135deg, rgba(207, 23, 31, 0.95), rgba(84, 8, 12, 0.95)) !important;
+	border: 1px solid rgba(255, 130, 136, 0.55);
+	box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.72);
+	color: #fff6f2 !important;
+	font-size: 0.74rem !important;
 	font-style: normal !important;
-	letter-spacing: 0.06em;
+	font-weight: 800 !important;
+	letter-spacing: 0.05em;
 	text-transform: uppercase;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 [data-component="save-slot"] [data-delete] {
-	width: 2rem !important;
-	height: 2rem !important;
-	min-width: 2rem !important;
+	position: absolute !important;
+	top: 0.58rem !important;
+	right: 0.58rem !important;
+	z-index: 3;
+	width: 1.95rem !important;
+	height: 1.95rem !important;
+	min-width: 1.95rem !important;
+	min-height: 0 !important;
+	margin: 0 !important;
 	padding: 0 !important;
 	border-radius: 999px !important;
+	display: grid !important;
+	place-items: center;
+	background: linear-gradient(180deg, rgba(44, 8, 12, 0.92), rgba(14, 5, 7, 0.96)) !important;
+	border: 1px solid rgba(255, 86, 92, 0.7) !important;
+	color: #ffe8e8 !important;
+	font-size: 0.82rem !important;
+	box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.78) !important;
+}
+
+[data-component="save-slot"] [data-delete]:hover,
+[data-component="save-slot"] [data-delete]:focus-visible {
+	background: linear-gradient(180deg, #ff303a, #8a0810) !important;
+	border-color: #ff9ea2 !important;
+	color: #ffffff !important;
+	transform: scale(1.08);
+	box-shadow: 0 0 0.85rem rgba(255, 48, 58, 0.7) !important;
+}
+
+[data-component="save-slot"] figcaption {
+	padding: 0.78rem 0.92rem !important;
+	background: linear-gradient(180deg, rgba(20, 6, 8, 0.92), rgba(8, 6, 9, 0.98)) !important;
+	color: rgba(255, 236, 230, 0.92) !important;
+	font-size: 0.82rem !important;
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: 0.02em;
+	text-align: left;
+	text-shadow: none !important;
+}
+
+@media screen and (max-width: 36em) {
+	[data-screen="save"],
+	[data-screen="load"] {
+		padding: 4.25rem 0.85rem 2.25rem !important;
+	}
+
+	[data-screen="save"] .horizontal.horizontal--center {
+		flex-direction: column !important;
+		align-items: stretch !important;
+		padding: 0.75rem;
+		gap: 0.6rem;
+	}
+
+	[data-screen="save"] button[data-action="save"] {
+		width: 100% !important;
+	}
+
+	[data-component="save-slot"] {
+		flex: 1 1 100%;
+		width: 100% !important;
+		max-width: 24rem;
+	}
 }
 
 /* Settings & Help Screens */
@@ -2697,14 +3077,14 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 	right: auto !important;
 	z-index: 15 !important;
 	transform: translateX(-50%) !important;
-	width: min(21.5rem, 90vw) !important;
+	width: clamp(24.5rem, 34vw, 31rem) !important;
 	min-width: 0 !important;
-	max-width: min(21.5rem, 90vw) !important;
-	height: min(33.5rem, calc(100dvh - 4.5rem)) !important;
+	max-width: clamp(24.5rem, 34vw, 31rem) !important;
+	height: min(43rem, calc(100dvh - 6.6rem)) !important;
 	min-height: 0 !important;
 	max-height: none !important;
-	padding: 0.72rem 0.65rem 0.65rem !important;
-	border-radius: 2.15rem !important;
+	padding: 0.85rem 0.78rem 0.75rem !important;
+	border-radius: 2.35rem !important;
 	box-sizing: border-box !important;
 	background:
 		linear-gradient(145deg, rgba(255, 255, 255, 0.14), transparent 24%),
@@ -2717,7 +3097,7 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 		0 1.4rem 3rem rgba(0, 0, 0, 0.88) !important;
 	display: flex !important;
 	flex-direction: column;
-	overflow: hidden !important;
+	overflow: visible !important;
 	animation: hell-story-hphone-pop 300ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 
@@ -2733,12 +3113,13 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 }
 
 .hphone-device__top {
+	flex: 0 0 auto;
 	display: flex;
 	flex-direction: column;
-	gap: 0.45rem;
-	padding: 0.35rem 0.65rem 0.55rem;
-	border-top-left-radius: 1.55rem;
-	border-top-right-radius: 1.55rem;
+	gap: 0.52rem;
+	padding: 0.45rem 0.82rem 0.68rem;
+	border-top-left-radius: 1.7rem;
+	border-top-right-radius: 1.7rem;
 	background:
 		radial-gradient(circle at 50% 10%, rgba(255, 56, 64, 0.34), transparent 55%),
 		linear-gradient(180deg, #250609, #100609);
@@ -2748,20 +3129,20 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 
 .hphone-device__earpiece {
 	position: relative;
-	width: 3.4rem;
-	height: 0.34rem;
-	margin: 0.1rem auto 0.2rem;
+	width: 3.9rem;
+	height: 0.36rem;
+	margin: 0.1rem auto 0.18rem;
 	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.2);
+	background: rgba(255, 255, 255, 0.22);
 }
 
 .hphone-device__camera {
 	position: absolute;
-	right: -0.9rem;
+	right: -1rem;
 	top: 50%;
 	transform: translateY(-50%);
-	width: 0.42rem;
-	height: 0.42rem;
+	width: 0.46rem;
+	height: 0.46rem;
 	border-radius: 50%;
 	background: radial-gradient(circle, #ff5660 15%, #2b0709 65%, #090608 100%);
 	border: 1px solid rgba(255, 110, 116, 0.45);
@@ -2771,22 +3152,22 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	font-size: 0.62rem;
+	font-size: 0.76rem;
 	font-weight: 800;
 	letter-spacing: 0.08em;
-	color: rgba(255, 224, 220, 0.78);
+	color: rgba(255, 224, 220, 0.82);
 }
 
 .hphone-device__header {
 	display: flex;
 	align-items: center;
-	gap: 0.65rem;
+	gap: 0.78rem;
 }
 
 .hphone-device__sigil {
 	flex: 0 0 auto;
-	width: 2.15rem;
-	height: 2.15rem;
+	width: 2.55rem;
+	height: 2.55rem;
 	border-radius: 50%;
 	border: 2px solid rgba(255, 62, 70, 0.85);
 	background:
@@ -2797,43 +3178,43 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 }
 
 .hphone-device__title {
-	font-size: 1.05rem;
+	font-size: clamp(1.22rem, 1.5vw, 1.48rem);
 	font-weight: 900;
-	letter-spacing: 0.16em;
+	letter-spacing: 0.14em;
 	color: #ff5860;
 	text-shadow: 0 0 0.7rem rgba(255, 36, 46, 0.72);
-	line-height: 1.1;
+	line-height: 1.12;
 }
 
 .hphone-device__subtitle {
-	margin-top: 0.12rem;
-	font-size: 0.62rem;
+	margin-top: 0.16rem;
+	font-size: 0.76rem;
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: rgba(255, 232, 226, 0.78);
+	color: rgba(255, 232, 226, 0.82);
 }
 
 .hphone-device__telemetry {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.4rem;
-	padding: 0.42rem 0.6rem;
-	border-radius: 0.65rem;
-	background: rgba(0, 0, 0, 0.42);
-	border: 1px solid rgba(255, 64, 72, 0.28);
-	font-size: 0.74rem;
+	gap: 0.5rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.72rem;
+	background: rgba(0, 0, 0, 0.44);
+	border: 1px solid rgba(255, 64, 72, 0.3);
+	font-size: 0.94rem;
 	font-weight: 800;
 	color: #fff2ec;
 	text-align: center;
 }
 
 .hphone-device__buff {
-	padding: 0.3rem 0.55rem;
-	border-radius: 0.5rem;
-	background: rgba(207, 23, 31, 0.22);
-	border: 1px solid rgba(255, 198, 92, 0.42);
-	font-size: 0.66rem;
+	padding: 0.38rem 0.68rem;
+	border-radius: 0.55rem;
+	background: rgba(207, 23, 31, 0.24);
+	border: 1px solid rgba(255, 198, 92, 0.45);
+	font-size: 0.84rem;
 	font-weight: 700;
 	color: #ffe2a8;
 	text-align: center;
@@ -2849,8 +3230,8 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 	grid-auto-flow: row !important;
 	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 	align-content: start;
-	gap: 0.65rem !important;
-	padding: 0.72rem 0.65rem 0.8rem;
+	gap: 0.82rem !important;
+	padding: 0.9rem 0.82rem 1rem;
 	box-sizing: border-box;
 	overflow-y: auto;
 	background: linear-gradient(180deg, #100609, #08060a 60%, #140508);
@@ -2860,10 +3241,10 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 
 [data-component="choice-container"].hell-story-hphone-device button.hell-story-hphone-app {
 	flex-direction: column;
-	gap: 0.28rem;
-	min-height: 5.75rem !important;
-	padding: 0.65rem 0.45rem !important;
-	border-radius: 1rem !important;
+	gap: 0.42rem;
+	min-height: 7.8rem !important;
+	padding: 0.85rem 0.6rem !important;
+	border-radius: 1.15rem !important;
 	background: linear-gradient(180deg, rgba(44, 10, 13, 0.94), rgba(14, 6, 8, 0.98)) !important;
 	border: 1px solid rgba(255, 68, 76, 0.42) !important;
 	box-shadow: inset 0 1px 0 rgba(255, 200, 200, 0.14), 0 0.3rem 0.8rem rgba(0, 0, 0, 0.6) !important;
@@ -2878,9 +3259,9 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 }
 
 .hphone-app__tile {
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: 0.78rem;
+	width: 3.3rem;
+	height: 3.3rem;
+	border-radius: 0.95rem;
 	display: grid;
 	place-items: center;
 	color: #fff6f2;
@@ -2888,8 +3269,8 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 }
 
 .hphone-app__tile svg {
-	width: 1.3rem;
-	height: 1.3rem;
+	width: 1.7rem;
+	height: 1.7rem;
 }
 
 .hell-story-hphone-app--shop .hphone-app__tile {
@@ -2913,7 +3294,7 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 }
 
 .hphone-app__name {
-	font-size: 0.82rem;
+	font-size: 1.04rem;
 	font-weight: 800;
 	letter-spacing: 0.02em;
 	color: #fff4ee;
@@ -2921,28 +3302,28 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 }
 
 .hphone-app__sub {
-	font-size: 0.62rem;
+	font-size: 0.74rem;
 	font-weight: 600;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	color: rgba(255, 214, 210, 0.68);
+	color: rgba(255, 214, 210, 0.74);
 }
 
 /* Hell-Mazon App Screen inside the same H-Phone UI */
 [data-component="choice-container"].hell-story-hphone-device--shop [data-content="wrapper"] {
 	grid-template-columns: 1fr !important;
 	align-content: space-between;
-	gap: 0.85rem !important;
+	gap: 0.95rem !important;
 }
 
 [data-component="choice-container"].hell-story-hphone-device--shop button.hell-story-hphone-shop-item {
 	flex-direction: column;
 	align-items: flex-start !important;
 	text-align: left !important;
-	gap: 0.45rem;
-	min-height: 8.5rem !important;
-	padding: 0.95rem 0.9rem !important;
-	border-radius: 1rem !important;
+	gap: 0.55rem;
+	min-height: 10.5rem !important;
+	padding: 1.15rem 1.05rem !important;
+	border-radius: 1.1rem !important;
 	background:
 		radial-gradient(circle at 90% 10%, rgba(255, 72, 78, 0.16), transparent 55%),
 		linear-gradient(180deg, rgba(48, 11, 14, 0.95), rgba(14, 6, 8, 0.98)) !important;
@@ -2956,24 +3337,24 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 }
 
 .hphone-shop-item__title {
-	font-size: 0.96rem;
+	font-size: 1.16rem;
 	font-weight: 900;
 	color: #fff4ee;
 	line-height: 1.25;
 }
 
 .hphone-shop-item__meta {
-	font-size: 0.74rem;
+	font-size: 0.94rem;
 	font-weight: 700;
 	color: #ffb0b3;
-	line-height: 1.35;
+	line-height: 1.38;
 }
 
 .hphone-shop-item__cta {
 	margin-top: auto;
-	padding: 0.32rem 0.72rem;
+	padding: 0.4rem 0.85rem;
 	border-radius: 999px;
-	font-size: 0.66rem;
+	font-size: 0.8rem;
 	font-weight: 800;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -2983,25 +3364,26 @@ help-screen [data-content="symbols"] [data-content="shortcut"] {
 }
 
 [data-component="choice-container"].hell-story-hphone-device--shop button.hell-story-hphone-shop-close {
-	min-height: 2.75rem !important;
-	border-radius: 0.85rem !important;
-	font-size: 0.8rem !important;
+	min-height: 3.15rem !important;
+	border-radius: 0.95rem !important;
+	font-size: 0.94rem !important;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
 }
 
 .hphone-device__bottom {
-	padding: 0.52rem 0.65rem 0.48rem;
-	border-bottom-left-radius: 1.55rem;
-	border-bottom-right-radius: 1.55rem;
+	flex: 0 0 auto;
+	padding: 0.56rem 0.75rem 0.5rem;
+	border-bottom-left-radius: 1.7rem;
+	border-bottom-right-radius: 1.7rem;
 	background: #100609;
 	border: 1px solid rgba(255, 72, 78, 0.38);
 	border-top: 0;
 }
 
 .hphone-device__homebar {
-	width: 3.6rem;
-	height: 0.28rem;
+	width: 4.4rem;
+	height: 0.3rem;
 	margin: 0 auto;
 	border-radius: 999px;
 	background: rgba(255, 224, 220, 0.34);
@@ -3012,7 +3394,12 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-content="nam
 body.hell-story-center-phone-open [data-component="text-box"] [data-content="text"],
 body.hell-story-center-phone-open [data-component="text-box"] [data-content="dialog"],
 body.hell-story-center-phone-open [data-component="text-box"] [data-ui="who"],
-body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
+body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"],
+body.hell-story-device-open [data-component="text-box"] [data-content="name"],
+body.hell-story-device-open [data-component="text-box"] [data-content="text"],
+body.hell-story-device-open [data-component="text-box"] [data-content="dialog"],
+body.hell-story-device-open [data-component="text-box"] [data-ui="who"],
+body.hell-story-device-open [data-component="text-box"] [data-ui="say"] {
 	opacity: 0 !important;
 }
 
@@ -3028,14 +3415,15 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 }
 
 .hell-story-hphone.hell-story-hphone--center .hell-story-hphone__bezel {
-	width: min(21.5rem, 90vw);
-	height: min(33.5rem, calc(100dvh - 4.5rem));
-	padding: 0.72rem 0.65rem 0.65rem;
+	position: relative;
+	width: clamp(24.5rem, 34vw, 31rem);
+	height: min(43rem, calc(100dvh - 6.6rem));
+	padding: 0.85rem 0.78rem 0.75rem;
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
-	overflow: hidden;
-	border-radius: 2.15rem;
+	overflow: visible;
+	border-radius: 2.35rem;
 	background:
 		linear-gradient(145deg, rgba(255, 255, 255, 0.14), transparent 24%),
 		linear-gradient(165deg, #121015, #2b0709 54%, #070609);
@@ -3051,10 +3439,10 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 	flex: 1 1 auto;
 	height: auto;
 	min-height: 0;
-	padding: 0.58rem 0.62rem 0.65rem;
+	padding: 0.72rem 0.78rem 0.78rem;
 	display: flex;
 	flex-direction: column;
-	gap: 0.48rem;
+	gap: 0.56rem;
 	border-radius: 0;
 	border: 0;
 	border-left: 1px solid rgba(255, 72, 78, 0.38);
@@ -3069,84 +3457,84 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 	min-height: 0;
 	display: flex;
 	flex-direction: column;
-	gap: 0.48rem;
+	gap: 0.56rem;
 }
 
 .hell-story-hphone__thread-bar {
 	display: flex;
-	gap: 0.32rem;
+	gap: 0.42rem;
 	flex: 0 0 auto;
 }
 
 .hell-story-hphone__thread-pill {
 	flex: 1 1 0;
-	padding: 0.28rem 0.32rem;
-	border-radius: 0.5rem;
-	font-size: 0.58rem;
+	padding: 0.4rem 0.45rem;
+	border-radius: 0.58rem;
+	font-size: 0.78rem;
 	font-weight: 800;
 	letter-spacing: 0.04em;
 	text-align: center;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
-	color: rgba(255, 224, 220, 0.68);
-	background: rgba(0, 0, 0, 0.4);
-	border: 1px solid rgba(255, 72, 78, 0.24);
+	color: rgba(255, 224, 220, 0.72);
+	background: rgba(0, 0, 0, 0.42);
+	border: 1px solid rgba(255, 72, 78, 0.28);
 }
 
 .hell-story-hphone__thread-pill--active {
 	color: #fff6f2;
-	background: rgba(168, 18, 28, 0.72);
-	border-color: rgba(255, 86, 92, 0.68);
-	box-shadow: 0 0 0.55rem rgba(255, 42, 48, 0.32);
+	background: rgba(168, 18, 28, 0.76);
+	border-color: rgba(255, 86, 92, 0.72);
+	box-shadow: 0 0 0.6rem rgba(255, 42, 48, 0.35);
 }
 
 .hell-story-hphone.hell-story-hphone--center .hell-story-hphone__chat {
 	flex: 1 1 auto;
 	min-height: 0;
-	padding: 0.55rem;
-	gap: 0.44rem;
+	padding: 0.72rem;
+	gap: 0.58rem;
 	justify-content: flex-start;
 	overflow-y: auto;
-	border-radius: 0.9rem;
-	background: rgba(0, 0, 0, 0.34);
-	border: 1px solid rgba(255, 74, 74, 0.28);
+	border-radius: 0.95rem;
+	background: rgba(0, 0, 0, 0.36);
+	border: 1px solid rgba(255, 74, 74, 0.3);
 }
 
 .hell-story-hphone.hell-story-hphone--center .hell-story-hphone__bubble {
 	max-width: 88%;
-	padding: 0.48rem 0.64rem;
-	font-size: 0.74rem;
-	line-height: 1.35;
-	border-radius: 0.72rem;
+	padding: 0.64rem 0.85rem;
+	font-size: 1.04rem;
+	line-height: 1.38;
+	border-radius: 0.85rem;
 }
 
 .hell-story-hphone__sender {
-	font-size: 0.58rem;
+	font-size: 0.76rem;
 	font-weight: 800;
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
-	margin-bottom: 0.14rem;
+	margin-bottom: 0.18rem;
 }
 
 .hell-story-hphone__system-pill {
 	align-self: center;
-	padding: 0.26rem 0.62rem;
+	padding: 0.34rem 0.8rem;
 	border-radius: 999px;
-	font-size: 0.56rem;
+	font-size: 0.74rem;
 	font-weight: 700;
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
-	color: rgba(255, 224, 220, 0.78);
-	background: rgba(255, 48, 58, 0.14);
-	border: 1px solid rgba(255, 64, 72, 0.28);
+	color: rgba(255, 224, 220, 0.84);
+	background: rgba(255, 48, 58, 0.16);
+	border: 1px solid rgba(255, 64, 72, 0.32);
 	text-align: center;
 }
 
 .hell-story-hphone__system-pill--deleted {
 	color: #ff9ca0;
-	background: rgba(140, 12, 20, 0.35);
-	border-color: rgba(255, 72, 78, 0.5);
+	background: rgba(140, 12, 20, 0.38);
+	border-color: rgba(255, 72, 78, 0.55);
 }
 
 .hell-story-hphone__socials-body {
@@ -3154,104 +3542,319 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 	min-height: 0;
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: 0.6rem;
 }
 
 .hell-story-hphone__socials-canvas {
 	flex: 1 1 auto;
 	min-height: 0;
-	border-radius: 0.9rem;
+	border-radius: 0.95rem;
 	background:
 		radial-gradient(circle at 50% 35%, rgba(255, 62, 128, 0.08), transparent 62%),
 		rgba(0, 0, 0, 0.44);
-	border: 1px dashed rgba(255, 78, 92, 0.36);
+	border: 1px dashed rgba(255, 78, 92, 0.38);
 }
 
 .hell-story-hphone__caption {
 	flex: 0 0 auto;
-	padding: 0.48rem 0.6rem;
-	border-radius: 0.72rem;
-	background: rgba(34, 8, 12, 0.92);
-	border: 1px solid rgba(255, 72, 78, 0.42);
-	font-size: 0.74rem;
+	padding: 0.65rem 0.8rem;
+	border-radius: 0.85rem;
+	background: rgba(34, 8, 12, 0.94);
+	border: 1px solid rgba(255, 72, 78, 0.45);
+	font-size: 1.02rem;
 	font-weight: 600;
-	line-height: 1.32;
+	line-height: 1.36;
 	color: #fff2ec;
-	min-height: 2.3rem;
+	min-height: 3rem;
 }
 
+/* ===== H-PHONE RECEIVED LOCK SCREEN (HotelAndPhone intro) ===== */
+@media screen and (min-width: 48.0625em) {
+	body.hell-story-received-phone-open #monogatari > visual-novel > game-screen > text-box,
+	body.hell-story-received-phone-open [data-component="text-box"],
+	body.hell-story-received-phone-open text-box {
+		padding-right: clamp(20.5rem, 23.5vw, 25.5rem) !important;
+	}
+}
+
+.hphone-lock__top {
+	gap: 0.25rem;
+	padding: 0.35rem 0.68rem 0.4rem;
+	border-top-left-radius: 1.55rem;
+	border-top-right-radius: 1.55rem;
+}
+
+.hell-story-hphone__screen--locked {
+	flex: 1 1 auto;
+	min-height: 0;
+	height: auto;
+	padding: 0.7rem 0.65rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 0.5rem;
+	border-radius: 0;
+	border: 0;
+	border-left: 1px solid rgba(255, 72, 78, 0.38);
+	border-right: 1px solid rgba(255, 72, 78, 0.38);
+	background:
+		radial-gradient(circle at 50% 22%, rgba(255, 56, 66, 0.34), transparent 52%),
+		linear-gradient(180deg, #24060a, #08060a 56%, #140508);
+	overflow-y: auto;
+}
+
+.hphone-lock__hero {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 0.16rem;
+	padding-top: 0.15rem;
+}
+
+.hphone-lock__padlock {
+	width: 1.65rem;
+	height: 1.65rem;
+	color: #ff666e;
+	filter: drop-shadow(0 0 0.55rem rgba(255, 42, 48, 0.75));
+}
+
+.hphone-lock__padlock svg {
+	width: 100%;
+	height: 100%;
+}
+
+.hphone-lock__time {
+	font-size: clamp(2.1rem, 2.5vw, 2.6rem);
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: 0.06em;
+	color: #fff4ee;
+	text-shadow: 0 0 0.9rem rgba(255, 42, 48, 0.7);
+}
+
+.hphone-lock__date {
+	font-size: 0.66rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	color: rgba(255, 212, 208, 0.78);
+}
+
+.hphone-lock__owner {
+	margin-top: 0.28rem;
+	padding: 0.22rem 0.65rem;
+	border-radius: 999px;
+	background: rgba(207, 23, 31, 0.28);
+	border: 1px solid rgba(255, 76, 82, 0.5);
+	font-size: 0.66rem;
+	font-weight: 800;
+	letter-spacing: 0.07em;
+	color: #ffd7d9;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.hphone-lock__notices {
+	display: flex;
+	flex-direction: column;
+	gap: 0.42rem;
+}
+
+.hphone-lock__notice {
+	padding: 0.46rem 0.56rem;
+	border-radius: 0.72rem;
+	background: rgba(14, 5, 7, 0.78);
+	border: 1px solid rgba(255, 72, 78, 0.36);
+	box-shadow: inset 0 1px 0 rgba(255, 200, 200, 0.1);
+}
+
+.hphone-lock__notice-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 0.58rem;
+	font-weight: 700;
+	color: rgba(255, 210, 208, 0.68);
+	margin-bottom: 0.18rem;
+}
+
+.hphone-lock__badge {
+	font-weight: 900;
+	letter-spacing: 0.08em;
+	color: #ff7a80;
+}
+
+.hphone-lock__notice p {
+	margin: 0;
+	font-size: 0.72rem;
+	line-height: 1.3;
+	color: #fff2ec;
+}
+
+.hphone-lock__footer {
+	padding: 0.3rem 0.55rem;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.45);
+	border: 1px solid rgba(255, 72, 78, 0.3);
+	font-size: 0.62rem;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	color: rgba(255, 216, 212, 0.85);
+	text-align: center;
+}
+
+/* On narrow/short viewports, hide the status HUD while any H-Phone is open so the phone uses full space cleanly */
+@media screen and (max-width: 60em), screen and (max-height: 35em) {
+	body.hell-story-any-phone-open #gameplay-stats-hud {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+/* Tablets & mobile portrait (<= 768px) */
 @media screen and (max-width: 48em) {
+	.hell-story-hphone__horns {
+		top: -1.85rem;
+		height: 2.35rem;
+	}
+
+	.hell-story-hphone__tail {
+		width: 3rem;
+		height: 3.3rem;
+		right: -2.1rem;
+		bottom: 0.9rem;
+	}
+
 	[data-component="choice-container"].hell-story-hphone-device {
-		bottom: 2.35rem !important;
-		width: min(17.5rem, calc(100vw - 1.5rem)) !important;
-		max-width: min(17.5rem, calc(100vw - 1.5rem)) !important;
-		height: min(26rem, calc(100dvh - 3.5rem)) !important;
+		bottom: 2.75rem !important;
+		width: min(25.5rem, calc(100vw - 3.8rem)) !important;
+		max-width: min(25.5rem, calc(100vw - 3.8rem)) !important;
+		height: min(41rem, calc(100dvh - 5.4rem)) !important;
 		min-height: 0 !important;
 		max-height: none !important;
-		padding: 0.5rem 0.48rem 0.48rem !important;
-		border-radius: 1.65rem !important;
+		padding: 0.65rem 0.6rem 0.58rem !important;
+		border-radius: 1.95rem !important;
 	}
 
 	.hphone-device__top {
-		padding: 0.28rem 0.5rem 0.42rem;
-		gap: 0.32rem;
-		border-top-left-radius: 1.2rem;
-		border-top-right-radius: 1.2rem;
+		padding: 0.38rem 0.65rem 0.52rem;
+		gap: 0.38rem;
+		border-top-left-radius: 1.45rem;
+		border-top-right-radius: 1.45rem;
 	}
 
-	[data-component="choice-container"].hell-story-hphone-device [data-content="wrapper"] {
-		padding: 0.5rem 0.48rem 0.65rem;
-		gap: 0.45rem !important;
+	.hphone-device__sigil {
+		width: 2.15rem;
+		height: 2.15rem;
 	}
 
-	[data-component="choice-container"].hell-story-hphone-device button.hell-story-hphone-app {
-		min-height: 4.5rem !important;
-		padding: 0.45rem 0.35rem !important;
-		border-radius: 0.8rem !important;
+	.hphone-device__title {
+		font-size: 1.18rem;
 	}
 
-	[data-component="choice-container"].hell-story-hphone-device--shop button.hell-story-hphone-shop-item {
-		min-height: 6.2rem !important;
-		padding: 0.65rem !important;
-	}
-
-	.hphone-app__tile {
-		width: 1.9rem;
-		height: 1.9rem;
-		border-radius: 0.55rem;
-	}
-
-	.hphone-app__tile svg {
-		width: 1rem;
-		height: 1rem;
-	}
-
-	.hphone-app__name {
+	.hphone-device__subtitle {
 		font-size: 0.68rem;
 	}
 
+	.hphone-device__telemetry {
+		font-size: 0.86rem;
+		padding: 0.42rem 0.55rem;
+	}
+
+	.hphone-device__buff {
+		font-size: 0.76rem;
+	}
+
+	[data-component="choice-container"].hell-story-hphone-device [data-content="wrapper"] {
+		padding: 0.65rem 0.6rem 0.75rem;
+		gap: 0.6rem !important;
+	}
+
+	[data-component="choice-container"].hell-story-hphone-device button.hell-story-hphone-app {
+		min-height: 6.4rem !important;
+		padding: 0.65rem 0.45rem !important;
+		border-radius: 0.95rem !important;
+	}
+
+	[data-component="choice-container"].hell-story-hphone-device--shop button.hell-story-hphone-shop-item {
+		min-height: 8.5rem !important;
+		padding: 0.88rem !important;
+	}
+
+	.hphone-app__tile {
+		width: 2.65rem;
+		height: 2.65rem;
+		border-radius: 0.78rem;
+	}
+
+	.hphone-app__tile svg {
+		width: 1.38rem;
+		height: 1.38rem;
+	}
+
+	.hphone-app__name {
+		font-size: 0.92rem;
+	}
+
 	.hphone-app__sub {
-		font-size: 0.52rem;
+		font-size: 0.68rem;
+	}
+
+	.hphone-shop-item__title {
+		font-size: 1.04rem;
+	}
+
+	.hphone-shop-item__meta {
+		font-size: 0.86rem;
 	}
 
 	.hell-story-hphone.hell-story-hphone--center {
 		left: 50%;
 		right: auto;
-		bottom: 2.35rem;
-		scale: 1;
+		bottom: 2.75rem;
+		scale: 1 !important;
 		transform: translateX(-50%);
 	}
 
 	.hell-story-hphone.hell-story-hphone--center .hell-story-hphone__bezel {
-		width: min(17.5rem, calc(100vw - 1.5rem));
-		height: min(26rem, calc(100dvh - 3.5rem));
-		padding: 0.5rem 0.48rem 0.48rem;
-		border-radius: 1.65rem;
+		width: min(25.5rem, calc(100vw - 3.8rem));
+		height: min(41rem, calc(100dvh - 5.4rem));
+		padding: 0.65rem 0.6rem 0.58rem;
+		border-radius: 1.95rem;
 	}
 
 	.hell-story-hphone.hell-story-hphone--center .hell-story-hphone__bubble,
 	.hell-story-hphone__caption {
-		font-size: 0.64rem;
+		font-size: 0.96rem;
+		line-height: 1.36;
+	}
+
+	.hell-story-hphone__sender,
+	.hell-story-hphone__thread-pill,
+	.hell-story-hphone__system-pill {
+		font-size: 0.72rem;
+	}
+
+	/* Corner / side H-Phone (e.g. received lock screen): readable and above portrait text-box */
+	.hell-story-hphone:not(.hell-story-hphone--center) {
+		right: 2.35rem;
+		left: auto;
+		bottom: clamp(12.2rem, 23dvh, 15rem);
+		scale: 1 !important;
+		transform: none;
+	}
+
+	.hell-story-hphone:not(.hell-story-hphone--center) .hell-story-hphone__bezel {
+		width: min(19.5rem, calc(100vw - 3.6rem));
+		height: min(27rem, calc(100dvh - 17.5rem));
+		padding: 0.58rem 0.54rem;
+		border-radius: 1.75rem;
+	}
+
+	.hell-story-hphone:not(.hell-story-hphone--center) .hell-story-hphone__text-ui {
+		grid-template-columns: 5.8rem 1fr;
 	}
 }
 
@@ -3338,26 +3941,26 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 @keyframes hell-story-logo-idle-bounce-portrait {
 	0%,
 	100% {
-		background-position: 50% 12%;
-		background-size: 96% auto;
+		background-position: 50% 12%, 50% 42%, 50% 100%, 48% 100%, 50% 100%;
+		background-size: 96% auto, 100% 100%, 130% 38%, 135% 47%, 100% 100%;
 	}
 
 	50% {
-		background-position: 50% 12%;
-		background-size: 100% auto;
+		background-position: 50% 12%, 50% 42%, 48% 100%, 52% 100%, 50% 100%;
+		background-size: 100% auto, 100% 100%, 136% 42%, 140% 52%, 100% 100%;
 	}
 }
 
 @keyframes hell-story-logo-idle-bounce-short {
 	0%,
 	100% {
-		background-position: 50% 0.2rem;
-		background-size: auto 66%;
+		background-position: 50% 0.2rem, 50% 42%, 50% 100%, 48% 100%, 50% 100%;
+		background-size: auto 66%, 100% 100%, 102% 48%, 104% 58%, 100% 100%;
 	}
 
 	50% {
-		background-position: 50% 0.2rem;
-		background-size: auto 69%;
+		background-position: 50% 0.2rem, 50% 42%, 48% 100%, 52% 100%, 50% 100%;
+		background-size: auto 69%, 100% 100%, 106% 53%, 107% 63%, 100% 100%;
 	}
 }
 
@@ -3365,8 +3968,8 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 @media screen and (max-width: 48em) and (orientation: portrait) {
 	/* Title: whole logo visible, not cropped at the sides */
 	#monogatari:has([data-screen="main"].active) {
-		background-position: 50% 12%;
-		background-size: 96% auto;
+		background-position: 50% 12%, 50% 42%, 50% 100%, 48% 100%, 50% 100%;
+		background-size: 96% auto, 100% 100%, 130% 38%, 135% 47%, 100% 100%;
 		animation-name: hell-story-logo-idle-bounce-portrait;
 	}
 
@@ -3407,6 +4010,16 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 		bottom: 2.5rem !important;
 	}
 
+	#monogatari > visual-novel > game-screen > div > img[data-character],
+	[data-screen="game"] [data-character].introFarLeft,
+	[data-screen="game"] [data-character].introLeft,
+	[data-screen="game"] [data-character].introCenter,
+	[data-screen="game"] [data-character].introRight,
+	[data-screen="game"] [data-character].introFarRight,
+	[data-screen="game"] [data-character].bigLeft {
+		bottom: 10.9rem;
+	}
+
 	/* Choices: two per row, above the text box, scroll if the list is long */
 	[data-component="choice-container"]:not(.hell-story-hphone-device) {
 		top: auto !important;
@@ -3419,10 +4032,10 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 	}
 
-	/* H-Phone home / Hell-Mazon: above the text box too */
+	/* H-Phone home / Hell-Mazon: match the full centered phone height above the quick menu */
 	[data-component="choice-container"].hell-story-hphone-device {
-		bottom: 14.4rem !important;
-		height: min(26rem, calc(100dvh - 15rem)) !important;
+		bottom: 2.75rem !important;
+		height: min(41rem, calc(100dvh - 5.4rem)) !important;
 	}
 
 	/* Status box: smaller so it leaves room for the characters; it sits above text and choices */
@@ -3436,8 +4049,8 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 @media screen and (max-height: 30em) and (orientation: landscape) {
 	/* Title: logo fits above the menu buttons */
 	#monogatari:has([data-screen="main"].active) {
-		background-position: 50% 0.2rem;
-		background-size: auto 66%;
+		background-position: 50% 0.2rem, 50% 42%, 50% 100%, 48% 100%, 50% 100%;
+		background-size: auto 66%, 100% 100%, 102% 48%, 104% 58%, 100% 100%;
 		animation-name: hell-story-logo-idle-bounce-short;
 	}
 
@@ -3493,6 +4106,16 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 		transform: none !important;
 	}
 
+	#monogatari > visual-novel > game-screen > div > img[data-character],
+	[data-screen="game"] [data-character].introFarLeft,
+	[data-screen="game"] [data-character].introLeft,
+	[data-screen="game"] [data-character].introCenter,
+	[data-screen="game"] [data-character].introRight,
+	[data-screen="game"] [data-character].introFarRight,
+	[data-screen="game"] [data-character].bigLeft {
+		bottom: 6.45rem;
+	}
+
 	text-box [data-content="name"],
 	[data-ui="who"] {
 		font-size: 1.05rem !important;
@@ -3535,36 +4158,190 @@ body.hell-story-center-phone-open [data-component="text-box"] [data-ui="say"] {
 		line-height: 1.2;
 		white-space: normal;
 	}
+}
 
-	/* H-Phone home / Hell-Mazon: whole device on screen, left of the status column; the app
-	 * list scrolls inside the phone when it is taller than the screen */
+/* ----- 3) H-Phone short-landscape responsive layout (all modern phones & low-height windows) ----- */
+@media screen and (max-height: 35em) and (orientation: landscape) {
+	.hell-story-hphone__horns {
+		top: -1.5rem;
+		height: 1.95rem;
+	}
+
+	.hell-story-hphone__tail {
+		width: 2.85rem;
+		height: 3.1rem;
+		right: -2.05rem;
+		bottom: 0.85rem;
+	}
+
 	[data-component="choice-container"].hell-story-hphone-device {
-		top: 0.3rem !important;
-		bottom: 1.95rem !important;
-		left: calc((100vw - 7.6rem) / 2) !important;
+		top: 1.8rem !important;
+		bottom: 2.15rem !important;
+		left: 50% !important;
+		right: auto !important;
+		transform: translateX(-50%) !important;
 		height: auto !important;
-		width: min(30rem, calc(100vw - 9rem)) !important;
-		max-width: min(30rem, calc(100vw - 9rem)) !important;
+		width: min(36rem, calc(100vw - 5.4rem)) !important;
+		max-width: min(36rem, calc(100vw - 5.4rem)) !important;
+		padding: 0.45rem 0.5rem 0.42rem !important;
+		border-radius: 1.45rem !important;
 		flex-direction: column !important;
 		flex-wrap: nowrap !important;
 	}
 
-	/* wider phone, so the four apps sit in one row and the shop shows two items per row */
+	.hphone-device__earpiece {
+		display: none;
+	}
+
+	.hphone-device__top {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 0.25rem 0.75rem;
+		padding: 0.32rem 0.65rem 0.4rem;
+		border-top-left-radius: 1.05rem;
+		border-top-right-radius: 1.05rem;
+	}
+
+	.hphone-device__status {
+		grid-column: 1 / -1;
+		font-size: 0.64rem;
+	}
+
+	.hphone-device__sigil {
+		width: 1.85rem;
+		height: 1.85rem;
+	}
+
+	.hphone-device__title {
+		font-size: 1.04rem;
+	}
+
+	.hphone-device__subtitle {
+		font-size: 0.62rem;
+	}
+
+	.hphone-device__telemetry {
+		padding: 0.28rem 0.55rem;
+		font-size: 0.78rem;
+		gap: 0.4rem;
+	}
+
+	.hphone-device__buff {
+		grid-column: 1 / -1;
+		padding: 0.2rem 0.5rem;
+		font-size: 0.7rem;
+	}
+
+	.hphone-device__bottom {
+		padding: 0.32rem 0.5rem;
+		border-bottom-left-radius: 1.05rem;
+		border-bottom-right-radius: 1.05rem;
+	}
+
+	/* Wider landscape phone: 4 apps in a row, 2 items in Hell-Mazon */
 	[data-component="choice-container"].hell-story-hphone-device:not(.hell-story-hphone-device--shop) [data-content="wrapper"] {
 		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+		gap: 0.5rem !important;
+		padding: 0.5rem !important;
+	}
+
+	[data-component="choice-container"].hell-story-hphone-device:not(.hell-story-hphone-device--shop) button.hell-story-hphone-app {
+		min-height: 5.2rem !important;
+		padding: 0.45rem 0.35rem !important;
 	}
 
 	[data-component="choice-container"].hell-story-hphone-device--shop [data-content="wrapper"] {
-		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		grid-template-columns: 1fr !important;
+		gap: 0.48rem !important;
+		padding: 0.5rem !important;
 	}
 
-	/* Centered chat phone: same slot */
+	[data-component="choice-container"].hell-story-hphone-device--shop button.hell-story-hphone-shop-item {
+		min-height: 5.4rem !important;
+		padding: 0.6rem 0.78rem !important;
+	}
+
+	[data-component="choice-container"].hell-story-hphone-device--shop button.hell-story-hphone-shop-close {
+		min-height: 2.35rem !important;
+	}
+
 	.hell-story-hphone.hell-story-hphone--center {
-		left: calc((100vw - 7.6rem) / 2) !important;
-		bottom: 1.95rem !important;
+		top: 1.8rem !important;
+		bottom: 2.15rem !important;
+		left: 50% !important;
+		right: auto !important;
+		width: min(36rem, calc(100vw - 5.4rem));
+		scale: 1 !important;
+		transform: translateX(-50%) !important;
 	}
 
 	.hell-story-hphone.hell-story-hphone--center .hell-story-hphone__bezel {
-		height: calc(100dvh - 2.4rem) !important;
+		width: 100%;
+		height: 100%;
+		padding: 0.45rem 0.5rem 0.42rem;
+		border-radius: 1.45rem;
+	}
+
+	.hell-story-hphone.hell-story-hphone--center .hell-story-hphone__screen {
+		padding: 0.45rem 0.55rem;
+		gap: 0.38rem;
+	}
+
+	.hell-story-hphone.hell-story-hphone--center .hell-story-hphone__bubble,
+	.hell-story-hphone__caption {
+		font-size: 0.9rem;
+		line-height: 1.32;
+		padding: 0.46rem 0.68rem;
+	}
+
+	.hell-story-hphone:not(.hell-story-hphone--center) {
+		top: 1.75rem;
+		bottom: auto;
+		right: 2.4rem;
+		left: auto;
+		scale: 1 !important;
+		transform: none;
+	}
+
+	.hell-story-hphone:not(.hell-story-hphone--center) .hell-story-hphone__bezel {
+		width: min(21rem, 48vw);
+		height: calc(100dvh - 10rem);
+		min-height: 9.5rem;
+		padding: 0.42rem;
+		border-radius: 1.35rem;
+	}
+
+	.hell-story-hphone__screen--locked {
+		padding: 0.42rem 0.48rem;
+		gap: 0.3rem;
+	}
+
+	.hphone-lock__padlock {
+		width: 1.15rem;
+		height: 1.15rem;
+	}
+
+	.hphone-lock__time {
+		font-size: 1.45rem;
+	}
+
+	.hphone-lock__date,
+	.hphone-lock__owner {
+		font-size: 0.56rem;
+	}
+
+	.hphone-lock__notice:nth-child(n + 2) {
+		display: none;
+	}
+
+	.hell-story-hphone:not(.hell-story-hphone--center) .hell-story-hphone__speaker,
+	.hell-story-hphone:not(.hell-story-hphone--center) .hell-story-hphone__home,
+	.hell-story-hphone:not(.hell-story-hphone--center) .hell-story-hphone__apps {
+		display: none;
+	}
+
+	.hell-story-hphone:not(.hell-story-hphone--center) .hell-story-hphone__bubble {
+		font-size: 0.78rem;
 	}
 }

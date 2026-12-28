@@ -174,6 +174,24 @@ function refreshGameplayStatsHud() {
 
 const storageListeners = [];
 
+function getHPhoneDevilHardwareMarkup() {
+  return `
+    <svg class="hell-story-hphone__horns" viewBox="0 0 360 76" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M 38 75 C 14 55, 10 24, 34 6 C 31 30, 46 50, 76 75 Z" fill="#23060a" stroke="#ff4d56" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M 38 70 C 22 52, 18 30, 33 13 C 30 33, 41 50, 62 70 Z" fill="#a81018" opacity="0.72"/>
+      <path d="M 322 75 C 346 55, 350 24, 326 6 C 329 30, 314 50, 284 75 Z" fill="#23060a" stroke="#ff4d56" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M 322 70 C 338 52, 342 30, 327 13 C 330 33, 319 50, 298 70 Z" fill="#a81018" opacity="0.72"/>
+    </svg>
+    <svg class="hell-story-hphone__tail" viewBox="0 0 110 120" aria-hidden="true" focusable="false">
+      <path d="M 2 98 C 30 98, 52 84, 58 60 C 64 38, 78 30, 86 35" fill="none" stroke="#180508" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 2 98 C 30 98, 52 84, 58 60 C 64 38, 78 30, 86 35" fill="none" stroke="#ff4852" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 73 20 L 106 32 L 84 56 L 85 38 Z" fill="#cf171f" stroke="#ff666e" stroke-width="2.6" stroke-linejoin="round"/>
+    </svg>
+  `;
+}
+
+window.getHPhoneDevilHardwareMarkup = getHPhoneDevilHardwareMarkup;
+
 function decorateHPhoneDeviceModal() {
   const container = document.querySelector('#monogatari [data-screen="game"] choice-container.hell-story-hphone-device');
   if (!container) {
@@ -183,6 +201,8 @@ function decorateHPhoneDeviceModal() {
   if (!wrapper || container.querySelector('.hphone-device__top')) {
     return;
   }
+
+  container.insertAdjacentHTML('afterbegin', getHPhoneDevilHardwareMarkup());
 
   const isShop = container.classList.contains('hell-story-hphone-device--shop');
   const storage = typeof monogatari !== 'undefined' && typeof monogatari.storage === 'function' ? monogatari.storage() : {};
@@ -265,7 +285,7 @@ function syncCustomOverlays() {
   if (onMain) {
     document.getElementById('hell-story-hphone')?.remove();
     document.querySelectorAll('.hell-story-hphone, .hell-story-chaos-overlay, .hell-story-logo-sting, #stat-allocation-overlay').forEach((el) => el.remove());
-    document.body.classList.remove('hell-story-center-phone-open');
+    document.body.classList.remove('hell-story-center-phone-open', 'hell-story-device-open', 'hell-story-any-phone-open', 'hell-story-received-phone-open');
     return;
   }
 
@@ -275,10 +295,17 @@ function syncCustomOverlays() {
   if (phone) {
     phone.style.display = onGame && !logOpen ? '' : 'none';
   }
-  document.body.classList.toggle(
-    'hell-story-center-phone-open',
-    Boolean(phone && phone.classList.contains('hell-story-hphone--center') && onGame && !logOpen)
+  const centerPhoneOpen = Boolean(phone && phone.classList.contains('hell-story-hphone--center') && onGame && !logOpen);
+  const receivedPhoneOpen = Boolean(phone && phone.dataset.hphoneMode === 'received' && onGame && !logOpen);
+  const deviceModalOpen = Boolean(
+    onGame && !logOpen && document.querySelector('#monogatari [data-screen="game"].active choice-container.hell-story-hphone-device')
   );
+  const anyPhoneOpen = Boolean((phone && onGame && !logOpen) || deviceModalOpen);
+
+  document.body.classList.toggle('hell-story-center-phone-open', centerPhoneOpen);
+  document.body.classList.toggle('hell-story-received-phone-open', receivedPhoneOpen);
+  document.body.classList.toggle('hell-story-device-open', deviceModalOpen);
+  document.body.classList.toggle('hell-story-any-phone-open', anyPhoneOpen);
 }
 
 function initGameplayStatsHud(onUiSyncCallbacks = []) {
