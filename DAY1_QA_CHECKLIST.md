@@ -48,9 +48,10 @@ Test on real phone Chrome or installed fullscreen Chrome app, not only desktop e
 - **Dialogue textbox**: text is readable, left aligned, and not blocked by browser UI.
 - **Choices**: all choices are tappable and wrap cleanly.
 - **Stat allocation**: overlay scrolls vertically and confirm button is reachable.
-- **H-Phone**: phone UI opens, closes, and does not remain stuck after Hellmazon purchase.
+- **H-Phone**: phone UI opens, closes, and does not remain stuck after Hellmazon purchase; Messages cycles random girl threads and Hell Socials displays random selfie posts cleanly.
+- **Credits & Ending**: Credits button works from the main menu and displays `@trismegistusart`, and `Day 1 Complete` includes the demo thank-you line.
 - **Hellmazon**: daily item can be bought once and UI cleans up afterward.
-- **Landscape/short viewport**: major screens remain usable or scrollable.
+- **Portrait & Landscape mobile (`Orientation: 'any'`)**: phones render cleanly in portrait without a rotate-device lock screen, and short landscape viewports remain usable or scrollable.
 
 ## Audio checks
 

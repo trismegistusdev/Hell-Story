@@ -140,6 +140,21 @@ monogatari.action('Message').messages({
  * Example:
  *   'y I have {{money}} souls.'
  */
+/* ===== DEMO CREDITS SCREEN =====
+ * Monogatari automatically adds a "Credits" button on the main menu when
+ * monogatari.configuration('credits', ...) has entries.
+ */
+monogatari.configuration('credits', {
+    'Thank You For Playing': {
+        '_thanks': 'Thank you for playing the demo! Follow me @trismegistusart for updates!'
+    },
+    'Hell Story · Day 1 Demo': {
+        'Created By': '@trismegistusart',
+        'Updates & Art': '@trismegistusart',
+        'Engine': 'Monogatari'
+    }
+});
+
 monogatari.storage({
     player: { name: '' },
     completedStatSpread: false,
@@ -151,7 +166,9 @@ monogatari.storage({
     didGymToday: false, didReadToday: false, didChillToday: false, didWorkToday: false, 
     didParkourToday: false, didPoolToday: false, didPartyToday: false,
     boughtItemToday: false,
-    activeItemName: '', activeItemBuffs: {}, dailyShopItems: []
+    activeItemName: '', activeItemBuffs: {}, dailyShopItems: [],
+    _activeSocialPostId: '', _lastSocialPostId: '', _socialReaction: '',
+    _activeMessageThread: '', _lastMessageThread: ''
 });
 
 /* ===== CHARACTERS =====
@@ -455,6 +472,87 @@ function removeHPhoneNodes() {
     document.body.classList.remove('hell-story-center-phone-open', 'hell-story-received-phone-open');
 }
 
+/* ===== HELL SOCIALS FEED FRAMEWORK =====
+ * Easter egg selfie/post gallery for H-Phone -> Hell Socials.
+ * To add more posts, drop the image into assets/images/socials/ and append
+ * an object below. Each visit picks a random entry without repeating back-to-back.
+ */
+const HELL_SOCIAL_POSTS = [
+    {
+        id: 'lily_1',
+        character: 'Lily',
+        initial: 'L',
+        accent: '#ff6f9c',
+        handle: '@lily.afterhours',
+        location: 'Brimstone & Chill',
+        image: 'assets/images/socials/lily_selfie_1.png',
+        likes: '666 likes',
+        caption: 'Fresh out of sulfur conditioning and still cuter than your entire tax bracket.',
+        reaction: 'Half of the comments on Lily\'s post are fire emojis and the other half are cursed.'
+    },
+    {
+        id: 'lucy_1',
+        character: 'Lucy',
+        initial: 'LU',
+        accent: '#ff525a',
+        handle: '@lucy.agenda666',
+        location: 'Records · Floor -9',
+        image: 'assets/images/socials/lucy_selfie_1.png',
+        likes: '404 likes',
+        caption: 'Desk coffee #7. If anyone asks, this binder is legally on fire.',
+        reaction: 'Lucy somehow framed seventeen OSHA violations into an aesthetic flat-lay.'
+    },
+    {
+        id: 'sam_1',
+        character: 'Sam',
+        initial: 'S',
+        accent: '#63d471',
+        handle: '@general.sam.lifts',
+        location: 'The Iron Pit',
+        image: 'assets/images/socials/sam_selfie_1.png',
+        likes: '912 likes',
+        caption: 'Light warmup. The barbell screamed first, so technically it forfeited.',
+        reaction: 'Even Molly liked this one, though Molly\'s comment is just flexing biceps.'
+    },
+    {
+        id: 'belle_1',
+        character: 'Belle',
+        initial: 'B',
+        accent: '#a98bff',
+        handle: '@belle.redacted',
+        location: 'Abyssal Archives',
+        image: 'assets/images/socials/belle_selfie_1.png',
+        likes: '187 likes',
+        caption: 'Found a ledger listing every person who clapped when the plane landed.',
+        reaction: 'The top comment is someone begging Belle to delete page 412.'
+    },
+    {
+        id: 'molly_1',
+        character: 'Molly',
+        initial: 'M',
+        accent: '#ff963c',
+        handle: '@molly.kaboom',
+        location: 'Unlicensed Alley',
+        image: 'assets/images/socials/molly_selfie_1.png',
+        likes: '1,337 likes',
+        caption: 'Found a cool pipe! Might throw it at a demon later, idk lol.',
+        reaction: 'The City of Dis Public Safety account commented: "MOLLY PUT THAT DOWN."'
+    }
+];
+
+function getActiveHellSocialPost(storage) {
+    const activeId = storage && storage._activeSocialPostId;
+    return HELL_SOCIAL_POSTS.find((post) => post.id === activeId) || HELL_SOCIAL_POSTS[0];
+}
+
+const HPHONE_THREAD_NAMES = {
+    lily: 'Lily',
+    lucy: 'Lucy',
+    sam: 'Sam',
+    belle: 'Belle',
+    molly: 'Molly'
+};
+
 const CENTER_HPHONE_META = {
     'center-unknown': { title: 'UNKNOWN', subtitle: 'Encrypted Sender', thread: 'Unknown', banner: 'Incoming encrypted thread' },
     'center-group': { title: 'HELL SQUAD', subtitle: 'Agenda-666 · 6 Members', thread: 'HELL SQUAD', banner: 'Agenda-666 group chat' },
@@ -483,35 +581,58 @@ function showHPhoneUI(mode = 'home') {
 
                 if (centerMeta) {
                     phone.className = `hell-story-hphone hell-story-hphone--center hell-story-hphone--${mode}`;
+                    const msgGirl = mode === 'center-messages' ? (HPHONE_THREAD_NAMES[storage._activeMessageThread] || '') : '';
+                    const resolvedTitle = centerMeta.title;
+                    const resolvedSubtitle = msgGirl ? `Direct Thread · ${msgGirl}` : centerMeta.subtitle;
+                    const resolvedThread = msgGirl || centerMeta.thread;
+                    const resolvedBanner = msgGirl ? `Unread messages · ${msgGirl}` : centerMeta.banner;
+
                     const centerThreads = [
-                        { label: 'Unknown', active: mode === 'center-unknown' || mode === 'center-messages' },
+                        { label: msgGirl || 'Unknown', active: mode === 'center-unknown' || mode === 'center-messages' },
                         { label: 'HELL SQUAD', active: mode === 'center-group' },
                         { label: 'Agenda-666', active: false }
                     ];
                     const threadBarMarkup = centerThreads.map((thread) => `
                         <div class="hell-story-hphone__thread-pill${thread.active ? ' hell-story-hphone__thread-pill--active' : ''}">
-                            ${thread.label}
+                            ${escapeHtml(thread.label)}
                         </div>
                     `).join('');
 
-                    const centerBodyMarkup = mode === 'center-socials'
-                        ? `
+                    let centerBodyMarkup;
+                    if (mode === 'center-socials') {
+                        const post = getActiveHellSocialPost(storage);
+                        centerBodyMarkup = `
                             <div class="hell-story-hphone__socials-body">
-                                <!-- Blank Hell Socials image slot: insert feed artwork or photo here later -->
-                                <div class="hell-story-hphone__socials-canvas" aria-label="Hell Socials feed image placeholder"></div>
+                                <div class="hell-story-hphone__socials-post-head">
+                                    <span class="hell-story-hphone__socials-avatar" style="background:${post.accent};">${escapeHtml(post.initial)}</span>
+                                    <div class="hell-story-hphone__socials-who">
+                                        <span class="hell-story-hphone__socials-handle">${escapeHtml(post.handle)}</span>
+                                        <span class="hell-story-hphone__socials-location">${escapeHtml(post.location)}</span>
+                                    </div>
+                                    <span class="hell-story-hphone__socials-likes">${escapeHtml(post.likes)}</span>
+                                </div>
+                                <div class="hell-story-hphone__socials-canvas">
+                                    <img class="hell-story-hphone__socials-img" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.character)} Hell Socials post">
+                                </div>
+                                <div class="hell-story-hphone__socials-meta">
+                                    <span class="hell-story-hphone__socials-cap-handle">${escapeHtml(post.handle)}</span>
+                                    <span class="hell-story-hphone__socials-cap-text">${escapeHtml(post.caption)}</span>
+                                </div>
                                 <div id="hell-story-hphone-live-caption" class="hell-story-hphone__caption"></div>
                             </div>
-                        `
-                        : `
+                        `;
+                    } else {
+                        centerBodyMarkup = `
                             <div class="hell-story-hphone__text-ui hell-story-hphone__text-ui--center">
                                 <section class="hell-story-hphone__thread-bar">
                                     ${threadBarMarkup}
                                 </section>
-                                <section id="hell-story-hphone-live-chat" class="hell-story-hphone__chat" data-thread="${centerMeta.thread}">
-                                    <div class="hell-story-hphone__system-pill">${centerMeta.banner}</div>
+                                <section id="hell-story-hphone-live-chat" class="hell-story-hphone__chat" data-thread="${escapeHtml(resolvedThread)}">
+                                    <div class="hell-story-hphone__system-pill">${escapeHtml(resolvedBanner)}</div>
                                 </section>
                             </div>
                         `;
+                    }
 
                     phone.innerHTML = `
                         <div class="hell-story-hphone__bezel">
@@ -525,8 +646,8 @@ function showHPhoneUI(mode = 'home') {
                                 <div class="hphone-device__header">
                                     <div class="hphone-device__sigil"></div>
                                     <div class="hphone-device__title-wrap">
-                                        <div class="hphone-device__title">${centerMeta.title}</div>
-                                        <div class="hphone-device__subtitle">${centerMeta.subtitle}</div>
+                                        <div class="hphone-device__title">${resolvedTitle}</div>
+                                        <div class="hphone-device__subtitle">${escapeHtml(resolvedSubtitle)}</div>
                                     </div>
                                 </div>
                             </div>
@@ -1412,8 +1533,89 @@ monogatari.script({
         }
     }],
     'HPhoneClose': [hideHPhoneUI(), 'jump DayNext'],
-    'HPhoneMessages': [showHPhoneUI('center-messages'), 'Unknown: Enjoying orientation?', 'y Absolutely not.', 'Unknown: Good. Honest answers are rare down here.', 'jump HPhone'],
-    'HPhoneSocials': [showHPhoneUI('center-socials'), 'y Hell social media is just thirst traps and municipal warnings.', 'y Somewhere in the feed, Molly has already posted about tonight.', 'jump HPhone'],
+    'HPhoneMessages': [
+        {
+            Function: {
+                Apply: function() {
+                    const storage = monogatari.storage();
+                    const routes = ['lily', 'lucy', 'sam', 'belle', 'molly'];
+                    const pool = routes.filter((route) => route !== storage._lastMessageThread);
+                    const pick = pool[Math.floor(Math.random() * pool.length)] || routes[0];
+                    storage._activeMessageThread = pick;
+                    storage._lastMessageThread = pick;
+                    monogatari.storage(storage);
+                    return true;
+                },
+                Reverse: () => true
+            }
+        },
+        {
+            Conditional: {
+                Condition: () => monogatari.storage()._activeMessageThread || 'lily',
+                lily: 'jump HPhoneMessages_Lily',
+                lucy: 'jump HPhoneMessages_Lucy',
+                sam: 'jump HPhoneMessages_Sam',
+                belle: 'jump HPhoneMessages_Belle',
+                molly: 'jump HPhoneMessages_Molly'
+            }
+        }
+    ],
+    'HPhoneMessages_Lily': [
+        showHPhoneUI('center-messages'),
+        'li Quick question: if someone accidentally summons a minor tax auditor in their bathtub, do I charge a cleaning fee or a consulting fee?',
+        'y Why is "in their bathtub" part of this sentence?',
+        'li It was a very relaxed audit, darling. Relaxed and slightly damp.',
+        'jump HPhone'
+    ],
+    'HPhoneMessages_Lucy': [
+        showHPhoneUI('center-messages'),
+        'lu Reminder: screaming in hallways is permitted between 9:00 and 5:00. After 5:00 please scream inside your designated weeping cube.',
+        'y Is this an official policy or are you just subtweeting Molly?',
+        'lu Both. Also your orientation feedback form is three hours late.',
+        'jump HPhone'
+    ],
+    'HPhoneMessages_Sam': [
+        showHPhoneUI('center-messages'),
+        's Did you hydrate today.',
+        'y There is literally lava in the pool.',
+        's That was not a no-hydrating excuse. Drink sulfur water and stand up straight.',
+        'jump HPhone'
+    ],
+    'HPhoneMessages_Belle': [
+        showHPhoneUI('center-messages'),
+        'b Good news: your permanent record has seven fewer curses than it did this morning.',
+        'y Did you actually clean up my file?',
+        'b No. I reorganized them into a cleaner font so the dread reads better.',
+        'jump HPhone'
+    ],
+    'HPhoneMessages_Molly': [
+        showHPhoneUI('center-messages'),
+        'm HEY SO HYPOTHETICALLY HOW FAST CAN YOU RUN IF AN AXE STARTS SPINNING BY ITSELF',
+        'y Molly, why are all the letters capital?',
+        'm NO REASON STOP TYPING AND LOOK OUT YOUR WINDOW LOL',
+        'jump HPhone'
+    ],
+
+    'HPhoneSocials': [
+        {
+            Function: {
+                Apply: function() {
+                    const storage = monogatari.storage();
+                    const pool = HELL_SOCIAL_POSTS.filter((post) => post.id !== storage._lastSocialPostId);
+                    const pick = pool[Math.floor(Math.random() * pool.length)] || HELL_SOCIAL_POSTS[0];
+                    storage._activeSocialPostId = pick.id;
+                    storage._lastSocialPostId = pick.id;
+                    storage._socialReaction = pick.reaction;
+                    monogatari.storage(storage);
+                    return true;
+                },
+                Reverse: () => true
+            }
+        },
+        showHPhoneUI('center-socials'),
+        'y {{_socialReaction}}',
+        'jump HPhone'
+    ],
 
     'HellMazon': [
         'show scene hellmazon with fadeIn',
@@ -2001,6 +2203,7 @@ monogatari.script({
         'For one second, the room feels colder than Hell should be.',
         'Somewhere far below, or above, or behind the world, someone laughs.',
         'centered Day 1 Complete',
+        'centered Thank you for playing the demo! Follow me @trismegistusart for updates!',
         'stop music nightText',
         resetDailyActivities(),
         'end'

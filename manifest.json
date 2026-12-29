@@ -1,11 +1,13 @@
 {
 	"short_name": "Hell Story",
-	"name": "Hell Story",
-	"background_color": "#070707",
-	"theme_color": "#070707",
-	"orientation": "landscape",
-	"display": "fullscreen",
-	"start_url": "index.html",
+	"name": "Hell Story — A Demon Dating Sim",
+	"description": "A dark-comedy demon dating sim Day 1 demo by @trismegistusart.",
+	"categories": ["games", "entertainment"],
+	"background_color": "#050203",
+	"theme_color": "#050203",
+	"orientation": "any",
+	"display": "standalone",
+	"start_url": "./index.html",
 	"icons": [
 		{
 			"src": "assets/icons/icon_48x48.png",

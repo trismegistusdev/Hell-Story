@@ -5,12 +5,12 @@ const name = 'HellStory';
 
 // The version of the cache, changing this will force everything to be cached
 // again.
-// 0.1.9: bumped so players get full-height visuals stage with zero dialogue-box gap
-const version = '0.1.9';
+// 0.2.0: bumped for Hell Socials selfies, Messages easter eggs, Credits screen, subpath SW fix & portrait support
+const version = '0.2.0';
 
 const files = [
 
-	'/',
+	'./',
 
 	// General Files
 	'manifest.json',
@@ -36,6 +36,11 @@ const files = [
 	'assets/images/hellstorylogo.png',
 	'assets/images/hell_flames_back.svg',
 	'assets/images/hell_flames_front.svg',
+	'assets/images/socials/lily_selfie_1.png',
+	'assets/images/socials/lucy_selfie_1.png',
+	'assets/images/socials/sam_selfie_1.png',
+	'assets/images/socials/belle_selfie_1.png',
+	'assets/images/socials/molly_selfie_1.png',
 	'assets/scenes/office.jpg',
 	'assets/scenes/traffic.jpg',
 	'assets/characters/lily.png',

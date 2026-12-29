@@ -29,7 +29,7 @@ monogatari.settings({
 	'Name': 'Hell Story',
 
 	// The version of your game in semantic versioning (https://semver.org/).
-	'Version': '0.1.0',
+	'Version': '0.2.0',
 
 	// Initial Label *
 	'Label': 'Start',
@@ -44,7 +44,7 @@ monogatari.settings({
 	// language selection screen that will be shown before the asset loading
 	// screen. If set to false, the loading screen will appear first instead and
 	// players will have to change the language from the settings screen.
-	'LanguageSelectionScreen': true,
+	'LanguageSelectionScreen': false,
 
 	// Music for the Main Menu.
 	'MainScreenMusic': 'title',
@@ -96,7 +96,7 @@ monogatari.settings({
 	// to portrait or landscape, a warning message will be displayed so the
 	// player rotates its device.
 	// Possible values: any, portrait or landscape.
-	'Orientation': 'landscape',
+	'Orientation': 'any',
 
 	// Allow players to skip through the game. Similar to the auto play feature,
 	// skipping will allow players to go through the game really fast.
